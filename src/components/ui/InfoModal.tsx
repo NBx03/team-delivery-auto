@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 export type LegalDocType = 'requisites' | 'privacy'
 
@@ -7,8 +7,23 @@ interface InfoModalProps {
   onClose: () => void
 }
 
+const REQUISITES_ROWS = [
+  { label: 'Наименование', value: 'ИП ПРОХОРЕНКО ЕКАТЕРИНА ЕВГЕНЬЕВНА' },
+  { label: 'ИНН', value: '251117001830' },
+  { label: 'ОГРНИП', value: '318253600061714' },
+  { label: 'Расчётный счёт', value: '40802810650000034315' },
+  { label: 'Банк', value: 'ДАЛЬНЕВОСТОЧНЫЙ БАНК ПАО СБЕРБАНК' },
+  { label: 'БИК банка', value: '040813608' },
+  { label: 'Корсчёт', value: '30101810600000000608' },
+  { label: 'ИНН банка', value: '7707083893' },
+  { label: 'КПП банка', value: '254002002' },
+] as const
+
 export function InfoModal({ docType, onClose }: InfoModalProps) {
+  const [copied, setCopied] = useState(false)
+
   useEffect(() => {
+    setCopied(false)
     if (!docType) return
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -26,6 +41,26 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
 
   const isRequisites = docType === 'requisites'
 
+  const handleCopyRequisites = async () => {
+    const text = REQUISITES_ROWS.map((r) => `${r.label}: ${r.value}`).join('\n')
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    } catch {
+      const textarea = document.createElement('textarea')
+      textarea.value = text
+      textarea.style.position = 'fixed'
+      textarea.style.opacity = '0'
+      document.body.appendChild(textarea)
+      textarea.select()
+      document.execCommand('copy')
+      document.body.removeChild(textarea)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    }
+  }
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
@@ -35,7 +70,7 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
       aria-labelledby="info-modal-title"
     >
       <div
-        className="relative w-full max-w-[560px] rounded-[24px] bg-white text-[#161E2E] p-7 md:p-8 shadow-2xl max-h-[85vh] overflow-y-auto"
+        className="relative w-full max-w-[620px] rounded-[24px] bg-white text-[#161E2E] p-7 md:p-8 shadow-2xl max-h-[85vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -55,30 +90,57 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
         </h3>
 
         {isRequisites ? (
-          <div className="mt-5 space-y-2.5 text-[14px] text-[#6E7485] leading-relaxed">
-            <p className="font-medium text-[#161E2E]">
-              ИП ПРОХОРЕНКО ЕКАТЕРИНА ЕВГЕНЬЕВНА
-            </p>
-            <p>Город: Владивосток, Приморский край</p>
-            <p>Телефон (Владивосток): 8 (924) 234-14-44</p>
-            <p>Телефон (По всей России): 8 (924) 441-41-44</p>
-            <p>E-mail: tda0400@mail.ru</p>
+          <div className="mt-5">
+            <dl className="divide-y divide-[#E7E4EA] rounded-[16px] bg-[#F4F0F4] px-5 py-2">
+              {REQUISITES_ROWS.map((row) => (
+                <div
+                  key={row.label}
+                  className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 text-[13px]"
+                >
+                  <dt className="text-[#6E7485] shrink-0">{row.label}</dt>
+                  <dd className="text-[#161E2E] font-medium sm:text-right break-all">
+                    {row.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-5 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={handleCopyRequisites}
+                className="h-[42px] px-6 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+              >
+                {copied ? 'Реквизиты скопированы' : 'Скопировать реквизиты'}
+              </button>
+            </div>
           </div>
         ) : (
-          <div className="mt-5 space-y-3 text-[14px] text-[#6E7485] leading-relaxed">
+          <div className="mt-5 space-y-3.5 text-[14px] text-[#6E7485] leading-relaxed">
             <p>
-              Настоящая Политика конфиденциальности регулирует порядок обработки и
-              защиты персональных данных пользователей сайта компании AVTREN
-              (ИП ПРОХОРЕНКО ЕКАТЕРИНА ЕВГЕНЬЕВНА).
+              Настоящая Политика конфиденциальности определяет порядок обработки и
+              защиты персональных данных пользователей сайта компании AVTREN —{' '}
+              <span className="text-[#161E2E] font-medium">
+                ИП ПРОХОРЕНКО ЕКАТЕРИНА ЕВГЕНЬЕВНА
+              </span>{' '}
+              (ИНН 251117001830, ОГРНИП 318253600061714).
             </p>
             <p>
-              Отправляя заявку через формы обратной связи на сайте, вы даёте
-              согласие на обработку указанного имени, контактного номера телефона и
-              текста обращения исключительно для консультации и расчёта стоимости
-              подбора и доставки автомобиля.
+              Отправляя заявку через формы обратной связи на сайте, пользователь
+              выражает согласие на обработку указанных сведений (имя, номер
+              телефона, текст обращения) в целях консультации, расчёта стоимости и
+              организации подбора и доставки автомобиля.
             </p>
             <p>
-              По вопросам удаления или уточнения персональных данных обращайтесь на{' '}
+              Оператор обязуется не передавать полученные персональные данные
+              третьим лицам, за исключением случаев, прямо предусмотренных
+              законодательством Российской Федерации, и принимать необходимые меры
+              для защиты данных от неправомерного доступа.
+            </p>
+            <p>
+              По вопросам уточнения, отзыва согласия или удаления персональных
+              данных обращайтесь к ИП ПРОХОРЕНКО ЕКАТЕРИНА ЕВГЕНЬЕВНА (ИНН
+              251117001830, ОГРНИП 318253600061714) по электронной почте{' '}
               <a href="mailto:tda0400@mail.ru" className="text-[#0D3EA8] underline">
                 tda0400@mail.ru
               </a>

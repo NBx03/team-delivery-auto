@@ -1,13 +1,38 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { useSiteLayout } from '../components/layout/SiteLayout'
-import { COUNTRY_META, getCarById } from '../data/cars'
+import { CarCard } from '../components/ui/CarCard'
+import { PhotoSliderModal } from '../components/ui/PhotoSliderModal'
+import { SocialButtons } from '../components/ui/SocialButtons'
+import { CARS, COUNTRY_META, getCarById, type CarItem } from '../data/cars'
+import { CAR_TYPES } from '../data/sections'
 
 export function CarDetailPage() {
   const { id } = useParams<{ id: string }>()
   const { openModal } = useSiteLayout()
   const car = id ? getCarById(id) : undefined
+
   const [activeIndex, setActiveIndex] = useState(0)
+  const [sliderOpen, setSliderOpen] = useState(false)
+  const [extraOpen, setExtraOpen] = useState(true)
+  const [similarPage, setSimilarPage] = useState(0)
+
+  useEffect(() => {
+    setActiveIndex(0)
+    setSliderOpen(false)
+    setSimilarPage(0)
+  }, [id])
+
+  const similarPool = useMemo(() => {
+    if (!car) return []
+    const sameCountry = CARS.filter(
+      (item) => item.id !== car.id && item.country === car.country,
+    )
+    const others = CARS.filter(
+      (item) => item.id !== car.id && item.country !== car.country,
+    )
+    return [...sameCountry, ...others]
+  }, [car])
 
   if (!car) {
     return (
@@ -30,11 +55,63 @@ export function CarDetailPage() {
     )
   }
 
-  const safeIndex = Math.min(activeIndex, car.gallery.length - 1)
+  const totalPhotos = car.gallery.length
+  const safeIndex = Math.min(activeIndex, totalPhotos - 1)
   const countryMeta = COUNTRY_META[car.country]
+  const bodyTypeLabel =
+    CAR_TYPES.find((t) => t.value === car.bodyType)?.label ?? car.bodyType
+
+  const similarPageSize = 3
+  const similarTotalPages = Math.max(
+    1,
+    Math.ceil(similarPool.length / similarPageSize),
+  )
+  const safeSimilarPage = Math.min(similarPage, similarTotalPages - 1)
+  const visibleSimilar = similarPool.slice(
+    safeSimilarPage * similarPageSize,
+    safeSimilarPage * similarPageSize + similarPageSize,
+  )
+
+  const handleRequestMain = () => {
+    openModal(`${car.title} (${car.year}, от ${car.priceFormatted})`)
+  }
+
+  const handleRequestSimilar = (item: CarItem) => {
+    openModal(`${item.title} (${item.year}, ${item.priceFormatted})`)
+  }
+
+  const mainSpecs = [
+    { label: 'Страна-экспортёр', value: countryMeta.label },
+    { label: 'Пробег', value: car.mileage },
+    { label: 'Источник', value: car.source },
+    { label: 'Мощность', value: `${car.powerHp} л.с.` },
+    { label: 'Год выпуска', value: String(car.year) },
+    { label: 'Привод', value: car.drive },
+    { label: 'Двигатель', value: car.fuel },
+    { label: 'КПП', value: car.transmission },
+    { label: 'Объём двигателя', value: car.engineVolumeLabel },
+    { label: 'Цвет', value: car.color },
+  ]
+
+  const extraSpecs = [
+    { label: 'Руль', value: car.steering },
+    { label: 'Тип кузова', value: bodyTypeLabel },
+    { label: 'Комплектация', value: car.trim },
+    { label: 'Срок доставки', value: car.deliveryDays },
+    { label: 'Рейтинг', value: car.rating },
+    { label: 'Состояние', value: 'Проверен перед покупкой' },
+  ]
+
+  const quickTags = [
+    car.mileage,
+    car.engineVolumeLabel,
+    `${car.powerHp} л.с.`,
+    car.transmission,
+    car.drive,
+  ]
 
   return (
-    <main className="py-10 md:py-12 pb-20 bg-white">
+    <main className="py-8 md:py-10 pb-16 bg-white">
       <div className="container-page">
         <nav
           aria-label="Хлебные крошки"
@@ -61,13 +138,69 @@ export function CarDetailPage() {
         </nav>
 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left: Gallery */}
           <div className="lg:col-span-6">
-            <div className="rounded-[20px] overflow-hidden aspect-[16/10] bg-[#F4F0F4]">
+            <div
+              onClick={() => setSliderOpen(true)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setSliderOpen(true)
+                }
+              }}
+              aria-label={`Открыть фото ${car.title} в полноэкранном режиме`}
+              className="relative rounded-[20px] overflow-hidden aspect-[16/10] bg-[#F4F0F4] cursor-zoom-in group"
+            >
               <img
                 src={car.gallery[safeIndex]}
-                alt={car.title}
+                alt={`${car.title} — фото ${safeIndex + 1}`}
                 className="w-full h-full object-cover"
               />
+
+              {totalPhotos > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setActiveIndex((safeIndex - 1 + totalPhotos) % totalPhotos)
+                    }}
+                    aria-label="Предыдущее фото"
+                    className="w-9 h-9 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
+                      <path
+                        d="M12.5 15 7.5 10l5-5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      setActiveIndex((safeIndex + 1) % totalPhotos)
+                    }}
+                    aria-label="Следующее фото"
+                    className="w-9 h-9 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                  >
+                    <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
+                      <path
+                        d="m7.5 15 5-5-5-5"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </button>
+                </>
+              )}
             </div>
 
             <div className="mt-3 grid grid-cols-4 sm:grid-cols-5 gap-2.5">
@@ -76,15 +209,16 @@ export function CarDetailPage() {
                   key={`${car.id}-thumb-${idx}`}
                   type="button"
                   onClick={() => setActiveIndex(idx)}
-                  className={`rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-colors cursor-pointer ${
+                  aria-label={`Выбрать фото ${idx + 1}`}
+                  className={`rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-all cursor-pointer ${
                     idx === safeIndex
-                      ? 'border-[#0D3EA8]'
+                      ? 'border-[#0D3EA8] opacity-100'
                       : 'border-transparent opacity-75 hover:opacity-100'
                   }`}
                 >
                   <img
                     src={photo}
-                    alt={`${car.title} — фото ${idx + 1}`}
+                    alt={`${car.title} — миниатюра ${idx + 1}`}
                     className="w-full h-full object-cover"
                   />
                 </button>
@@ -92,71 +226,194 @@ export function CarDetailPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6 space-y-5">
+          {/* Right: Title, Price & Specs */}
+          <div className="lg:col-span-6">
             <div>
               <h1 className="font-display-italic text-[28px] md:text-[34px] leading-tight uppercase text-[#161E2E]">
                 {car.title}, {car.year} Г.
               </h1>
-              <p className="mt-1 text-[14px] text-[#6E7485]">{car.trim}</p>
+              <p className="mt-1 text-[13px] text-[#8C92A2] uppercase tracking-wide">
+                {car.trim}
+              </p>
+
+              <div className="mt-3.5 flex flex-wrap gap-2">
+                {quickTags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="px-3 py-1.5 rounded-[8px] bg-[#F4F0F4] text-[12px] font-medium text-[#161E2E]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
             </div>
 
-            <div className="rounded-[20px] bg-[#F4F0F4] p-6">
-              <div className="text-[26px] font-semibold text-[#161E2E]">
+            <div className="mt-5 rounded-[20px] bg-[#F4F0F4] p-6">
+              <div className="text-[26px] font-semibold text-[#161E2E] leading-tight">
                 от {car.priceFormatted}
               </div>
               <div className="text-[13px] text-[#6E7485] mt-1">
                 Срок доставки — {car.deliveryDays}
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  openModal(`${car.title} (${car.year}, ${car.priceFormatted})`)
-                }
-                className="mt-5 w-full h-[46px] rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
-              >
-                Оставить заявку
-              </button>
+
+              <div className="mt-5 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleRequestMain}
+                  className="flex-1 h-[46px] rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+                >
+                  Оставить заявку
+                </button>
+                <SocialButtons variant="solid" showVk={false} size="md" />
+              </div>
             </div>
 
-            <div className="rounded-[20px] bg-[#F4F0F4] p-6 grid grid-cols-2 gap-x-6 gap-y-3 text-[13px]">
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">Страна</span>
-                <span className="text-[#161E2E] font-medium">{countryMeta.label}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">Источник</span>
-                <span className="text-[#161E2E] font-medium">{car.source}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">Пробег</span>
-                <span className="text-[#161E2E] font-medium">{car.mileage}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">Двигатель</span>
-                <span className="text-[#161E2E] font-medium">
-                  {car.engineVolumeLabel} · {car.powerHp} л.с.
-                </span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">Топливо</span>
-                <span className="text-[#161E2E] font-medium">{car.fuel}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">КПП</span>
-                <span className="text-[#161E2E] font-medium">{car.transmission}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">Привод</span>
-                <span className="text-[#161E2E] font-medium">{car.drive}</span>
-              </div>
-              <div className="flex justify-between gap-2">
-                <span className="text-[#8C92A2]">Цвет</span>
-                <span className="text-[#161E2E] font-medium">{car.color}</span>
+            <div className="mt-4 rounded-[20px] bg-[#F4F0F4] p-6">
+              <h2 className="text-[16px] font-medium text-[#161E2E]">
+                Характеристики автомобиля
+              </h2>
+
+              <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px]">
+                {mainSpecs.map((spec) => (
+                  <div
+                    key={spec.label}
+                    className="flex items-center justify-between gap-3"
+                  >
+                    <dt className="text-[#8C92A2]">{spec.label}:</dt>
+                    <dd className="text-[#161E2E] font-medium text-right">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-5 pt-4 border-t border-[#E7E4EA]">
+                <button
+                  type="button"
+                  onClick={() => setExtraOpen((prev) => !prev)}
+                  aria-expanded={extraOpen}
+                  className="w-full flex items-center justify-between text-[15px] font-medium text-[#161E2E] cursor-pointer"
+                >
+                  <span>Дополнительные характеристики:</span>
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    className={`w-4 h-4 text-[#6E7485] transition-transform ${
+                      extraOpen ? 'rotate-180' : ''
+                    }`}
+                  >
+                    <path
+                      d="m4 6 4 4 4-4"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+
+                {extraOpen && (
+                  <dl className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px]">
+                    {extraSpecs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="flex items-center justify-between gap-3"
+                      >
+                        <dt className="text-[#8C92A2]">{spec.label}:</dt>
+                        <dd className="text-[#161E2E] font-medium text-right">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </div>
             </div>
           </div>
         </div>
+
+        {/* Similar cars */}
+        <section className="mt-16 pt-4">
+          <h2 className="font-display-italic text-[28px] md:text-[34px] leading-tight uppercase text-[#161E2E]">
+            ВАМ МОЖЕТ ПОНРАВИТЬСЯ
+          </h2>
+
+          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {visibleSimilar.map((item) => (
+              <CarCard
+                key={item.id}
+                car={item}
+                onRequest={handleRequestSimilar}
+              />
+            ))}
+          </div>
+
+          <div className="mt-6 flex items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() =>
+                setSimilarPage((prev) =>
+                  prev > 0 ? prev - 1 : similarTotalPages - 1,
+                )
+              }
+              aria-label="Предыдущие похожие авто"
+              className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            >
+              <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
+                <path
+                  d="M15.833 10H4.167m0 0L8.75 5.417M4.167 10l4.583 4.583"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+
+            <Link
+              to={`/catalog?country=${car.country}`}
+              className="h-[44px] w-full max-w-[420px] rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors flex items-center justify-center"
+            >
+              Смотреть все
+            </Link>
+
+            <button
+              type="button"
+              onClick={() =>
+                setSimilarPage((prev) =>
+                  prev + 1 < similarTotalPages ? prev + 1 : 0,
+                )
+              }
+              aria-label="Следующие похожие авто"
+              className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            >
+              <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
+                <path
+                  d="M4.167 10h11.666m0 0L11.25 5.417M15.833 10l-4.583 4.583"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </section>
       </div>
+
+      <PhotoSliderModal
+        isOpen={sliderOpen}
+        images={car.gallery}
+        activeIndex={safeIndex}
+        title={car.title}
+        priceFormatted={car.priceFormatted}
+        onChangeIndex={setActiveIndex}
+        onClose={() => setSliderOpen(false)}
+        onRequest={() => {
+          setSliderOpen(false)
+          handleRequestMain()
+        }}
+      />
     </main>
   )
 }
