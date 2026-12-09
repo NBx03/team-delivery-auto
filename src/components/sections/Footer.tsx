@@ -1,8 +1,10 @@
+import { Link } from 'react-router-dom'
 import logoDark from '../../assets/images/logo-avtren-dark.png'
 import { FOOTER_CONTENT } from '../../data/bottomSections'
 import { HEADER_PHONES } from '../../data/navigation'
-import { SocialButtons } from '../ui/SocialButtons'
+import { AppLink } from '../ui/AppLink'
 import type { LegalDocType } from '../ui/InfoModal'
+import { SocialButtons } from '../ui/SocialButtons'
 
 interface FooterProps {
   onOpenLegal: (doc: LegalDocType) => void
@@ -14,13 +16,13 @@ export function Footer({ onOpenLegal }: FooterProps) {
       <div className="container-page">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
           <div className="md:col-span-2">
-            <a href="#" className="inline-block">
+            <Link to="/" className="inline-block">
               <img
                 src={logoDark}
                 alt="AVTREN"
                 className="h-[34px] w-auto object-contain"
               />
-            </a>
+            </Link>
           </div>
 
           <div className="md:col-span-2">
@@ -30,12 +32,12 @@ export function Footer({ onOpenLegal }: FooterProps) {
             <ul className="mt-3 space-y-2">
               {FOOTER_CONTENT.catalogLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <AppLink
+                    to={link.href}
                     className="text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </AppLink>
                 </li>
               ))}
             </ul>
@@ -48,12 +50,12 @@ export function Footer({ onOpenLegal }: FooterProps) {
             <ul className="mt-3 space-y-2">
               {FOOTER_CONTENT.navLinks.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <AppLink
+                    to={link.href}
                     className="text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </AppLink>
                 </li>
               ))}
             </ul>

@@ -188,14 +188,14 @@ export const CONTACTS_CONTENT = {
 
 export const FOOTER_CONTENT = {
   catalogLinks: [
-    { label: 'Авто из Японии', href: '#japan' },
-    { label: 'Авто из Китая', href: '#china' },
-    { label: 'Авто из Кореи', href: '#korea' },
+    { label: 'Авто из Японии', href: '/catalog?country=japan' },
+    { label: 'Авто из Китая', href: '/catalog?country=china' },
+    { label: 'Авто из Кореи', href: '/catalog?country=korea' },
   ],
   navLinks: [
-    { label: 'О компании', href: '#team' },
-    { label: 'Доставка', href: '#delivery' },
-    { label: 'Отзывы', href: '#reviews' },
+    { label: 'О компании', href: '/#about' },
+    { label: 'Доставка', href: '/#delivery' },
+    { label: 'Отзывы', href: '/#reviews' },
   ],
   legalName: 'ИП ПРОХОРЕНКО ЕКАТЕРИНА ЕВГЕНЬЕВНА',
   requisites: 'Реквизиты',

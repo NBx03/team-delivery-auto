@@ -11,10 +11,10 @@ export interface PhoneContact {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Авто из Японии', href: '#japan' },
-  { label: 'Авто из Китая', href: '#china' },
-  { label: 'Авто из Кореи', href: '#korea' },
-  { label: 'О компании', href: '#team' },
+  { label: 'Авто из Японии', href: '/catalog?country=japan' },
+  { label: 'Авто из Китая', href: '/catalog?country=china' },
+  { label: 'Авто из Кореи', href: '/catalog?country=korea' },
+  { label: 'О компании', href: '/#about' },
   { label: 'Контакты', href: '#contacts' },
 ]
 

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
-import flagJp from '../../assets/icons/flag-jp.svg'
+import { Link } from 'react-router-dom'
 import flagCn from '../../assets/icons/flag-cn.svg'
+import flagJp from '../../assets/icons/flag-jp.svg'
 import flagKr from '../../assets/icons/flag-kr.svg'
 import {
   PRICE_CHIPS,
@@ -26,7 +27,6 @@ export function PopularCarsSection({
 }: PopularCarsSectionProps) {
   const [selectedMaxPrice, setSelectedMaxPrice] = useState<number | null>(null)
   const [pageIndex, setPageIndex] = useState(0)
-  const [showAll, setShowAll] = useState(false)
 
   const filteredCars = useMemo(() => {
     if (selectedMaxPrice === null) return catalog.cars
@@ -36,10 +36,10 @@ export function PopularCarsSection({
   const pageSize = 3
   const totalPages = Math.max(1, Math.ceil(filteredCars.length / pageSize))
   const safePage = Math.min(pageIndex, totalPages - 1)
-
-  const visibleCars = showAll
-    ? filteredCars
-    : filteredCars.slice(safePage * pageSize, safePage * pageSize + pageSize)
+  const visibleCars = filteredCars.slice(
+    safePage * pageSize,
+    safePage * pageSize + pageSize,
+  )
 
   const handleSelectPrice = (maxPrice: number) => {
     setSelectedMaxPrice((prev) => (prev === maxPrice ? null : maxPrice))
@@ -47,13 +47,16 @@ export function PopularCarsSection({
   }
 
   const handlePrev = () => {
-    setShowAll(false)
     setPageIndex((prev) => (prev > 0 ? prev - 1 : totalPages - 1))
   }
 
   const handleNext = () => {
-    setShowAll(false)
     setPageIndex((prev) => (prev + 1 < totalPages ? prev + 1 : 0))
+  }
+
+  const catalogParams = new URLSearchParams({ country: catalog.key })
+  if (selectedMaxPrice !== null) {
+    catalogParams.set('maxPrice', String(selectedMaxPrice))
   }
 
   return (
@@ -130,13 +133,12 @@ export function PopularCarsSection({
             </svg>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowAll((prev) => !prev)}
-            className="h-[44px] w-full max-w-[420px] rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+          <Link
+            to={`/catalog?${catalogParams.toString()}`}
+            className="h-[44px] w-full max-w-[420px] rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors flex items-center justify-center"
           >
-            {showAll ? 'Свернуть' : 'Смотреть все'}
-          </button>
+            Смотреть все
+          </Link>
 
           <button
             type="button"

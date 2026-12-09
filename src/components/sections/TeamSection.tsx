@@ -20,7 +20,7 @@ export function TeamSection() {
   const visibleMembers = TEAM_MEMBERS.slice(startIndex, startIndex + visibleCount)
 
   return (
-    <section id="team" className="py-12 md:py-16 bg-white">
+    <section id="about" className="py-12 md:py-16 bg-white">
       <div className="container-page">
         <div className="flex items-center justify-between gap-4">
           <h2 className="font-display-italic text-[28px] md:text-[34px] leading-tight uppercase text-[#161E2E]">

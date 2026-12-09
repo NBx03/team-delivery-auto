@@ -1,26 +1,24 @@
 import { useState, type FormEvent } from 'react'
-import heroBg from '../../assets/images/hero-bg.png'
-import pinIcon from '../../assets/icons/pin.svg'
+import { useNavigate } from 'react-router-dom'
 import carIcon from '../../assets/icons/car.svg'
+import pinIcon from '../../assets/icons/pin.svg'
+import heroBg from '../../assets/images/hero-bg.png'
 import { CAR_TYPES, DELIVERY_REGIONS, HERO_CONTENT } from '../../data/sections'
 import { SelectField } from '../ui/SelectField'
 import { Header } from './Header'
 
-interface HeroSectionProps {
-  onCalculate: (subject: string) => void
-}
-
-export function HeroSection({ onCalculate }: HeroSectionProps) {
+export function HeroSection() {
+  const navigate = useNavigate()
   const [region, setRegion] = useState('')
   const [carType, setCarType] = useState('')
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
-    const regionLabel =
-      DELIVERY_REGIONS.find((r) => r.value === region)?.label || 'Не указан'
-    const typeLabel =
-      CAR_TYPES.find((c) => c.value === carType)?.label || 'Не указан'
-    onCalculate(`Расчёт стоимости (регион: ${regionLabel}, тип: ${typeLabel})`)
+    const params = new URLSearchParams()
+    if (carType) params.set('type', carType)
+    if (region) params.set('region', region)
+    const qs = params.toString()
+    navigate(qs ? `/catalog?${qs}` : '/catalog')
   }
 
   return (
