@@ -1,0 +1,42 @@
+:root {
+  /* Colors */
+  --color-bg-page: #ffffff;
+  --color-bg-muted: #f2eff2;
+  --color-surface-card: #f4f0f4;
+  --color-surface-glass: rgba(255, 255, 255, 0.82);
+
+  --color-hero-top: #071e4f;
+  --color-hero-mid: #092051;
+  --color-hero-bottom: #0f2c68;
+  --color-hero-form: rgba(26, 47, 92, 0.9);
+
+  --color-banner-start: #123888;
+  --color-banner-mid: #133275;
+  --color-banner-end: #091a3f;
+
+  --color-primary: #0d3ea8;
+  --color-primary-hover: #0b3490;
+  --color-primary-border: rgba(13, 62, 168, 0.4);
+
+  --color-ink: #161e2e;
+  --color-ink-muted: #6e7485;
+  --color-ink-subtle: #8c92a2;
+
+  --color-whatsapp: #25d366;
+  --color-telegram: #2aabee;
+  --color-vk: #0077ff;
+
+  --color-modal-backdrop: rgba(22, 26, 34, 0.72);
+  --color-modal-surface: #46464b;
+  --color-modal-disabled: #8b8c8f;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Montserrat', 'Inter', sans-serif;
+
+  /* Layout & Radii */
+  --container-max: 1480px;
+  --radius-card: 20px;
+  --radius-banner: 28px;
+  --radius-control: 12px;
+}
