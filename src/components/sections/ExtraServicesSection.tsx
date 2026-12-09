@@ -86,9 +86,9 @@ export function ExtraServicesSection({ onConsult }: ExtraServicesSectionProps) {
   return (
     <section className="py-10 bg-[#F2EFF2]">
       <div className="container-page">
-        <div className="bg-white rounded-[28px] px-6 py-10 md:px-10 md:py-12">
+        <div className="bg-white rounded-[24px] sm:rounded-[28px] px-5 py-8 sm:px-8 sm:py-10 lg:px-10 lg:py-12">
           <div className="text-center max-w-[820px] mx-auto">
-            <h2 className="font-display-italic text-[28px] md:text-[34px] leading-tight uppercase text-[#161E2E]">
+            <h2 className="font-display-italic text-[24px] sm:text-[30px] lg:text-[34px] leading-tight uppercase text-[#161E2E]">
               ДОПОЛНИТЕЛЬНЫЕ УСЛУГИ
             </h2>
             <p className="mt-2 text-[14px] text-[#6E7485]">
@@ -97,7 +97,7 @@ export function ExtraServicesSection({ onConsult }: ExtraServicesSectionProps) {
             </p>
           </div>
 
-          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
+          <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {EXTRA_SERVICES.map((service) => (
               <div
                 key={service.id}

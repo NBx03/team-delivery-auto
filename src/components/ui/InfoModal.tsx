@@ -70,7 +70,7 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
       aria-labelledby="info-modal-title"
     >
       <div
-        className="relative w-full max-w-[620px] rounded-[24px] bg-white text-[#161E2E] p-7 md:p-8 shadow-2xl max-h-[85vh] overflow-y-auto"
+        className="relative w-full max-w-[620px] rounded-[20px] sm:rounded-[24px] bg-white text-[#161E2E] p-5 sm:p-7 md:p-8 shadow-2xl max-h-[88vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -84,7 +84,7 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
 
         <h3
           id="info-modal-title"
-          className="font-display-italic text-[24px] leading-tight uppercase pr-8"
+          className="font-display-italic text-[20px] sm:text-[24px] leading-tight uppercase pr-8"
         >
           {isRequisites ? 'РЕКВИЗИТЫ' : 'ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ'}
         </h3>

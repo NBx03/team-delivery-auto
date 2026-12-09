@@ -225,11 +225,11 @@ export function CatalogFilterBar({
         />
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-end gap-5">
+      <div className="mt-4 flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 sm:gap-5">
         <button
           type="button"
           onClick={onReset}
-          className="text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors flex items-center gap-1.5 cursor-pointer"
+          className="h-9 sm:h-auto text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
         >
           <span>Сбросить все</span>
           <span aria-hidden="true" className="text-[15px] leading-none">
@@ -239,7 +239,7 @@ export function CatalogFilterBar({
 
         <button
           type="submit"
-          className="h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] md:text-[14px] font-medium transition-colors cursor-pointer"
+          className="w-full sm:w-auto h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] md:text-[14px] font-medium transition-colors cursor-pointer"
         >
           Применить фильтры
         </button>

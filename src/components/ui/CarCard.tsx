@@ -64,7 +64,7 @@ export function CarCard({ car, onRequest, variant = 'home' }: CarCardProps) {
       </div>
 
       <div className="pt-4 px-1 flex flex-col flex-1">
-        <h3 className="text-[18px] font-medium text-[#161E2E] leading-snug">
+        <h3 className="text-[17px] sm:text-[18px] font-medium text-[#161E2E] leading-snug">
           <Link
             to={`/car/${car.id}`}
             onClick={(e) => e.stopPropagation()}
@@ -77,8 +77,8 @@ export function CarCard({ car, onRequest, variant = 'home' }: CarCardProps) {
           {car.year} • {car.fuel} • {car.mileage}
         </p>
 
-        <div className="mt-4 pt-1 flex items-center justify-between gap-3">
-          <span className="text-[20px] font-medium text-[#161E2E] whitespace-nowrap">
+        <div className="mt-4 pt-1 flex items-center justify-between gap-2 sm:gap-3">
+          <span className="text-[18px] sm:text-[20px] font-medium text-[#161E2E] whitespace-nowrap">
             {car.priceFormatted}
           </span>
           <button
@@ -87,7 +87,7 @@ export function CarCard({ car, onRequest, variant = 'home' }: CarCardProps) {
               e.stopPropagation()
               onRequest(car)
             }}
-            className={`h-[42px] px-5 rounded-[10px] text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            className={`h-[40px] sm:h-[42px] px-4 sm:px-5 rounded-[10px] text-[13px] sm:text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
               isCatalog
                 ? 'bg-white border border-[#E7E4EA] text-[#161E2E] hover:bg-[#0D3EA8] hover:border-[#0D3EA8] hover:text-white'
                 : 'bg-white text-[#161E2E] hover:bg-[#0D3EA8] hover:text-white'

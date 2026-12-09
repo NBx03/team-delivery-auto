@@ -831,7 +831,13 @@ export const COUNTRY_CATALOGS: CountryCatalog[] = [
 ]
 
 export function getCarById(id: string): CarItem | undefined {
-  return CARS.find((car) => car.id === id)
+  const bySlug = CARS.find((car) => car.id === id)
+  if (bySlug) return bySlug
+  if (/^\d+$/.test(id)) {
+    const idx = Number(id) - 1
+    if (idx >= 0 && idx < CARS.length) return CARS[idx]
+  }
+  return undefined
 }
 
 export function filterCars(params: CarFilterParams): CarItem[] {

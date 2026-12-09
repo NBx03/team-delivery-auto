@@ -58,14 +58,14 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
       {/* Subtle watermark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none font-display-italic text-[140px] md:text-[210px] leading-none text-white/[0.03] absolute left-6 bottom-6 tracking-tight"
+        className="pointer-events-none select-none font-display-italic text-[88px] sm:text-[140px] lg:text-[210px] leading-none text-white/[0.03] absolute left-4 sm:left-6 bottom-6 tracking-tight"
       >
         AVTREN
       </div>
 
-      <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div className="container-page relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         <div className="lg:col-span-5">
-          <h2 className="font-display-italic text-[32px] md:text-[38px] leading-tight uppercase">
+          <h2 className="font-display-italic text-[28px] sm:text-[34px] lg:text-[38px] leading-tight uppercase">
             {CONTACTS_CONTENT.title}
           </h2>
           <p className="mt-2.5 text-[14px] text-white/75 max-w-[300px] leading-relaxed">
@@ -106,7 +106,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="rounded-[24px] bg-white/[0.08] border border-white/10 backdrop-blur-xs p-6 md:p-8">
+          <div className="rounded-[22px] sm:rounded-[24px] bg-white/[0.08] border border-white/10 backdrop-blur-xs p-5 sm:p-6 md:p-8">
             {submitted ? (
               <div className="py-12 text-center">
                 <h3 className="font-display-italic text-[26px] uppercase">
@@ -132,7 +132,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
               </div>
             ) : (
               <form onSubmit={handleSubmit}>
-                <h3 className="font-display-italic text-[26px] md:text-[30px] leading-tight uppercase">
+                <h3 className="font-display-italic text-[24px] sm:text-[26px] md:text-[30px] leading-tight uppercase">
                   ОСТАВЬТЕ ЗАЯВКУ
                 </h3>
                 <p className="text-[13px] text-white/70 mt-1">
@@ -216,7 +216,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                   <button
                     type="submit"
                     disabled={!canSubmit}
-                    className={`h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
+                    className={`w-full sm:w-auto h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
                       canSubmit
                         ? 'bg-[#0D3EA8] hover:bg-[#0B3490] text-white cursor-pointer'
                         : 'bg-[#8B8C8F] text-white/70 cursor-not-allowed'

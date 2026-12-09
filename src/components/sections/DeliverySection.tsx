@@ -41,7 +41,7 @@ export function DeliverySection({ onConsult }: DeliverySectionProps) {
   return (
     <section
       id="delivery"
-      className="relative bg-[#F2EFF2] py-16 md:py-20 overflow-hidden"
+      className="relative bg-[#F2EFF2] py-12 sm:py-16 md:py-20 overflow-hidden"
     >
       {/* Russia map backdrop */}
       <img
@@ -61,7 +61,7 @@ export function DeliverySection({ onConsult }: DeliverySectionProps) {
 
       <div className="container-page relative z-10">
         <div className="text-center max-w-[420px] mx-auto">
-          <h2 className="font-display-italic text-[32px] md:text-[38px] leading-tight uppercase text-[#161E2E]">
+          <h2 className="font-display-italic text-[28px] sm:text-[32px] md:text-[38px] leading-tight uppercase text-[#161E2E]">
             {DELIVERY_SECTION_CONTENT.title}
           </h2>
           <p className="mt-2 text-[14px] md:text-[15px] leading-snug">
@@ -86,7 +86,7 @@ export function DeliverySection({ onConsult }: DeliverySectionProps) {
 
         <form
           onSubmit={handleSubmit}
-          className="mt-8 mx-auto w-full max-w-[376px] rounded-[22px] bg-white/75 backdrop-blur-md border border-white/70 p-5 shadow-sm"
+          className="mt-7 sm:mt-8 mx-auto w-full max-w-[376px] rounded-[22px] bg-white/75 backdrop-blur-md border border-white/70 p-4 sm:p-5 shadow-sm"
         >
           <div className="space-y-2.5">
             <SelectField

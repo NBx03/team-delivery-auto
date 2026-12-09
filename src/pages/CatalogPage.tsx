@@ -235,7 +235,7 @@ export function CatalogPage() {
           )}
         </nav>
 
-        <h1 className="mt-3 font-display-italic text-[30px] md:text-[38px] leading-tight uppercase text-[#161E2E]">
+        <h1 className="mt-3 font-display-italic text-[26px] sm:text-[32px] lg:text-[38px] leading-tight uppercase text-[#161E2E]">
           {pageTitle}
         </h1>
 
@@ -288,12 +288,12 @@ export function CatalogPage() {
                 }}
                 options={SORT_OPTIONS}
                 showResetOption={false}
-                className="w-[205px]"
+                className="w-full sm:w-[205px]"
                 buttonClassName="h-[38px] px-4 rounded-[10px] bg-[#F4F0F4] border border-transparent hover:bg-[#EAE5EC]"
               />
             </div>
 
-            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {visibleCars.map((car) => (
                 <CarCard
                   key={car.id}
@@ -305,13 +305,13 @@ export function CatalogPage() {
             </div>
 
             {(hasMore || totalPages > 1) && (
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+              <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                 <div>
                   {hasMore && (
                     <button
                       type="button"
                       onClick={() => setExtraPages((prev) => prev + 1)}
-                      className="h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+                      className="w-full sm:w-auto h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
                     >
                       Показать ещё
                     </button>
@@ -321,7 +321,7 @@ export function CatalogPage() {
                 {totalPages > 1 && (
                   <nav
                     aria-label="Пагинация"
-                    className="flex items-center gap-1"
+                    className="flex flex-wrap items-center justify-center sm:justify-end gap-1"
                   >
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                       (page) => {

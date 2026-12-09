@@ -229,7 +229,7 @@ export function CarDetailPage() {
           {/* Right: Title, Price & Specs */}
           <div className="lg:col-span-6">
             <div>
-              <h1 className="font-display-italic text-[28px] md:text-[34px] leading-tight uppercase text-[#161E2E]">
+              <h1 className="font-display-italic text-[24px] sm:text-[28px] lg:text-[34px] leading-tight uppercase text-[#161E2E]">
                 {car.title}, {car.year} Г.
               </h1>
               <p className="mt-1 text-[13px] text-[#8C92A2] uppercase tracking-wide">
@@ -248,19 +248,19 @@ export function CarDetailPage() {
               </div>
             </div>
 
-            <div className="mt-5 rounded-[20px] bg-[#F4F0F4] p-6">
-              <div className="text-[26px] font-semibold text-[#161E2E] leading-tight">
+            <div className="mt-5 rounded-[20px] bg-[#F4F0F4] p-5 sm:p-6">
+              <div className="text-[22px] sm:text-[26px] font-semibold text-[#161E2E] leading-tight">
                 от {car.priceFormatted}
               </div>
               <div className="text-[13px] text-[#6E7485] mt-1">
                 Срок доставки — {car.deliveryDays}
               </div>
 
-              <div className="mt-5 flex items-center gap-2.5">
+              <div className="mt-5 flex items-center gap-2 sm:gap-2.5">
                 <button
                   type="button"
                   onClick={handleRequestMain}
-                  className="flex-1 h-[46px] rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+                  className="flex-1 min-w-0 h-[44px] sm:h-[46px] px-4 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] sm:text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Оставить заявку
                 </button>
@@ -268,7 +268,7 @@ export function CarDetailPage() {
               </div>
             </div>
 
-            <div className="mt-4 rounded-[20px] bg-[#F4F0F4] p-6">
+            <div className="mt-4 rounded-[20px] bg-[#F4F0F4] p-5 sm:p-6">
               <h2 className="text-[16px] font-medium text-[#161E2E]">
                 Характеристики автомобиля
               </h2>
@@ -333,12 +333,12 @@ export function CarDetailPage() {
         </div>
 
         {/* Similar cars */}
-        <section className="mt-16 pt-4">
-          <h2 className="font-display-italic text-[28px] md:text-[34px] leading-tight uppercase text-[#161E2E]">
+        <section className="mt-12 sm:mt-16 pt-4">
+          <h2 className="font-display-italic text-[24px] sm:text-[28px] lg:text-[34px] leading-tight uppercase text-[#161E2E]">
             ВАМ МОЖЕТ ПОНРАВИТЬСЯ
           </h2>
 
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleSimilar.map((item) => (
               <CarCard
                 key={item.id}

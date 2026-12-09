@@ -9,7 +9,7 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
     <section className="py-12 md:py-16 bg-white overflow-hidden">
       <div className="container-page">
         <div className="text-center">
-          <h2 className="font-display-italic text-[30px] md:text-[38px] leading-tight uppercase text-[#161E2E]">
+          <h2 className="font-display-italic text-[26px] sm:text-[32px] lg:text-[38px] leading-tight uppercase text-[#161E2E]">
             ЭТАПЫ РАБОТЫ
           </h2>
           <p className="mt-1.5 text-[14px] text-[#6E7485]">
@@ -17,11 +17,11 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
           </p>
         </div>
 
-        <div className="mt-8 flex flex-col md:flex-row gap-5">
+        <div className="mt-7 sm:mt-8 flex flex-col sm:flex-row gap-4 sm:gap-5">
           {WORK_STAGES.map((stage) => (
             <article
               key={stage.number}
-              className="relative rounded-[22px] bg-[#F4F0F4] p-7 min-h-[268px] overflow-hidden flex flex-col justify-between md:w-[calc((100%-40px)/3.06)] shrink-0"
+              className="relative rounded-[22px] bg-[#F4F0F4] p-5 sm:p-7 min-h-[210px] sm:min-h-[248px] lg:min-h-[268px] overflow-hidden flex flex-col justify-between w-full sm:w-[calc((100%-20px)/2.05)] lg:w-[calc((100%-40px)/3.06)] shrink-0"
             >
               <div className="relative z-10">
                 <h3 className="text-[20px] font-medium text-[#161E2E]">
@@ -44,7 +44,7 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
 
               <span
                 aria-hidden="true"
-                className="pointer-events-none select-none font-display-italic text-[152px] leading-none text-[#EAE5EC] absolute right-4 -bottom-7"
+                className="pointer-events-none select-none font-display-italic text-[110px] sm:text-[132px] lg:text-[152px] leading-none text-[#EAE5EC] absolute right-4 -bottom-5 sm:-bottom-7"
               >
                 {stage.number}
               </span>

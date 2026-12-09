@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logoLight from '../../assets/images/logo-avtren-light.png'
 import { HEADER_PHONES, NAV_ITEMS } from '../../data/navigation'
@@ -5,17 +6,36 @@ import { AppLink } from '../ui/AppLink'
 import { SocialButtons } from '../ui/SocialButtons'
 
 export function Header() {
-  const { pathname, search } = useLocation()
+  const { pathname, search, hash } = useLocation()
   const currentUrl = `${pathname}${search}`
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname, search, hash])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.body.style.overflow = prevOverflow
+      document.removeEventListener('keydown', handleKey)
+    }
+  }, [menuOpen])
 
   return (
-    <header className="relative z-20 pt-5 pb-3">
+    <header className="relative z-30 pt-4 pb-2.5 lg:pt-5 lg:pb-3">
       <div className="container-page flex items-center justify-between gap-4">
         <Link to="/" className="shrink-0 block">
           <img
             src={logoLight}
             alt="AVTREN"
-            className="h-[34px] w-auto object-contain"
+            className="h-[28px] sm:h-[34px] w-auto object-contain"
           />
         </Link>
 
@@ -42,7 +62,7 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex items-center gap-5 shrink-0">
+        <div className="flex items-center gap-3 sm:gap-5 shrink-0">
           <div className="hidden xl:flex items-center gap-6 text-right">
             {HEADER_PHONES.map((item) => (
               <a key={item.phone} href={item.href} className="block group">
@@ -54,8 +74,122 @@ export function Header() {
             ))}
           </div>
 
-          <SocialButtons variant="glass" size="sm" />
+          <div className="hidden sm:block">
+            <SocialButtons variant="glass" size="sm" />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Открыть меню"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="lg:hidden w-10 h-10 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5">
+              <path
+                d="M4 7h16M4 12h16M4 17h16"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
         </div>
+      </div>
+
+      {/* Mobile & Tablet slide-over drawer (<1024px) */}
+      <div
+        className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
+          menuOpen
+            ? 'opacity-100 pointer-events-auto'
+            : 'opacity-0 pointer-events-none'
+        }`}
+        aria-hidden={!menuOpen}
+      >
+        <div
+          className="absolute inset-0 bg-black/60 backdrop-blur-xs"
+          onClick={() => setMenuOpen(false)}
+        />
+
+        <aside
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Мобильное меню"
+          className={`absolute inset-y-0 right-0 w-full max-w-[340px] flex flex-col justify-between p-6 text-white shadow-2xl transition-transform duration-300 ${
+            menuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+          style={{
+            background:
+              'linear-gradient(155deg, #071E4F 0%, #092051 55%, #16336F 100%)',
+          }}
+        >
+          <div>
+            <div className="flex items-center justify-between">
+              <Link
+                to="/"
+                onClick={() => setMenuOpen(false)}
+                className="block shrink-0"
+              >
+                <img
+                  src={logoLight}
+                  alt="AVTREN"
+                  className="h-[28px] w-auto object-contain"
+                />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Закрыть меню"
+                className="w-9 h-9 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <nav aria-label="Мобильная навигация" className="mt-8 space-y-1.5">
+              {NAV_ITEMS.map((item) => {
+                const active =
+                  item.href.startsWith('/catalog') && currentUrl === item.href
+                return (
+                  <AppLink
+                    key={item.href}
+                    to={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`block px-4 py-3 rounded-[12px] text-[15px] font-medium transition-colors ${
+                      active
+                        ? 'bg-white/15 text-white border border-white/20'
+                        : 'text-white/85 hover:text-white hover:bg-white/10 border border-transparent'
+                    }`}
+                  >
+                    {item.label}
+                  </AppLink>
+                )
+              })}
+            </nav>
+          </div>
+
+          <div className="pt-6 border-t border-white/15 space-y-5">
+            <div className="space-y-3">
+              {HEADER_PHONES.map((item) => (
+                <a key={item.phone} href={item.href} className="block group">
+                  <div className="text-[17px] font-medium text-white group-hover:text-white/80 transition-colors">
+                    {item.phone}
+                  </div>
+                  <div className="text-[12px] text-white/60">{item.region}</div>
+                </a>
+              ))}
+            </div>
+
+            <div>
+              <div className="text-[12px] text-white/60 mb-2.5">
+                Мы в соцсетях
+              </div>
+              <SocialButtons variant="glass" size="md" />
+            </div>
+          </div>
+        </aside>
       </div>
     </header>
   )

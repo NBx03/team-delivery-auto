@@ -93,12 +93,12 @@ export function ReviewsSection() {
   return (
     <section id="reviews" className="py-12 md:py-16 bg-[#F2EFF2] overflow-hidden">
       <div className="container-page">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <h2 className="font-display-italic text-[30px] md:text-[36px] leading-tight uppercase text-[#161E2E]">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
+          <h2 className="font-display-italic text-[26px] sm:text-[32px] lg:text-[36px] leading-tight uppercase text-[#161E2E]">
             ОТЗЫВЫ
           </h2>
 
-          <div className="flex items-center gap-6 md:gap-10 flex-wrap">
+          <div className="flex items-center gap-5 sm:gap-8 lg:gap-10 flex-wrap">
             {RATING_PLATFORMS.map((plat) => (
               <div key={plat.name} className="flex items-center gap-3">
                 <PlatformIcon type={plat.badgeType} />
@@ -119,11 +119,11 @@ export function ReviewsSection() {
           </div>
         </div>
 
-        <div className="mt-7 flex flex-col md:flex-row gap-5">
+        <div className="mt-7 flex flex-col sm:flex-row gap-4 sm:gap-5">
           {orderedReviews.map((review) => (
             <article
               key={review.id}
-              className="rounded-[20px] bg-white p-6 flex flex-col justify-between min-h-[214px] md:w-[calc((100%-20px)/2)] lg:w-[calc((100%-40px)/3.06)] shrink-0"
+              className="rounded-[20px] bg-white p-5 sm:p-6 flex flex-col justify-between min-h-[200px] sm:min-h-[214px] w-full sm:w-[calc((100%-20px)/2.05)] lg:w-[calc((100%-40px)/3.06)] shrink-0"
             >
               <div>
                 <div className="flex items-center gap-3.5">

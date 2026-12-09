@@ -54,7 +54,7 @@ export function PhotoSliderModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1B1D22]/92 backdrop-blur-xs flex flex-col justify-between p-4 md:p-7"
+      className="fixed inset-0 z-50 bg-[#1B1D22]/92 backdrop-blur-xs flex flex-col justify-between p-3 sm:p-5 md:p-7"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -65,7 +65,7 @@ export function PhotoSliderModal({
           type="button"
           onClick={onClose}
           aria-label="Закрыть просмотрщик"
-          className="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -95,7 +95,7 @@ export function PhotoSliderModal({
         )}
 
         <div className="w-full max-w-[820px] flex flex-col">
-          <div className="relative rounded-[20px] overflow-hidden aspect-[16/10] bg-black/50">
+          <div className="relative rounded-[14px] sm:rounded-[20px] overflow-hidden aspect-[16/10] bg-black/50">
             <img
               src={images[safeIndex]}
               alt={`${title} — фото ${safeIndex + 1} из ${total}`}
@@ -127,7 +127,7 @@ export function PhotoSliderModal({
             )}
           </div>
 
-          <div className="mt-3 rounded-[16px] bg-[#55575E]/90 backdrop-blur-md px-4 py-3 md:px-5 md:py-3.5 flex flex-wrap items-center justify-between gap-3 text-white">
+          <div className="mt-3 rounded-[14px] sm:rounded-[16px] bg-[#55575E]/90 backdrop-blur-md px-4 py-3 md:px-5 md:py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-white">
             <div className="min-w-0">
               <div className="text-[14px] md:text-[15px] font-medium uppercase truncate">
                 {title}
@@ -142,11 +142,11 @@ export function PhotoSliderModal({
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center justify-between sm:justify-end gap-2.5">
               <button
                 type="button"
                 onClick={onRequest}
-                className="h-[40px] px-5 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                className="flex-1 sm:flex-none h-[40px] px-4 sm:px-5 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
               >
                 Оставить заявку
               </button>
@@ -176,7 +176,7 @@ export function PhotoSliderModal({
       </div>
 
       <div
-        className="flex items-center justify-center gap-2 overflow-x-auto py-1"
+        className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-1"
         onClick={(e) => e.stopPropagation()}
       >
         {images.map((src, idx) => {
@@ -187,7 +187,7 @@ export function PhotoSliderModal({
               type="button"
               onClick={() => onChangeIndex(idx)}
               aria-label={`Показать фото ${idx + 1}`}
-              className={`w-[86px] h-[56px] rounded-[10px] overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
+              className={`w-[68px] h-[46px] sm:w-[86px] sm:h-[56px] rounded-[8px] sm:rounded-[10px] overflow-hidden border-2 shrink-0 transition-all cursor-pointer ${
                 active
                   ? 'border-white opacity-100'
                   : 'border-transparent opacity-55 hover:opacity-90'

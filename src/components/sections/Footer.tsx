@@ -14,18 +14,18 @@ export function Footer({ onOpenLegal }: FooterProps) {
   return (
     <footer className="relative z-20 -mt-7 rounded-t-[28px] bg-white pt-10 pb-8 text-[#161E2E]">
       <div className="container-page">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-2 sm:grid-cols-12 gap-x-6 gap-y-8 items-start">
+          <div className="col-span-2 lg:col-span-2">
             <Link to="/" className="inline-block">
               <img
                 src={logoDark}
                 alt="AVTREN"
-                className="h-[34px] w-auto object-contain"
+                className="h-[30px] sm:h-[34px] w-auto object-contain"
               />
             </Link>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="col-span-1 sm:col-span-3 lg:col-span-2">
             <div className="text-[13px] font-medium text-[#161E2E]">
               Каталог
             </div>
@@ -43,7 +43,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="col-span-1 sm:col-span-3 lg:col-span-2">
             <div className="text-[13px] font-medium text-[#161E2E]">
               Навигация
             </div>
@@ -61,12 +61,12 @@ export function Footer({ onOpenLegal }: FooterProps) {
             </ul>
           </div>
 
-          <div className="md:col-span-6 flex flex-col items-start md:items-end justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-6 md:gap-8">
+          <div className="col-span-2 sm:col-span-6 lg:col-span-6 flex flex-col items-start sm:items-end justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-8">
               {HEADER_PHONES.map((item) => (
                 <a key={item.phone} href={item.href} className="block group">
                   <div className="text-[12px] text-[#8C92A2]">{item.region}</div>
-                  <div className="text-[20px] font-medium text-[#161E2E] group-hover:text-[#0D3EA8] transition-colors mt-0.5 whitespace-nowrap">
+                  <div className="text-[18px] sm:text-[20px] font-medium text-[#161E2E] group-hover:text-[#0D3EA8] transition-colors mt-0.5 whitespace-nowrap">
                     {item.phone}
                   </div>
                 </a>

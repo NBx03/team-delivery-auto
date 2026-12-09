@@ -11,7 +11,7 @@ export function ConsultBannerSection({ onConsult }: ConsultBannerSectionProps) {
     <section className="py-8 md:py-10 bg-white">
       <div className="container-page">
         <div
-          className="relative rounded-[28px] overflow-hidden px-7 py-10 md:px-14 md:py-14 text-white"
+          className="relative rounded-[24px] sm:rounded-[28px] overflow-hidden px-5 py-8 sm:px-10 sm:py-12 lg:px-14 lg:py-14 text-white"
           style={{
             background:
               'linear-gradient(110deg, #123888 0%, #133275 52%, #091A3F 100%)',
@@ -21,7 +21,7 @@ export function ConsultBannerSection({ onConsult }: ConsultBannerSectionProps) {
             src={bannerCoupe}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none select-none hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-[58%] max-w-[800px] object-contain opacity-40 mix-blend-luminosity"
+            className="pointer-events-none select-none hidden lg:block absolute right-0 top-1/2 -translate-y-1/2 w-[58%] max-w-[800px] object-contain opacity-40 mix-blend-luminosity"
           />
           <div
             aria-hidden="true"
@@ -33,7 +33,7 @@ export function ConsultBannerSection({ onConsult }: ConsultBannerSectionProps) {
           />
 
           <div className="relative z-10 max-w-[600px]">
-            <h2 className="font-display-italic text-[26px] sm:text-[32px] md:text-[36px] leading-[1.15] uppercase">
+            <h2 className="font-display-italic text-[24px] sm:text-[32px] md:text-[36px] leading-[1.15] uppercase">
               {CONSULT_BANNER_CONTENT.titleLine1}
               <br />
               {CONSULT_BANNER_CONTENT.titleLine2}

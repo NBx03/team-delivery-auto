@@ -23,7 +23,7 @@ export function TeamSection() {
     <section id="about" className="py-12 md:py-16 bg-white">
       <div className="container-page">
         <div className="flex items-center justify-between gap-4">
-          <h2 className="font-display-italic text-[28px] md:text-[34px] leading-tight uppercase text-[#161E2E]">
+          <h2 className="font-display-italic text-[24px] sm:text-[30px] lg:text-[34px] leading-tight uppercase text-[#161E2E]">
             НАША КОМАНДА
           </h2>
 
@@ -63,7 +63,7 @@ export function TeamSection() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {visibleMembers.map((member) => (
             <article
               key={member.id}

@@ -69,7 +69,7 @@ export function RequestModal({
       aria-labelledby="request-modal-title"
     >
       <div
-        className="relative w-full max-w-[540px] rounded-[24px] bg-[#46464B] text-white p-7 md:p-8 shadow-2xl"
+        className="relative w-full max-w-[540px] max-h-[92vh] overflow-y-auto rounded-[20px] sm:rounded-[24px] bg-[#46464B] text-white p-5 sm:p-7 md:p-8 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -101,7 +101,7 @@ export function RequestModal({
           <form onSubmit={handleSubmit}>
             <h3
               id="request-modal-title"
-              className="font-display-italic text-[28px] leading-tight uppercase"
+              className="font-display-italic text-[22px] sm:text-[28px] leading-tight uppercase pr-8"
             >
               ОСТАВЬТЕ ЗАЯВКУ
             </h3>
@@ -183,7 +183,7 @@ export function RequestModal({
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className={`h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
+                className={`w-full sm:w-auto h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
                   canSubmit
                     ? 'bg-[#0D3EA8] hover:bg-[#0B3490] text-white cursor-pointer'
                     : 'bg-[#8B8C8F] text-white/70 cursor-not-allowed'

@@ -7,7 +7,7 @@ export function BrandLogosSection() {
       className="relative z-10 -mt-7 rounded-t-[28px] bg-white pt-8 pb-6"
     >
       <div className="container-page">
-        <div className="flex items-center justify-between gap-5 overflow-x-auto py-2 no-scrollbar">
+        <div className="flex items-center justify-start lg:justify-between gap-6 lg:gap-5 overflow-x-auto py-2 no-scrollbar scroll-smooth">
           {BRAND_LOGOS.map((brand) => (
             <div
               key={brand.name}

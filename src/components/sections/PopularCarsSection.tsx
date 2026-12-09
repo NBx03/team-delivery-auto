@@ -74,7 +74,7 @@ export function PopularCarsSection({
           />
         </div>
 
-        <div className="mt-4 flex items-center gap-2 flex-wrap">
+        <div className="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
           {PRICE_CHIPS.map((chip) => {
             const active = selectedMaxPrice === chip.maxPrice
             return (
@@ -82,7 +82,7 @@ export function PopularCarsSection({
                 key={chip.maxPrice}
                 type="button"
                 onClick={() => handleSelectPrice(chip.maxPrice)}
-                className={`h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer ${
+                className={`h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
                   active
                     ? 'bg-[#0D3EA8] text-white'
                     : 'bg-[#F4F0F4] text-[#161E2E] hover:bg-[#E7E2E8]'
@@ -108,7 +108,7 @@ export function PopularCarsSection({
             </button>
           </div>
         ) : (
-          <div className="mt-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {visibleCars.map((car) => (
               <CarCard key={car.id} car={car} onRequest={onRequestCar} />
             ))}
