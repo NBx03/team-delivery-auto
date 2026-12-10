@@ -1,5 +1,17 @@
-.env.local
-_figma_tmp/
+# Environment
+.env
+**/.env.local
+
+# Frontend
 node_modules/
 dist/
 *.tsbuildinfo
+
+# Backend
+backend/.venv/
+backend/__pycache__/
+backend/*.db*
+backend/uploads/
+
+# Temp
+_figma_tmp/
