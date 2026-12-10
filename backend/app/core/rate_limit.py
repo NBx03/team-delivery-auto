@@ -63,16 +63,39 @@ class InMemoryRateLimiter:
             return True, 0
 
 
+_TRUSTED_PROXY_HOSTS = {"127.0.0.1", "::1", "localhost", "testclient"}
+
+
 def extract_client_ip(request: Request) -> str:
-    """Extract client IP address from X-Forwarded-For or ASGI client tuple."""
-    forwarded = request.headers.get("x-forwarded-for")
+    """
+    Extract the real client IP address behind a reverse proxy (Caddy).
+
+    When Uvicorn runs with `--proxy-headers --forwarded-allow-ips=127.0.0.1`,
+    ASGI `request.client.host` is already rewritten to the real client IP.
+    If `request.client.host` is still a local proxy/test address, fall back to
+    `X-Real-IP` or `X-Forwarded-For` (rightmost non-proxy hop to resist spoofing).
+    """
+    client_host = (
+        request.client.host if request.client and request.client.host else None
+    )
+
+    if client_host and client_host not in _TRUSTED_PROXY_HOSTS:
+        return client_host
+
+    real_ip = request.headers.get("x-real-ip", "").strip()
+    if real_ip:
+        return real_ip
+
+    forwarded = request.headers.get("x-forwarded-for", "")
     if forwarded:
-        first = forwarded.split(",")[0].strip()
-        if first:
-            return first
-    if request.client and request.client.host:
-        return request.client.host
-    return "unknown"
+        parts = [part.strip() for part in forwarded.split(",") if part.strip()]
+        for candidate in reversed(parts):
+            if candidate not in _TRUSTED_PROXY_HOSTS:
+                return candidate
+        if parts:
+            return parts[0]
+
+    return client_host or "unknown"
 
 
 lead_rate_limiter = InMemoryRateLimiter()

@@ -1,0 +1,19 @@
+[Unit]
+Description=AVTREN FastAPI Backend (Uvicorn)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/avtren/backend
+EnvironmentFile=/opt/avtren/backend/.env
+ExecStart=/opt/avtren/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8010 --proxy-headers --forwarded-allow-ips=127.0.0.1
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=avtren-api
+
+[Install]
+WantedBy=multi-user.target

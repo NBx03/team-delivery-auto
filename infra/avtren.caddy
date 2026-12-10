@@ -1,0 +1,27 @@
+avtren.documentics.ru {
+    root * /var/www/avtren/dist
+    encode gzip zstd
+
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8010 {
+            header_up X-Real-IP {remote_host}
+        }
+    }
+
+    handle /uploads/* {
+        reverse_proxy 127.0.0.1:8010
+    }
+
+    handle /docs* {
+        reverse_proxy 127.0.0.1:8010
+    }
+
+    handle /openapi.json {
+        reverse_proxy 127.0.0.1:8010
+    }
+
+    handle {
+        try_files {path} /index.html
+        file_server
+    }
+}

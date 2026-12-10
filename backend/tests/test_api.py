@@ -412,3 +412,77 @@ def test_bcrypt_password_hash_and_lifespan_idempotent_seed(tmp_path: Path) -> No
 
     lifespan_engine.dispose()
 
+
+def test_extract_client_ip_and_proxy_rate_limiting(client: TestClient) -> None:
+    from starlette.requests import Request
+    from app.core.rate_limit import extract_client_ip
+
+    def _make_request(client_host: str | None, headers: list[tuple[bytes, bytes]]) -> Request:
+        scope = {
+            "type": "http",
+            "method": "POST",
+            "path": "/api/leads",
+            "headers": [(k.lower(), v) for k, v in headers],
+            "client": (client_host, 12345) if client_host else None,
+        }
+        return Request(scope)
+
+    # 1) Uvicorn --proxy-headers already rewrote client.host to a real public IP
+    req_uvicorn_proxied = _make_request(
+        "198.51.100.42",
+        [(b"x-forwarded-for", b"9.9.9.9, 198.51.100.42")],
+    )
+    assert extract_client_ip(req_uvicorn_proxied) == "198.51.100.42"
+
+    # 2) Behind local proxy without --proxy-headers: X-Real-IP takes precedence
+    req_real_ip = _make_request(
+        "127.0.0.1",
+        [
+            (b"x-real-ip", b"203.0.113.10"),
+            (b"x-forwarded-for", b"1.1.1.1, 203.0.113.10"),
+        ],
+    )
+    assert extract_client_ip(req_real_ip) == "203.0.113.10"
+
+    # 3) Behind local proxy with X-Forwarded-For only: rightmost non-proxy hop wins
+    req_xff = _make_request(
+        "127.0.0.1",
+        [(b"x-forwarded-for", b"1.1.1.1, 203.0.113.77, 127.0.0.1")],
+    )
+    assert extract_client_ip(req_xff) == "203.0.113.77"
+
+    # 4) Rate limiter isolates buckets per real client IP behind proxy
+    headers = _auth_headers(client)
+    lead_rate_limiter.reset()
+    for idx in range(5):
+        r = client.post(
+            "/api/leads",
+            headers={"X-Forwarded-For": "203.0.113.11"},
+            json={
+                "name": f"User A {idx}",
+                "phone": "+7 (924) 441-41-44",
+                "source": "hero",
+            },
+        )
+        assert r.status_code == 201
+
+    # 6th request from same X-Forwarded-For IP is rate-limited
+    blocked = client.post(
+        "/api/leads",
+        headers={"X-Forwarded-For": "203.0.113.11"},
+        json={"name": "User A 6", "phone": "+7 (924) 441-41-44", "source": "hero"},
+    )
+    assert blocked.status_code == 429
+
+    # Different client IP behind Caddy still succeeds and stores its IP
+    other_ip = client.post(
+        "/api/leads",
+        headers={"X-Real-IP": "203.0.113.22"},
+        json={"name": "User B", "phone": "+7 (924) 441-41-44", "source": "hero"},
+    )
+    assert other_ip.status_code == 201
+
+    leads = client.get("/api/admin/leads", headers=headers).json()["items"]
+    ips = {lead["ip_address"] for lead in leads}
+    assert {"203.0.113.11", "203.0.113.22"}.issubset(ips)
+
