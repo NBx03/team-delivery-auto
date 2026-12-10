@@ -1,49 +1,54 @@
 # AVTREN (Team Delivery Auto)
 
-Веб-платформа для подбора, расчёта стоимости и заказа автомобилей и спецтехники из Японии, Китая и Южной Кореи с каталогом, фильтрацией, приёмом заявок и встроенной админ-панелью.
+Сайт-каталог для подбора, расчёта стоимости и заказа автомобилей и спецтехники из Японии, Китая и Южной Кореи с встроенной админ-панелью и приёмом заявок.
 
-## Технологический стек
+## Что реализовано
 
-| Слой | Технологии |
-| --- | --- |
-| **Frontend** | React 19, TypeScript 5.8, Vite 6, React Router 7, Tailwind CSS v4 |
-| **Backend** | Python 3.11+, FastAPI, Uvicorn, SQLAlchemy 2, Pydantic v2, pydantic-settings |
-| **Database & Media** | SQLite (режим `WAL`), локальное хранилище `/uploads` (конвертация в WebP через Pillow) |
-| **Auth & Security** | JWT (`PyJWT`, `HS256`), `bcrypt`, sliding-window rate limiter, honeypot-фильтрация |
-| **Tests** | `pytest`, `httpx` (`fastapi.testclient.TestClient`) |
-| **Production Infra** | Ubuntu Linux, Caddy (HTTPS + статика + reverse proxy), systemd, `sqlite3 .backup` + cron |
+- **Публичный сайт и каталог:**
+  - адаптивная главная страница (1920 / 1440 / 760 / 360px), каталог по странам (`japan`, `china`, `korea`) и детальная карточка автомобиля с полноэкранным слайдером фото;
+  - фильтрация по марке, модели, цене, году, пробегу, объёму двигателя, топливу, приводу, КПП и цвету, сортировка, пагинация и пустое состояние (empty state);
+  - устойчивость к сбоям API: при недоступности бэкенда витрина автоматически отображает локальные данные без падения интерфейса.
+- **Приём заявок:**
+  - формы в Hero-блоке, модальном окне, секции контактов и на карточке авто (с автоматической привязкой выбранной машины);
+  - валидация номера телефона, защита от ботов через honeypot-поле и rate-limit по IP.
+- **Админ-панель (`/admin`):**
+  - подключается лениво (`React.lazy`) и не попадает в основной клиентский бандл;
+  - JWT-авторизация, управление заявками (статусы, удаление, выгрузка в CSV для Excel);
+  - CRUD автомобилей с загрузкой фото (автоматическая проверка формата и сжатие в WebP);
+  - редактирование ключевых текстов, метрик и контактов сайта.
+- **Эксплуатация:**
+  - готовые конфиги для Ubuntu + Caddy + systemd и скрипт горячего бэкапа SQLite.
 
-## Границы MVP (MoSCoW)
+## Стек
 
-| Приоритет | Область | Что входит |
-| --- | --- | --- |
-| **Must** | Публичный сайт и каталог | Главная страница, каталог по странам (`japan`, `china`, `korea`), фильтры (марка, модель, кузов, цена, год, пробег, объём, топливо, привод, КПП, цвет), сортировка, карточка авто |
-| **Must** | Приём заявок | Формы в модальном окне, блоке контактов и на карточке авто; валидация телефона, запись в БД, защита honeypot + rate-limit |
-| **Must** | Админ-панель (`/admin`) | JWT-авторизация, управление заявками (статусы `new` / `in_progress` / `processed`, удаление, экспорт CSV), CRUD автомобилей, загрузка фото в WebP, редактирование текстов и контактов |
-| **Should** | Отказоустойчивость и эксплуатация | Graceful fallback на фронтенде при недоступности API, автоинициализация и идемпотентный сидинг 21 авто и 15 текстовых ключей, горячий бэкап SQLite |
-| **Could** | Интеграции и расширение | Telegram/email-уведомления менеджерам о новых заявках, автопарсинг аукционных площадок, личный кабинет клиента |
-| **Won't (в MVP)** | Внешние сервисы | Онлайн-оплата и эквайринг, многоролевой RBAC с несколькими администраторами, S3/CDN для медиа |
+- **Frontend:** React 19, TypeScript 5.8, Vite 6, React Router 7, Tailwind CSS v4
+- **Backend:** Python 3.11+, FastAPI, Uvicorn, SQLAlchemy 2, Pydantic v2, `pydantic-settings`
+- **БД и медиа:** SQLite (`WAL`), Pillow (конвертация загрузок в WebP)
+- **Безопасность и тесты:** `PyJWT` (`HS256`), `bcrypt`, `pytest`, `httpx`
+- **Инфраструктура:** Caddy, systemd, `sqlite3 .backup` + cron
 
-## Быстрый локальный запуск
+## Локальный запуск
 
 ### 1. Backend (`http://127.0.0.1:8000`)
 
 ```bash
 cd backend
 python -m venv .venv
-# Linux/macOS:
+
+# Linux / macOS
 source .venv/bin/activate
-# Windows PowerShell:
-# .\.venv\Scripts\Activate.ps1
+
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-При первом старте автоматически создастся `backend/app.db` (в режиме `WAL`), скопируются стартовые изображения из `backend/seed_assets/` в `backend/uploads/seed/` и заполнятся демо-данные (21 автомобиль и 15 записей контента).
+При первом запуске автоматически создастся `backend/app.db` (в режиме `WAL`), скопируются стартовые фото из `backend/seed_assets/` в `backend/uploads/seed/` и заполнятся начальные данные (21 автомобиль и 15 текстовых ключей).
 
-Swagger UI доступен по адресу: `http://127.0.0.1:8000/docs`.
+Интерактивная документация API (Swagger UI): `http://127.0.0.1:8000/docs`.
 
 ### 2. Frontend (`http://127.0.0.1:5173`)
 
@@ -53,48 +58,48 @@ npm install
 npm run dev
 ```
 
-В режиме разработки Vite проксирует запросы `/api/*` и `/uploads/*` на `http://127.0.0.1:8000` (настроено в `frontend/vite.config.ts`).
+В dev-режиме Vite автоматически проксирует `/api/*` и `/uploads/*` на `http://127.0.0.1:8000` (настроено в `frontend/vite.config.ts`).
 
-### 3. Прогон тестов и production-сборка
+### 3. Тесты и сборка
 
 ```bash
-# Backend-тесты (из корня или из backend/)
+# Тесты бэкенда
 cd backend
 pytest -v
 
-# Сборка фронтенда (результат в frontend/dist/)
+# Проверка типов и production-сборка фронтенда
 cd ../frontend
+npx tsc --noEmit
 npm run build
 ```
 
-## Демо-доступ в админ-панель (`/admin`)
+## Доступ в админ-панель
 
-- **URL:** `/admin` (локально `http://127.0.0.1:5173/admin`)
-- **Логин по умолчанию:** `admin`
-- **Пароль по умолчанию:** `admin` (задаётся в `backend/.env` через `ADMIN_USERNAME` и `ADMIN_PASSWORD` / `ADMIN_PASSWORD_HASH`)
+- **URL:** `/admin` (локально — `http://127.0.0.1:5173/admin`)
+- **Логин:** `admin`
+- **Пароль:** `admin`
 
-> Перед публикацией на сервере обязательно смените `SECRET_KEY`, `ADMIN_PASSWORD` (или задайте `ADMIN_PASSWORD_HASH` с bcrypt-хэшем) и `CORS_ORIGINS` в `/opt/avtren/backend/.env`.
+Учётные данные задаются в `backend/.env` (`ADMIN_USERNAME`, `ADMIN_PASSWORD` или `ADMIN_PASSWORD_HASH`). На сервере обязательно замените `SECRET_KEY`, пароль администратора (лучше через bcrypt-хэш в `ADMIN_PASSWORD_HASH`) и `CORS_ORIGINS`.
 
-## Краткая инструкция деплоя (Ubuntu + Caddy + systemd)
+## Деплой на сервер (Ubuntu + Caddy + systemd)
 
-Готовые конфиги находятся в каталоге [`infra/`](infra/):
+Конфигурационные файлы лежат в папке [`infra/`](infra/):
 
-1. **Подготовьте директории и код на сервере:**
+1. Подготовьте директории и скопируйте проект в `/opt/avtren`:
    ```bash
    sudo mkdir -p /opt/avtren /var/www/avtren /opt/avtren/backups
-   # Скопируйте репозиторий в /opt/avtren
    ```
-2. **Настройте backend:**
+2. Установите зависимости бэкенда и настройте `.env`:
    ```bash
    cd /opt/avtren/backend
    python3 -m venv .venv
    .venv/bin/pip install --upgrade pip
    .venv/bin/pip install -r requirements.txt
    cp .env.example .env
-   # Отредактируйте .env: SECRET_KEY, ADMIN_PASSWORD_HASH, CORS_ORIGINS=https://avtren.documentics.ru
+   # Укажите SECRET_KEY, ADMIN_PASSWORD_HASH и CORS_ORIGINS=https://avtren.documentics.ru
    sudo chown -R www-data:www-data /opt/avtren/backend /opt/avtren/backups
    ```
-3. **Соберите frontend и выложите статику:**
+3. Соберите фронтенд и скопируйте статику:
    ```bash
    cd /opt/avtren/frontend
    npm ci
@@ -102,25 +107,23 @@ npm run build
    sudo rm -rf /var/www/avtren/dist
    sudo cp -r dist /var/www/avtren/dist
    ```
-4. **Запустите backend через systemd:**
+4. Подключите systemd-сервис бэкенда:
    ```bash
    sudo cp /opt/avtren/infra/avtren-api.service /etc/systemd/system/avtren-api.service
    sudo systemctl daemon-reload
    sudo systemctl enable --now avtren-api
-   sudo systemctl status avtren-api
    ```
-5. **Настройте Caddy и перезагрузите конфиг:**
+5. Подключите конфиг Caddy и перезагрузите его:
    ```bash
    sudo cp /opt/avtren/infra/avtren.caddy /etc/caddy/sites-enabled/avtren.caddy
-   # или подключите блок в /etc/caddy/Caddyfile
    sudo caddy validate --config /etc/caddy/Caddyfile
    sudo systemctl reload caddy
    ```
-6. **Настройте горячий бэкап SQLite (cron):**
+6. Включите ежедневный бэкап базы данных:
    ```bash
    sudo chmod +x /opt/avtren/infra/backup_db.sh
-   # Добавьте в crontab (sudo crontab -e):
+   # В sudo crontab -e:
    # 30 3 * * * /opt/avtren/infra/backup_db.sh >> /var/log/avtren-backup.log 2>&1
    ```
 
-Подробнее об архитектуре системы, безопасности и потоках данных — в [ARCHITECTURE.md](ARCHITECTURE.md).
+Подробное устройство слоёв, потоков данных, безопасности и fallback-механики описано в [ARCHITECTURE.md](ARCHITECTURE.md).
