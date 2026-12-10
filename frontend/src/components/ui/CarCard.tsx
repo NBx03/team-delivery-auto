@@ -14,13 +14,13 @@ export function CarCard({ car, onRequest, variant = 'home' }: CarCardProps) {
   return (
     <article
       onClick={() => navigate(`/car/${car.id}`)}
-      className="bg-[#F4F0F4] rounded-[20px] p-4 flex flex-col cursor-pointer group"
+      className="bg-[#F4F0F4] rounded-[20px] p-4 flex flex-col cursor-pointer group transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(22,30,46,0.18)]"
     >
       <div className="relative rounded-[14px] overflow-hidden aspect-[16/10] bg-[#E5E2E7]">
         <img
           src={car.image}
           alt={car.title}
-          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
           loading="lazy"
         />
 
@@ -87,7 +87,7 @@ export function CarCard({ car, onRequest, variant = 'home' }: CarCardProps) {
               e.stopPropagation()
               onRequest(car)
             }}
-            className={`h-[40px] sm:h-[42px] px-4 sm:px-5 rounded-[10px] text-[13px] sm:text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
+            className={`h-[40px] sm:h-[42px] px-4 sm:px-5 rounded-[10px] text-[13px] sm:text-[14px] font-medium transition-all duration-200 cursor-pointer whitespace-nowrap ${
               isCatalog
                 ? 'bg-white border border-[#E7E4EA] text-[#161E2E] hover:bg-[#0D3EA8] hover:border-[#0D3EA8] hover:text-white'
                 : 'bg-white text-[#161E2E] hover:bg-[#0D3EA8] hover:text-white'

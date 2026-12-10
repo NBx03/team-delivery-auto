@@ -63,14 +63,14 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4 modal-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="info-modal-title"
     >
       <div
-        className="relative w-full max-w-[620px] rounded-[20px] sm:rounded-[24px] bg-white text-[#161E2E] p-5 sm:p-7 md:p-8 shadow-2xl max-h-[88vh] overflow-y-auto"
+        className="relative w-full max-w-[620px] rounded-[20px] sm:rounded-[24px] bg-white text-[#161E2E] p-5 sm:p-7 md:p-8 shadow-2xl max-h-[88vh] overflow-y-auto modal-content-in"
         onClick={(e) => e.stopPropagation()}
       >
         <button

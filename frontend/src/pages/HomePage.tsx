@@ -10,6 +10,7 @@ import { PopularCarsSection } from '../components/sections/PopularCarsSection'
 import { ReviewsSection } from '../components/sections/ReviewsSection'
 import { StagesSection } from '../components/sections/StagesSection'
 import { TeamSection } from '../components/sections/TeamSection'
+import { Reveal } from '../components/ui/Reveal'
 import {
   CARS,
   COUNTRY_CATALOGS,
@@ -68,14 +69,26 @@ export function HomePage() {
         />
       ))}
 
-      <ConsultBannerSection
-        onConsult={() => openModal('Подбор и оценка автомобиля')}
-      />
-      <DeliverySection onConsult={openModal} />
-      <TeamSection />
-      <StagesSection onRequest={openModal} />
-      <ExtraServicesSection onConsult={openModal} />
-      <ReviewsSection />
+      <Reveal>
+        <ConsultBannerSection
+          onConsult={() => openModal('Подбор и оценка автомобиля')}
+        />
+      </Reveal>
+      <Reveal>
+        <DeliverySection onConsult={openModal} />
+      </Reveal>
+      <Reveal>
+        <TeamSection />
+      </Reveal>
+      <Reveal>
+        <StagesSection onRequest={openModal} />
+      </Reveal>
+      <Reveal>
+        <ExtraServicesSection onConsult={openModal} />
+      </Reveal>
+      <Reveal>
+        <ReviewsSection />
+      </Reveal>
     </main>
   )
 }

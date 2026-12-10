@@ -283,7 +283,7 @@ export function CarDetailPage() {
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`Выбрать фото ${idx + 1}`}
-                    className={`rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-all cursor-pointer ${
+                    className={`rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-all duration-200 cursor-pointer ${
                       idx === safeIndex
                         ? 'border-[#0D3EA8] opacity-100'
                         : 'border-transparent opacity-75 hover:opacity-100'
@@ -431,7 +431,7 @@ export function CarDetailPage() {
                 )
               }
               aria-label="Предыдущие похожие авто"
-              className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
             >
               <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                 <path
@@ -459,7 +459,7 @@ export function CarDetailPage() {
                 )
               }
               aria-label="Следующие похожие авто"
-              className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
             >
               <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                 <path

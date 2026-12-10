@@ -6,6 +6,7 @@ import { Footer } from '../sections/Footer'
 import { Header } from '../sections/Header'
 import { InfoModal, type LegalDocType } from '../ui/InfoModal'
 import { RequestModal } from '../ui/RequestModal'
+import { ScrollToTopButton } from '../ui/ScrollToTopButton'
 
 export interface ModalOpenOptions {
   subject?: string
@@ -80,7 +81,7 @@ export function SiteLayout() {
 
       {!isHome && (
         <div
-          className="pb-2"
+          className="sticky top-0 z-30 pb-2"
           style={{
             background:
               'linear-gradient(125deg, #071E4F 0%, #092051 45%, #16336F 100%)',
@@ -110,6 +111,7 @@ export function SiteLayout() {
       />
 
       <InfoModal docType={legalDoc} onClose={() => setLegalDoc(null)} />
+      <ScrollToTopButton />
     </div>
   )
 }

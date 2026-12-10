@@ -11,6 +11,16 @@ export function Header() {
   const { pathname, search, hash } = useLocation()
   const currentUrl = `${pathname}${search}`
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     setMenuOpen(false)
@@ -31,7 +41,13 @@ export function Header() {
   }, [menuOpen])
 
   return (
-    <header className="relative z-30 pt-4 pb-2.5 lg:pt-5 lg:pb-3">
+    <header
+      className={`sticky top-0 z-30 pt-4 pb-2.5 lg:pt-5 lg:pb-3 transition-all duration-200 ${
+        scrolled
+          ? 'bg-[#081F4F]/85 backdrop-blur-md shadow-[0_8px_24px_-12px_rgba(7,30,79,0.55)] border-b border-white/10'
+          : 'border-b border-transparent'
+      }`}
+    >
       <div className="container-page flex items-center justify-between gap-4">
         <Link to="/" className="shrink-0 block">
           <img
@@ -52,7 +68,7 @@ export function Header() {
               <AppLink
                 key={item.href}
                 to={item.href}
-                className={`px-4 py-1.5 rounded-full text-[13px] transition-colors whitespace-nowrap ${
+                className={`px-4 py-1.5 rounded-full text-[13px] transition-all duration-200 whitespace-nowrap ${
                   active
                     ? 'bg-white/10 border border-white/20 text-white'
                     : 'text-white/85 hover:text-white hover:bg-white/10 hover:border-white/20 border border-transparent'
@@ -102,7 +118,7 @@ export function Header() {
 
       {/* Mobile & Tablet slide-over drawer (<1024px) */}
       <div
-        className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
+        className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-200 ease-out ${
           menuOpen
             ? 'opacity-100 pointer-events-auto'
             : 'opacity-0 pointer-events-none'
@@ -119,8 +135,10 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Мобильное меню"
-          className={`absolute inset-y-0 right-0 w-full max-w-[340px] flex flex-col justify-between p-6 text-white shadow-2xl transition-transform duration-300 ${
-            menuOpen ? 'translate-x-0' : 'translate-x-full'
+          className={`absolute inset-y-0 right-0 w-full max-w-[340px] flex flex-col justify-between p-6 text-white shadow-2xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            menuOpen
+              ? 'translate-x-0 scale-100 opacity-100'
+              : 'translate-x-6 scale-[0.97] opacity-0'
           }`}
           style={{
             background:
@@ -159,7 +177,7 @@ export function Header() {
                     key={item.href}
                     to={item.href}
                     onClick={() => setMenuOpen(false)}
-                    className={`block px-4 py-3 rounded-[12px] text-[15px] font-medium transition-colors ${
+                    className={`block px-4 py-3 rounded-[12px] text-[15px] font-medium transition-all duration-200 ${
                       active
                         ? 'bg-white/15 text-white border border-white/20'
                         : 'text-white/85 hover:text-white hover:bg-white/10 border border-transparent'

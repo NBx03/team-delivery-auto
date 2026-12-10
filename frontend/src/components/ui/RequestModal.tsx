@@ -118,14 +118,14 @@ export function RequestModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4 modal-backdrop-in"
       onClick={handleResetAndClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="request-modal-title"
     >
       <div
-        className="relative w-full max-w-[540px] max-h-[92vh] overflow-y-auto rounded-[20px] sm:rounded-[24px] bg-[#46464B] text-white p-5 sm:p-7 md:p-8 shadow-2xl"
+        className="relative w-full max-w-[540px] max-h-[92vh] overflow-y-auto rounded-[20px] sm:rounded-[24px] bg-[#46464B] text-white p-5 sm:p-7 md:p-8 shadow-2xl modal-content-in"
         onClick={(e) => e.stopPropagation()}
       >
         <button

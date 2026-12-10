@@ -9,6 +9,7 @@ import {
   type CountryCatalog,
 } from '../../data/cars'
 import { CarCard } from '../ui/CarCard'
+import { Reveal } from '../ui/Reveal'
 
 const FLAG_MAP = {
   jp: flagJp,
@@ -82,7 +83,7 @@ export function PopularCarsSection({
                 key={chip.maxPrice}
                 type="button"
                 onClick={() => handleSelectPrice(chip.maxPrice)}
-                className={`h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer shrink-0 whitespace-nowrap ${
+                className={`h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-all duration-200 cursor-pointer shrink-0 whitespace-nowrap ${
                   active
                     ? 'bg-[#0D3EA8] text-white'
                     : 'bg-[#F4F0F4] text-[#161E2E] hover:bg-[#E7E2E8]'
@@ -109,8 +110,10 @@ export function PopularCarsSection({
           </div>
         ) : (
           <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {visibleCars.map((car) => (
-              <CarCard key={car.id} car={car} onRequest={onRequestCar} />
+            {visibleCars.map((car, idx) => (
+              <Reveal key={car.id} delayMs={idx * 50}>
+                <CarCard car={car} onRequest={onRequestCar} />
+              </Reveal>
             ))}
           </div>
         )}
@@ -120,7 +123,7 @@ export function PopularCarsSection({
             type="button"
             onClick={handlePrev}
             aria-label="Предыдущие авто"
-            className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
           >
             <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
               <path
@@ -144,7 +147,7 @@ export function PopularCarsSection({
             type="button"
             onClick={handleNext}
             aria-label="Следующие авто"
-            className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-[44px] h-[44px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
           >
             <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
               <path

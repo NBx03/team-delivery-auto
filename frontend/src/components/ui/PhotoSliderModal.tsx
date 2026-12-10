@@ -54,7 +54,7 @@ export function PhotoSliderModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1B1D22]/92 backdrop-blur-xs flex flex-col justify-between p-3 sm:p-5 md:p-7"
+      className="fixed inset-0 z-50 bg-[#1B1D22]/92 backdrop-blur-xs flex flex-col justify-between p-3 sm:p-5 md:p-7 modal-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -94,7 +94,7 @@ export function PhotoSliderModal({
           </button>
         )}
 
-        <div className="w-full max-w-[820px] flex flex-col">
+        <div className="w-full max-w-[820px] flex flex-col modal-content-in">
           <div className="relative rounded-[14px] sm:rounded-[20px] overflow-hidden aspect-[16/10] bg-black/50">
             <img
               src={images[safeIndex]}

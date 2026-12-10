@@ -488,7 +488,7 @@ export function CatalogPage() {
                             type="button"
                             onClick={() => handlePageChange(page)}
                             aria-current={active ? 'page' : undefined}
-                            className={`w-9 h-9 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer ${
+                            className={`w-9 h-9 rounded-[8px] text-[13px] font-medium transition-all duration-200 cursor-pointer ${
                               active
                                 ? 'bg-[#0D3EA8] text-white'
                                 : 'text-[#6E7485] hover:bg-[#F4F0F4] hover:text-[#161E2E]'

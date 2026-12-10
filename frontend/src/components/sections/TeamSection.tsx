@@ -32,7 +32,7 @@ export function TeamSection() {
               type="button"
               onClick={handlePrev}
               aria-label="Предыдущий сотрудник"
-              className="w-[42px] h-[42px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-[42px] h-[42px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
             >
               <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                 <path
@@ -48,7 +48,7 @@ export function TeamSection() {
               type="button"
               onClick={handleNext}
               aria-label="Следующий сотрудник"
-              className="w-[42px] h-[42px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+              className="w-[42px] h-[42px] rounded-[12px] border border-[#0D3EA8]/40 text-[#0D3EA8] hover:bg-[#0D3EA8] hover:text-white flex items-center justify-center transition-all duration-200 cursor-pointer"
             >
               <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                 <path

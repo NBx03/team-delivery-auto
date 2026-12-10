@@ -1,12 +1,70 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import carIcon from '../../assets/icons/car.svg'
 import pinIcon from '../../assets/icons/pin.svg'
 import heroBg from '../../assets/images/hero-bg.png'
 import { useSiteContent } from '../../context/SiteContentContext'
 import { CAR_TYPES, DELIVERY_REGIONS, HERO_CONTENT } from '../../data/sections'
+import { prefersReducedMotion } from '../../hooks/useReveal'
 import { useSiteLayout } from '../layout/SiteLayout'
 import { SelectField } from '../ui/SelectField'
 import { Header } from './Header'
+
+function parseCountUpTarget(raw: string): {
+  target: number
+  suffix: string
+  useGrouping: boolean
+} | null {
+  if (raw.includes('/')) return null
+  const match = raw.match(/^\s*(\d[\d\s\u00A0]*)(.*)$/)
+  if (!match) return null
+  const digits = match[1].replace(/[\s\u00A0]/g, '')
+  const target = Number.parseInt(digits, 10)
+  if (!Number.isFinite(target) || target <= 0) return null
+  const useGrouping = /[\s\u00A0]/.test(match[1].trim()) || target >= 1000
+  return { target, suffix: match[2] ?? '', useGrouping }
+}
+
+function CountUpValue({ value }: { value: string }) {
+  const parsed = parseCountUpTarget(value)
+  const [display, setDisplay] = useState<string>(() => {
+    if (!parsed || prefersReducedMotion()) return value
+    return `0${parsed.suffix}`
+  })
+
+  useEffect(() => {
+    if (!parsed || prefersReducedMotion()) {
+      setDisplay(value)
+      return
+    }
+
+    const durationMs = 1100
+    let rafId = 0
+    let startTime: number | null = null
+
+    const tick = (now: number) => {
+      if (startTime === null) startTime = now
+      const progress = Math.min(1, (now - startTime) / durationMs)
+      const eased = 1 - Math.pow(1 - progress, 3)
+
+      if (progress >= 1) {
+        setDisplay(value)
+        return
+      }
+
+      const current = Math.round(parsed.target * eased)
+      const formatted = parsed.useGrouping
+        ? current.toLocaleString('ru-RU')
+        : String(current)
+      setDisplay(`${formatted}${parsed.suffix}`)
+      rafId = window.requestAnimationFrame(tick)
+    }
+
+    rafId = window.requestAnimationFrame(tick)
+    return () => window.cancelAnimationFrame(rafId)
+  }, [value])
+
+  return <>{display}</>
+}
 
 export function HeroSection() {
   const { openModal } = useSiteLayout()
@@ -50,27 +108,32 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative overflow-hidden text-white pb-20 md:pb-28"
+      className="relative text-white pb-20 md:pb-28"
       style={{
         background:
           'linear-gradient(125deg, #071E4F 0%, #092051 45%, #16336F 100%)',
       }}
     >
       {/* Background beam image */}
-      <img
-        src={heroBg}
-        alt=""
-        aria-hidden="true"
-        className="pointer-events-none select-none absolute inset-0 w-full h-full object-cover object-right opacity-55 mix-blend-screen"
-      />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'linear-gradient(90deg, rgba(7,30,79,0.92) 0%, rgba(7,30,79,0.58) 46%, rgba(7,30,79,0.12) 100%)',
-        }}
-      />
+        className="pointer-events-none select-none absolute inset-0 overflow-hidden"
+      >
+        <img
+          src={heroBg}
+          alt=""
+          aria-hidden="true"
+          className="w-full h-full object-cover object-right opacity-55 mix-blend-screen"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(7,30,79,0.92) 0%, rgba(7,30,79,0.58) 46%, rgba(7,30,79,0.12) 100%)',
+          }}
+        />
+      </div>
 
       <Header />
 
@@ -157,8 +220,8 @@ export function HeroSection() {
                     : 'px-2 sm:px-8 md:px-10 border-l border-white/15'
                 }`}
               >
-                <div className="font-display-italic text-[22px] sm:text-[30px] md:text-[36px] leading-tight text-white whitespace-nowrap">
-                  {stat.value}
+                <div className="font-display-italic text-[22px] sm:text-[30px] md:text-[36px] leading-tight text-white whitespace-nowrap tabular-nums">
+                  <CountUpValue value={stat.value} />
                 </div>
                 <div className="text-[11px] sm:text-[13px] text-white/65 mt-1">
                   {stat.label}
