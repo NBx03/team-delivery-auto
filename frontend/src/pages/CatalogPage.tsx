@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { fetchCars, type CarFilterOptionsDto } from '../api'
 import emptySearchImg from '../assets/images/empty-search.png'
 import {
   CatalogFilterBar,
@@ -68,6 +69,15 @@ export function CatalogPage() {
   const [currentPage, setCurrentPage] = useState(1)
   const [extraPages, setExtraPages] = useState(0)
 
+  // Backend data state with silent fallback to local CARS
+  const [apiCars, setApiCars] = useState<CarItem[]>([])
+  const [apiTotal, setApiTotal] = useState<number>(0)
+  const [apiPages, setApiPages] = useState<number>(1)
+  const [apiFilters, setApiFilters] = useState<CarFilterOptionsDto | null>(null)
+  const [countryPool, setCountryPool] = useState<CarItem[] | null>(null)
+  const [isFallback, setIsFallback] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+
   const searchKey = searchParams.toString()
   useEffect(() => {
     const parsed = new URLSearchParams(searchKey)
@@ -83,59 +93,166 @@ export function CatalogPage() {
     setExtraPages(0)
   }, [searchKey])
 
-  const countryCars = useMemo(
+  // Fetch country-scoped catalog once per country for cascading brand -> model & volume options
+  useEffect(() => {
+    const controller = new AbortController()
+    fetchCars({ country, limit: 100 }, controller.signal)
+      .then((res) => {
+        setCountryPool(res.items)
+        setApiFilters(res.filters)
+      })
+      .catch(() => {
+        setCountryPool(null)
+      })
+    return () => controller.abort()
+  }, [country])
+
+  // Fetch paginated, filtered, sorted cars from backend
+  useEffect(() => {
+    const controller = new AbortController()
+    const targetPage = currentPage + extraPages
+    setIsLoading(true)
+
+    fetchCars(
+      {
+        country,
+        body_type: activeType,
+        brand: applied.brand || undefined,
+        model: applied.model || undefined,
+        price_from: parseOptionalNumber(applied.minPrice),
+        price_to: parseOptionalNumber(applied.maxPrice),
+        mileage_from: parseOptionalNumber(applied.minMileage),
+        mileage_to: parseOptionalNumber(applied.maxMileage),
+        year_from: parseOptionalNumber(applied.minYear),
+        year_to: parseOptionalNumber(applied.maxYear),
+        volume_from: parseOptionalNumber(applied.minVolume),
+        volume_to: parseOptionalNumber(applied.maxVolume),
+        fuel: applied.fuel || undefined,
+        transmission: applied.transmission || undefined,
+        drive: applied.drive || undefined,
+        color: applied.color || undefined,
+        sort: sortBy,
+        page: targetPage,
+        limit: PAGE_SIZE,
+      },
+      controller.signal,
+    )
+      .then((res) => {
+        setIsFallback(false)
+        setApiTotal(res.total)
+        setApiPages(res.pages)
+        setApiFilters(res.filters)
+        if (extraPages > 0) {
+          setApiCars((prev) => {
+            const seen = new Set(prev.map((c) => c.id))
+            const merged = [...prev]
+            for (const item of res.items) {
+              if (!seen.has(item.id)) {
+                merged.push(item)
+              }
+            }
+            return merged
+          })
+        } else {
+          setApiCars(res.items)
+        }
+        setIsLoading(false)
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return
+        void err
+        setIsFallback(true)
+        setIsLoading(false)
+      })
+
+    return () => controller.abort()
+  }, [country, activeType, applied, sortBy, currentPage, extraPages])
+
+  const localCountryCars = useMemo(
     () => (country ? CARS.filter((car) => car.country === country) : CARS),
     [country],
   )
 
+  const optionSourceCars = useMemo(
+    () => (countryPool && !isFallback ? countryPool : localCountryCars),
+    [countryPool, isFallback, localCountryCars],
+  )
+
   const brandOptions = useMemo(() => {
-    const unique = Array.from(new Set(countryCars.map((c) => c.brand))).sort()
+    const unique = Array.from(
+      new Set(optionSourceCars.map((c) => c.brand)),
+    ).sort()
     return unique.map((b) => ({ value: b, label: b }))
-  }, [countryCars])
+  }, [optionSourceCars])
 
   const modelOptions = useMemo(() => {
     const scoped = draft.brand
-      ? countryCars.filter((c) => c.brand === draft.brand)
-      : countryCars
+      ? optionSourceCars.filter(
+          (c) => c.brand.toLowerCase() === draft.brand.toLowerCase(),
+        )
+      : optionSourceCars
     const unique = Array.from(new Set(scoped.map((c) => c.model))).sort()
     return unique.map((m) => ({ value: m, label: m }))
-  }, [countryCars, draft.brand])
+  }, [optionSourceCars, draft.brand])
 
   const fuelOptions = useMemo(() => {
-    const unique = Array.from(new Set(countryCars.map((c) => c.fuel)))
-    return unique.map((f) => ({ value: f, label: f }))
-  }, [countryCars])
+    const list =
+      !isFallback && apiFilters && apiFilters.fuels.length > 0
+        ? apiFilters.fuels
+        : Array.from(new Set(optionSourceCars.map((c) => c.fuel)))
+    return list.map((f) => ({ value: f, label: f }))
+  }, [isFallback, apiFilters, optionSourceCars])
 
   const driveOptions = useMemo(() => {
-    const unique = Array.from(new Set(countryCars.map((c) => c.drive)))
-    return unique.map((d) => ({ value: d, label: d }))
-  }, [countryCars])
+    const list =
+      !isFallback && apiFilters && apiFilters.drives.length > 0
+        ? apiFilters.drives
+        : Array.from(new Set(optionSourceCars.map((c) => c.drive)))
+    return list.map((d) => ({ value: d, label: d }))
+  }, [isFallback, apiFilters, optionSourceCars])
 
   const transmissionOptions = useMemo(() => {
-    const unique = Array.from(new Set(countryCars.map((c) => c.transmission)))
-    return unique.map((t) => ({ value: t, label: t }))
-  }, [countryCars])
+    const list =
+      !isFallback && apiFilters && apiFilters.transmissions.length > 0
+        ? apiFilters.transmissions
+        : Array.from(new Set(optionSourceCars.map((c) => c.transmission)))
+    return list.map((t) => ({ value: t, label: t }))
+  }, [isFallback, apiFilters, optionSourceCars])
 
   const colorOptions = useMemo(() => {
-    const unique = Array.from(new Set(countryCars.map((c) => c.color))).sort()
-    return unique.map((c) => ({ value: c, label: c }))
-  }, [countryCars])
+    const list =
+      !isFallback && apiFilters && apiFilters.colors.length > 0
+        ? apiFilters.colors
+        : Array.from(new Set(optionSourceCars.map((c) => c.color))).sort()
+    return list.map((c) => ({ value: c, label: c }))
+  }, [isFallback, apiFilters, optionSourceCars])
 
   const yearOptions = useMemo(() => {
+    if (!isFallback && apiFilters?.year_min && apiFilters?.year_max) {
+      const years: number[] = []
+      for (let y = apiFilters.year_max; y >= apiFilters.year_min; y -= 1) {
+        years.push(y)
+      }
+      return years.map((y) => ({ value: String(y), label: String(y) }))
+    }
     const unique = Array.from(new Set(CARS.map((c) => c.year))).sort(
       (a, b) => b - a,
     )
     return unique.map((y) => ({ value: String(y), label: String(y) }))
-  }, [])
+  }, [isFallback, apiFilters])
 
   const volumeOptions = useMemo(() => {
+    const source = countryPool && !isFallback ? countryPool : CARS
     const unique = Array.from(
-      new Set(CARS.filter((c) => c.engineVolumeL > 0).map((c) => c.engineVolumeL)),
+      new Set(
+        source.filter((c) => c.engineVolumeL > 0).map((c) => c.engineVolumeL),
+      ),
     ).sort((a, b) => a - b)
     return unique.map((v) => ({ value: String(v), label: `${v.toFixed(1)} л` }))
-  }, [])
+  }, [countryPool, isFallback])
 
-  const filteredCars = useMemo(
+  // Client-side fallback computation
+  const localFilteredCars = useMemo(
     () =>
       filterCars({
         country,
@@ -160,17 +277,27 @@ export function CatalogPage() {
     [country, activeType, applied],
   )
 
-  const sortedCars = useMemo(
-    () => sortCars(filteredCars, sortBy),
-    [filteredCars, sortBy],
+  const localSortedCars = useMemo(
+    () => sortCars(localFilteredCars, sortBy),
+    [localFilteredCars, sortBy],
   )
 
-  const totalPages = Math.max(1, Math.ceil(sortedCars.length / PAGE_SIZE))
+  const totalCount = isFallback ? localSortedCars.length : apiTotal
+  const totalPages = isFallback
+    ? Math.max(1, Math.ceil(localSortedCars.length / PAGE_SIZE))
+    : Math.max(1, apiPages)
   const safePage = Math.min(currentPage, totalPages)
-  const startIndex = (safePage - 1) * PAGE_SIZE
-  const endIndex = (safePage + extraPages) * PAGE_SIZE
-  const visibleCars = sortedCars.slice(startIndex, endIndex)
-  const hasMore = endIndex < sortedCars.length
+
+  const visibleCars = useMemo(() => {
+    if (!isFallback) return apiCars
+    const startIndex = (safePage - 1) * PAGE_SIZE
+    const endIndex = (safePage + extraPages) * PAGE_SIZE
+    return localSortedCars.slice(startIndex, endIndex)
+  }, [isFallback, apiCars, localSortedCars, safePage, extraPages])
+
+  const hasMore = isFallback
+    ? (safePage + extraPages) * PAGE_SIZE < localSortedCars.length
+    : currentPage + extraPages < totalPages
 
   const handleApplyFilters = () => {
     setApplied(draft)
@@ -194,22 +321,35 @@ export function CatalogPage() {
   const handlePageChange = (page: number) => {
     setCurrentPage(page)
     setExtraPages(0)
-    gridRef.current?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
+    gridRef.current?.scrollIntoView({
+      behavior: 'instant' as ScrollBehavior,
+      block: 'start',
+    })
   }
 
   const handleNextPage = () => {
     setExtraPages(0)
     setCurrentPage((prev) => Math.min(totalPages, prev + 1))
-    gridRef.current?.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
+    gridRef.current?.scrollIntoView({
+      behavior: 'instant' as ScrollBehavior,
+      block: 'start',
+    })
   }
 
   const handleRequestCar = (car: CarItem) => {
-    openModal(`${car.title} (${car.year}, ${car.priceFormatted})`)
+    openModal({
+      subject: `${car.title} (${car.year}, ${car.priceFormatted})`,
+      source: 'car_card',
+      carId: car.numericId,
+      carTitle: car.title,
+    })
   }
 
   const pageTitle = country
     ? COUNTRY_META[country].catalogTitle.toUpperCase()
     : 'КАТАЛОГ АВТО'
+
+  const showEmptyState = !isLoading && totalCount === 0
 
   return (
     <main className="py-8 md:py-10 pb-20 bg-white">
@@ -254,7 +394,7 @@ export function CatalogPage() {
           volumeOptions={volumeOptions}
         />
 
-        {sortedCars.length === 0 ? (
+        {showEmptyState ? (
           <div className="py-16 md:py-24 text-center max-w-[540px] mx-auto">
             <img
               src={emptySearchImg}
@@ -293,16 +433,31 @@ export function CatalogPage() {
               />
             </div>
 
-            <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {visibleCars.map((car) => (
-                <CarCard
-                  key={car.id}
-                  car={car}
-                  variant="catalog"
-                  onRequest={handleRequestCar}
-                />
-              ))}
-            </div>
+            {isLoading && visibleCars.length === 0 ? (
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {Array.from({ length: PAGE_SIZE }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="h-[340px] rounded-[20px] bg-[#F4F0F4] animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : (
+              <div
+                className={`mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 transition-opacity ${
+                  isLoading ? 'opacity-60' : 'opacity-100'
+                }`}
+              >
+                {visibleCars.map((car) => (
+                  <CarCard
+                    key={car.id}
+                    car={car}
+                    variant="catalog"
+                    onRequest={handleRequestCar}
+                  />
+                ))}
+              </div>
+            )}
 
             {(hasMore || totalPages > 1) && (
               <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
@@ -310,8 +465,9 @@ export function CatalogPage() {
                   {hasMore && (
                     <button
                       type="button"
+                      disabled={isLoading}
                       onClick={() => setExtraPages((prev) => prev + 1)}
-                      className="w-full sm:w-auto h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+                      className="w-full sm:w-auto h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] disabled:opacity-60 text-white text-[14px] font-medium transition-colors cursor-pointer"
                     >
                       Показать ещё
                     </button>

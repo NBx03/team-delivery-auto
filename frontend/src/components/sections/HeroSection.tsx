@@ -1,24 +1,51 @@
 import { useState, type FormEvent } from 'react'
-import { useNavigate } from 'react-router-dom'
 import carIcon from '../../assets/icons/car.svg'
 import pinIcon from '../../assets/icons/pin.svg'
 import heroBg from '../../assets/images/hero-bg.png'
+import { useSiteContent } from '../../context/SiteContentContext'
 import { CAR_TYPES, DELIVERY_REGIONS, HERO_CONTENT } from '../../data/sections'
+import { useSiteLayout } from '../layout/SiteLayout'
 import { SelectField } from '../ui/SelectField'
 import { Header } from './Header'
 
 export function HeroSection() {
-  const navigate = useNavigate()
+  const { openModal } = useSiteLayout()
+  const {
+    heroTitleLine1,
+    heroTitleLine2,
+    heroSubtitleLine1,
+    heroSubtitleLine2,
+    stats,
+  } = useSiteContent()
+
   const [region, setRegion] = useState('')
   const [carType, setCarType] = useState('')
+  const [website, setWebsite] = useState('')
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
+    if (website.trim()) return
+
+    const selectedRegion = DELIVERY_REGIONS.find((r) => r.value === region)
+    const selectedType = CAR_TYPES.find((c) => c.value === carType)
+
     const params = new URLSearchParams()
     if (carType) params.set('type', carType)
     if (region) params.set('region', region)
     const qs = params.toString()
-    navigate(qs ? `/catalog?${qs}` : '/catalog')
+    const catalogHref = qs ? `/catalog?${qs}` : '/catalog'
+
+    const regionLabel = selectedRegion?.label ?? 'Не указан'
+    const typeLabel = selectedType?.label ?? 'Любой'
+    const estimatedPrice = selectedRegion
+      ? `от ${Math.round(selectedRegion.minPrice * (selectedType?.multiplier ?? 1)).toLocaleString('ru-RU')} ₽, ${selectedRegion.days}`
+      : 'индивидуальный расчёт'
+
+    openModal({
+      subject: `Расчёт стоимости (регион: ${regionLabel}, тип авто: ${typeLabel}, доставка: ${estimatedPrice})`,
+      source: 'hero',
+      catalogHref,
+    })
   }
 
   return (
@@ -50,21 +77,44 @@ export function HeroSection() {
       <div className="container-page relative z-10 pt-8 sm:pt-12 md:pt-16 pb-6 sm:pb-8">
         <div className="max-w-[780px]">
           <h1 className="font-display-italic text-[26px] sm:text-[36px] md:text-[42px] lg:text-[48px] leading-[1.12] uppercase text-white">
-            {HERO_CONTENT.titleLine1}
-            <br />
-            {HERO_CONTENT.titleLine2}
+            {heroTitleLine1}
+            {heroTitleLine2 && (
+              <>
+                <br />
+                {heroTitleLine2}
+              </>
+            )}
           </h1>
 
           <p className="mt-3.5 sm:mt-4 text-[14px] sm:text-[16px] md:text-[18px] leading-[1.45] text-white/85 max-w-[520px]">
-            {HERO_CONTENT.subtitleLine1}{' '}
-            <br className="hidden sm:inline" />
-            {HERO_CONTENT.subtitleLine2}
+            {heroSubtitleLine1}
+            {heroSubtitleLine2 && (
+              <>
+                {' '}
+                <br className="hidden sm:inline" />
+                {heroSubtitleLine2}
+              </>
+            )}
           </p>
 
           <form
             onSubmit={handleSubmit}
             className="mt-6 sm:mt-8 p-2.5 rounded-[16px] bg-[#1A2F5C]/90 border border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full max-w-[770px]"
           >
+            {/* Honeypot field */}
+            <div className="sr-only" aria-hidden="true">
+              <label htmlFor="hero-calc-website">Website</label>
+              <input
+                id="hero-calc-website"
+                type="text"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
+            </div>
+
             <SelectField
               icon={pinIcon}
               placeholder={HERO_CONTENT.regionPlaceholder}
@@ -98,7 +148,7 @@ export function HeroSection() {
           </form>
 
           <div className="mt-9 sm:mt-12 grid grid-cols-3 sm:flex sm:flex-wrap items-stretch">
-            {HERO_CONTENT.stats.map((stat, idx) => (
+            {stats.map((stat, idx) => (
               <div
                 key={stat.label}
                 className={`text-center ${

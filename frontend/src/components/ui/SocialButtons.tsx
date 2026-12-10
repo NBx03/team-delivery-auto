@@ -1,7 +1,7 @@
 import whatsappIcon from '../../assets/icons/whatsapp.svg'
 import telegramIcon from '../../assets/icons/telegram.svg'
 import vkIcon from '../../assets/icons/vk.svg'
-import { SOCIAL_LINKS } from '../../data/navigation'
+import { useSiteContent } from '../../context/SiteContentContext'
 
 interface SocialButtonsProps {
   variant?: 'glass' | 'solid' | 'circle'
@@ -14,6 +14,7 @@ export function SocialButtons({
   showVk = true,
   size = 'md',
 }: SocialButtonsProps) {
+  const { socials } = useSiteContent()
   const boxSize = size === 'sm' ? 'w-9 h-9' : 'w-11 h-11'
   const iconBox = size === 'sm' ? 'w-[26px] h-[26px]' : 'w-7 h-7'
   const wrapperClass =
@@ -25,14 +26,14 @@ export function SocialButtons({
     {
       key: 'whatsapp',
       label: 'WhatsApp',
-      href: SOCIAL_LINKS.whatsapp,
+      href: socials.whatsapp,
       icon: whatsappIcon,
       bg: 'bg-[#25D366]',
     },
     {
       key: 'telegram',
       label: 'Telegram',
-      href: SOCIAL_LINKS.telegram,
+      href: socials.telegram,
       icon: telegramIcon,
       bg: 'bg-[#2AABEE]',
     },
@@ -41,7 +42,7 @@ export function SocialButtons({
           {
             key: 'vk',
             label: 'VK',
-            href: SOCIAL_LINKS.vk,
+            href: socials.vk,
             icon: vkIcon,
             bg: 'bg-[#0077FF]',
           },

@@ -1,29 +1,68 @@
 import { useState, type FormEvent } from 'react'
+import { ApiError, submitLead } from '../../api'
+import { useSiteContent } from '../../context/SiteContentContext'
 import { CONTACTS_CONTENT } from '../../data/bottomSections'
 import { isValidPhone } from '../../utils/phone'
-import { SocialButtons } from '../ui/SocialButtons'
 import type { LegalDocType } from '../ui/InfoModal'
+import { SocialButtons } from '../ui/SocialButtons'
 
 interface ContactsSectionProps {
   onOpenLegal: (doc: LegalDocType) => void
 }
 
+function getLeadErrorMessage(error: unknown): string {
+  if (error instanceof ApiError) {
+    if (error.status === 429) {
+      return 'Слишком много заявок. Пожалуйста, подождите несколько минут и попробуйте снова.'
+    }
+    if (error.status === 0 || error.status === 408 || error.status >= 500) {
+      return 'Не удалось отправить заявку из-за ошибки сервера или сети. Попробуйте чуть позже или позвоните нам.'
+    }
+    return error.detail || 'Проверьте корректность заполненных полей.'
+  }
+  return 'Не удалось отправить заявку. Попробуйте позже.'
+}
+
 export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
+  const { contactsSubtitle, phonesContacts, email } = useSiteContent()
+
   const [name, setName] = useState('')
+  const [nameTouched, setNameTouched] = useState(false)
   const [phone, setPhone] = useState('+7')
   const [phoneTouched, setPhoneTouched] = useState(false)
   const [question, setQuestion] = useState('')
+  const [website, setWebsite] = useState('')
   const [agreed, setAgreed] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
 
+  const nameValid = name.trim().length > 0
   const phoneValid = isValidPhone(phone)
-  const canSubmit = agreed && phoneValid
+  const canSubmit = agreed && nameValid && phoneValid && !isSubmitting
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
+    setNameTouched(true)
     setPhoneTouched(true)
+    setErrorMessage(null)
     if (!canSubmit) return
-    setSubmitted(true)
+
+    setIsSubmitting(true)
+    try {
+      await submitLead({
+        name: name.trim(),
+        phone: phone.trim(),
+        message: question.trim() || undefined,
+        source: 'contacts',
+        website: website || undefined,
+      })
+      setSubmitted(true)
+    } catch (error) {
+      setErrorMessage(getLeadErrorMessage(error))
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -69,12 +108,12 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
             {CONTACTS_CONTENT.title}
           </h2>
           <p className="mt-2.5 text-[14px] text-white/75 max-w-[300px] leading-relaxed">
-            {CONTACTS_CONTENT.subtitle}
+            {contactsSubtitle}
           </p>
 
           <div className="mt-8 space-y-5">
-            {CONTACTS_CONTENT.phones.map((item) => (
-              <a key={item.phone} href={item.href} className="block group">
+            {phonesContacts.map((item) => (
+              <a key={item.label} href={item.href} className="block group">
                 <div className="text-[20px] font-medium text-white group-hover:text-white/80 transition-colors">
                   {item.phone}
                 </div>
@@ -84,12 +123,9 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
               </a>
             ))}
 
-            <a
-              href={`mailto:${CONTACTS_CONTENT.email}`}
-              className="block group"
-            >
+            <a href={`mailto:${email}`} className="block group">
               <div className="text-[20px] font-medium text-white group-hover:text-white/80 transition-colors">
-                {CONTACTS_CONTENT.email}
+                {email}
               </div>
               <div className="text-[12px] text-white/55 mt-0.5">
                 {CONTACTS_CONTENT.emailLabel}
@@ -120,10 +156,13 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                   onClick={() => {
                     setSubmitted(false)
                     setName('')
+                    setNameTouched(false)
                     setPhone('+7')
                     setPhoneTouched(false)
                     setQuestion('')
+                    setWebsite('')
                     setAgreed(false)
+                    setErrorMessage(null)
                   }}
                   className="mt-6 h-11 px-6 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
                 >
@@ -139,18 +178,39 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                   Мы свяжемся с вами в ближайшее время
                 </p>
 
+                {/* Honeypot field */}
+                <div className="sr-only" aria-hidden="true">
+                  <label htmlFor="contacts-lead-website">Website</label>
+                  <input
+                    id="contacts-lead-website"
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-5">
                   <label className="block">
                     <span className="block text-[12px] text-white/85 mb-1.5">
-                      Имя
+                      Имя <span className="text-white/55">(Обязательно)</span>
                     </span>
                     <input
                       type="text"
+                      required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
+                      onBlur={() => setNameTouched(true)}
                       placeholder="Введите имя"
                       className="w-full h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-[14px] outline-none"
                     />
+                    {nameTouched && !nameValid && (
+                      <span className="block text-[11px] text-[#FFD0D0] mt-1">
+                        Укажите ваше имя
+                      </span>
+                    )}
                   </label>
 
                   <label className="block">
@@ -188,6 +248,15 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                   />
                 </label>
 
+                {errorMessage && (
+                  <div
+                    role="alert"
+                    className="mt-3 rounded-[10px] bg-red-500/20 border border-red-300/40 px-3.5 py-2.5 text-[12px] text-[#FFD8D8]"
+                  >
+                    {errorMessage}
+                  </div>
+                )}
+
                 <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <label className="flex items-start gap-2.5 cursor-pointer select-none">
                     <input
@@ -222,7 +291,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                         : 'bg-[#8B8C8F] text-white/70 cursor-not-allowed'
                     }`}
                   >
-                    Оставить заявку
+                    {isSubmitting ? 'Отправка...' : 'Оставить заявку'}
                   </button>
                 </div>
               </form>

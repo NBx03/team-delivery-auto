@@ -4,7 +4,7 @@ import russiaMapBg from '../../assets/images/russia-map-bg.png'
 import pinIcon from '../../assets/icons/pin.svg'
 import carIcon from '../../assets/icons/car.svg'
 import whatsappIcon from '../../assets/icons/whatsapp.svg'
-import { SOCIAL_LINKS } from '../../data/navigation'
+import { useSiteContent } from '../../context/SiteContentContext'
 import {
   CAR_TYPES,
   DELIVERY_REGIONS,
@@ -17,6 +17,7 @@ interface DeliverySectionProps {
 }
 
 export function DeliverySection({ onConsult }: DeliverySectionProps) {
+  const { socials } = useSiteContent()
   const [region, setRegion] = useState('')
   const [carType, setCarType] = useState('')
 
@@ -128,7 +129,7 @@ export function DeliverySection({ onConsult }: DeliverySectionProps) {
             </button>
 
             <a
-              href={SOCIAL_LINKS.whatsapp}
+              href={socials.whatsapp}
               target="_blank"
               rel="noreferrer"
               aria-label="WhatsApp"

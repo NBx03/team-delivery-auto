@@ -1,4 +1,5 @@
 import bannerCoupe from '../../assets/images/banner-coupe.png'
+import { useSiteContent } from '../../context/SiteContentContext'
 import { CONSULT_BANNER_CONTENT } from '../../data/sections'
 import { SocialButtons } from '../ui/SocialButtons'
 
@@ -7,6 +8,9 @@ interface ConsultBannerSectionProps {
 }
 
 export function ConsultBannerSection({ onConsult }: ConsultBannerSectionProps) {
+  const { consultTitleLine1, consultTitleLine2, consultSubtitle } =
+    useSiteContent()
+
   return (
     <section className="py-8 md:py-10 bg-white">
       <div className="container-page">
@@ -34,13 +38,17 @@ export function ConsultBannerSection({ onConsult }: ConsultBannerSectionProps) {
 
           <div className="relative z-10 max-w-[600px]">
             <h2 className="font-display-italic text-[24px] sm:text-[32px] md:text-[36px] leading-[1.15] uppercase">
-              {CONSULT_BANNER_CONTENT.titleLine1}
-              <br />
-              {CONSULT_BANNER_CONTENT.titleLine2}
+              {consultTitleLine1}
+              {consultTitleLine2 && (
+                <>
+                  <br />
+                  {consultTitleLine2}
+                </>
+              )}
             </h2>
 
             <p className="mt-3 text-[14px] md:text-[15px] text-white/80 max-w-[360px] leading-relaxed">
-              {CONSULT_BANNER_CONTENT.subtitle}
+              {consultSubtitle}
             </p>
 
             <div className="mt-7 flex items-center gap-3 flex-wrap">

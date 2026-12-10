@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import logoLight from '../../assets/images/logo-avtren-light.png'
-import { HEADER_PHONES, NAV_ITEMS } from '../../data/navigation'
+import { useSiteContent } from '../../context/SiteContentContext'
+import { NAV_ITEMS } from '../../data/navigation'
 import { AppLink } from '../ui/AppLink'
 import { SocialButtons } from '../ui/SocialButtons'
 
 export function Header() {
+  const { phonesHeader } = useSiteContent()
   const { pathname, search, hash } = useLocation()
   const currentUrl = `${pathname}${search}`
   const [menuOpen, setMenuOpen] = useState(false)
@@ -64,8 +66,8 @@ export function Header() {
 
         <div className="flex items-center gap-3 sm:gap-5 shrink-0">
           <div className="hidden xl:flex items-center gap-6 text-right">
-            {HEADER_PHONES.map((item) => (
-              <a key={item.phone} href={item.href} className="block group">
+            {phonesHeader.map((item) => (
+              <a key={item.region} href={item.href} className="block group">
                 <div className="text-[14px] font-medium text-white group-hover:text-white/80 transition-colors whitespace-nowrap">
                   {item.phone}
                 </div>
@@ -172,8 +174,8 @@ export function Header() {
 
           <div className="pt-6 border-t border-white/15 space-y-5">
             <div className="space-y-3">
-              {HEADER_PHONES.map((item) => (
-                <a key={item.phone} href={item.href} className="block group">
+              {phonesHeader.map((item) => (
+                <a key={item.region} href={item.href} className="block group">
                   <div className="text-[17px] font-medium text-white group-hover:text-white/80 transition-colors">
                     {item.phone}
                   </div>

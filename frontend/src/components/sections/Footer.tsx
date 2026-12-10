@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import logoDark from '../../assets/images/logo-avtren-dark.png'
+import { useSiteContent } from '../../context/SiteContentContext'
 import { FOOTER_CONTENT } from '../../data/bottomSections'
-import { HEADER_PHONES } from '../../data/navigation'
 import { AppLink } from '../ui/AppLink'
 import type { LegalDocType } from '../ui/InfoModal'
 import { SocialButtons } from '../ui/SocialButtons'
@@ -11,6 +11,7 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenLegal }: FooterProps) {
+  const { phonesHeader, legalName } = useSiteContent()
   return (
     <footer className="relative z-20 -mt-7 rounded-t-[28px] bg-white pt-10 pb-8 text-[#161E2E]">
       <div className="container-page">
@@ -63,8 +64,8 @@ export function Footer({ onOpenLegal }: FooterProps) {
 
           <div className="col-span-2 sm:col-span-6 lg:col-span-6 flex flex-col items-start sm:items-end justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 sm:gap-8">
-              {HEADER_PHONES.map((item) => (
-                <a key={item.phone} href={item.href} className="block group">
+              {phonesHeader.map((item) => (
+                <a key={item.region} href={item.href} className="block group">
                   <div className="text-[12px] text-[#8C92A2]">{item.region}</div>
                   <div className="text-[18px] sm:text-[20px] font-medium text-[#161E2E] group-hover:text-[#0D3EA8] transition-colors mt-0.5 whitespace-nowrap">
                     {item.phone}
@@ -79,7 +80,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
 
         <div className="mt-8 pt-6 border-t border-[#E7E4EA] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-[#8C92A2]">
           <div className="flex flex-wrap items-center gap-4">
-            <span>{FOOTER_CONTENT.legalName}</span>
+            <span>{legalName}</span>
             <a
               href="#requisites"
               onClick={(e) => {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { ApiError, fetchCarById, fetchCars } from '../api'
 import { useSiteLayout } from '../components/layout/SiteLayout'
 import { CarCard } from '../components/ui/CarCard'
 import { PhotoSliderModal } from '../components/ui/PhotoSliderModal'
@@ -10,7 +11,11 @@ import { CAR_TYPES } from '../data/sections'
 export function CarDetailPage() {
   const { id } = useParams<{ id: string }>()
   const { openModal } = useSiteLayout()
-  const car = id ? getCarById(id) : undefined
+
+  const localMatch = id ? getCarById(id) : undefined
+  const [car, setCar] = useState<CarItem | undefined>(localMatch)
+  const [isLoading, setIsLoading] = useState<boolean>(Boolean(id))
+  const [similarCars, setSimilarCars] = useState<CarItem[]>(CARS)
 
   const [activeIndex, setActiveIndex] = useState(0)
   const [sliderOpen, setSliderOpen] = useState(false)
@@ -21,18 +26,73 @@ export function CarDetailPage() {
     setActiveIndex(0)
     setSliderOpen(false)
     setSimilarPage(0)
+
+    if (!id) {
+      setCar(undefined)
+      setIsLoading(false)
+      return
+    }
+
+    const fallbackCar = getCarById(id)
+    setCar(fallbackCar)
+    setIsLoading(!fallbackCar)
+
+    const controller = new AbortController()
+
+    fetchCarById(id, controller.signal)
+      .then((fetched) => {
+        setCar(fetched)
+        setIsLoading(false)
+        return fetchCars({ limit: 24 }, controller.signal)
+      })
+      .then((res) => {
+        if (res.items.length > 0) {
+          setSimilarCars(res.items)
+        }
+      })
+      .catch((err: unknown) => {
+        if (controller.signal.aborted) return
+        setIsLoading(false)
+        if (err instanceof ApiError && err.status === 404) {
+          setCar(undefined)
+          return
+        }
+        // Graceful fallback: keep local car & CARS on network/5xx/timeout
+        if (fallbackCar) {
+          setCar(fallbackCar)
+        }
+      })
+
+    return () => controller.abort()
   }, [id])
 
   const similarPool = useMemo(() => {
     if (!car) return []
-    const sameCountry = CARS.filter(
+    const sameCountry = similarCars.filter(
       (item) => item.id !== car.id && item.country === car.country,
     )
-    const others = CARS.filter(
+    const others = similarCars.filter(
       (item) => item.id !== car.id && item.country !== car.country,
     )
     return [...sameCountry, ...others]
-  }, [car])
+  }, [car, similarCars])
+
+  if (isLoading && !car) {
+    return (
+      <main className="py-12 pb-20 bg-white">
+        <div className="container-page">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-6 aspect-[16/10] rounded-[20px] bg-[#F4F0F4] animate-pulse" />
+            <div className="lg:col-span-6 space-y-4">
+              <div className="h-10 w-2/3 rounded-[12px] bg-[#F4F0F4] animate-pulse" />
+              <div className="h-36 rounded-[20px] bg-[#F4F0F4] animate-pulse" />
+              <div className="h-64 rounded-[20px] bg-[#F4F0F4] animate-pulse" />
+            </div>
+          </div>
+        </div>
+      </main>
+    )
+  }
 
   if (!car) {
     return (
@@ -56,7 +116,7 @@ export function CarDetailPage() {
   }
 
   const totalPhotos = car.gallery.length
-  const safeIndex = Math.min(activeIndex, totalPhotos - 1)
+  const safeIndex = totalPhotos > 0 ? Math.min(activeIndex, totalPhotos - 1) : 0
   const countryMeta = COUNTRY_META[car.country]
   const bodyTypeLabel =
     CAR_TYPES.find((t) => t.value === car.bodyType)?.label ?? car.bodyType
@@ -73,11 +133,21 @@ export function CarDetailPage() {
   )
 
   const handleRequestMain = () => {
-    openModal(`${car.title} (${car.year}, от ${car.priceFormatted})`)
+    openModal({
+      subject: `${car.title} (${car.year}, от ${car.priceFormatted})`,
+      source: 'car_card',
+      carId: car.numericId,
+      carTitle: car.title,
+    })
   }
 
   const handleRequestSimilar = (item: CarItem) => {
-    openModal(`${item.title} (${item.year}, ${item.priceFormatted})`)
+    openModal({
+      subject: `${item.title} (${item.year}, ${item.priceFormatted})`,
+      source: 'car_card',
+      carId: item.numericId,
+      carTitle: item.title,
+    })
   }
 
   const mainSpecs = [
@@ -141,11 +211,11 @@ export function CarDetailPage() {
           {/* Left: Gallery */}
           <div className="lg:col-span-6">
             <div
-              onClick={() => setSliderOpen(true)}
+              onClick={() => totalPhotos > 0 && setSliderOpen(true)}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
+                if ((e.key === 'Enter' || e.key === ' ') && totalPhotos > 0) {
                   e.preventDefault()
                   setSliderOpen(true)
                 }
@@ -153,11 +223,13 @@ export function CarDetailPage() {
               aria-label={`Открыть фото ${car.title} в полноэкранном режиме`}
               className="relative rounded-[20px] overflow-hidden aspect-[16/10] bg-[#F4F0F4] cursor-zoom-in group"
             >
-              <img
-                src={car.gallery[safeIndex]}
-                alt={`${car.title} — фото ${safeIndex + 1}`}
-                className="w-full h-full object-cover"
-              />
+              {totalPhotos > 0 && (
+                <img
+                  src={car.gallery[safeIndex]}
+                  alt={`${car.title} — фото ${safeIndex + 1}`}
+                  className="w-full h-full object-cover"
+                />
+              )}
 
               {totalPhotos > 1 && (
                 <>
@@ -203,27 +275,29 @@ export function CarDetailPage() {
               )}
             </div>
 
-            <div className="mt-3 grid grid-cols-4 sm:grid-cols-5 gap-2.5">
-              {car.gallery.map((photo, idx) => (
-                <button
-                  key={`${car.id}-thumb-${idx}`}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  aria-label={`Выбрать фото ${idx + 1}`}
-                  className={`rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-all cursor-pointer ${
-                    idx === safeIndex
-                      ? 'border-[#0D3EA8] opacity-100'
-                      : 'border-transparent opacity-75 hover:opacity-100'
-                  }`}
-                >
-                  <img
-                    src={photo}
-                    alt={`${car.title} — миниатюра ${idx + 1}`}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            {totalPhotos > 0 && (
+              <div className="mt-3 grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+                {car.gallery.map((photo, idx) => (
+                  <button
+                    key={`${car.id}-thumb-${idx}`}
+                    type="button"
+                    onClick={() => setActiveIndex(idx)}
+                    aria-label={`Выбрать фото ${idx + 1}`}
+                    className={`rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-all cursor-pointer ${
+                      idx === safeIndex
+                        ? 'border-[#0D3EA8] opacity-100'
+                        : 'border-transparent opacity-75 hover:opacity-100'
+                    }`}
+                  >
+                    <img
+                      src={photo}
+                      alt={`${car.title} — миниатюра ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Right: Title, Price & Specs */}

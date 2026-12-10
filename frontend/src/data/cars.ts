@@ -22,6 +22,7 @@ export interface PriceChip {
 
 export interface CarItem {
   id: string
+  numericId?: number
   country: CountryKey
   brand: string
   model: string
@@ -44,6 +45,7 @@ export interface CarItem {
   price: number
   priceFormatted: string
   rating: string
+  isPopular?: boolean
   image: string
   gallery: string[]
 }
