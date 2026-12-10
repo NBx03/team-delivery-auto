@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   deleteAdminLead,
   exportLeadsCsv,
@@ -258,19 +259,26 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
                       {SOURCE_LABELS[lead.source] ?? lead.source}
                     </td>
                     <td className="py-3.5 px-4 text-[#161E2E]">
-                      {lead.car_title ? (
-                        <span>
-                          {lead.car_title}
-                          {lead.car_id ? (
-                            <span className="text-[#6E7485]">
-                              {' '}
-                              (#{lead.car_id})
-                            </span>
-                          ) : null}
-                        </span>
+                      {lead.car_id ? (
+                        <Link
+                          to={`/car/${lead.car_id}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[#0D3EA8] hover:underline font-medium"
+                        >
+                          {lead.car_title || `Авто #${lead.car_id}`}
+                        </Link>
+                      ) : lead.car_title ? (
+                        <span>{lead.car_title}</span>
                       ) : (
                         <span className="text-[#9CA3AF]">—</span>
                       )}
+                      {lead.car_id ? (
+                        <span className="text-[#6E7485]">
+                          {' '}
+                          (#{lead.car_id})
+                        </span>
+                      ) : null}
                     </td>
                     <td className="py-3.5 px-4 text-[#161E2E] max-w-[280px] break-words">
                       {lead.message || (
@@ -358,7 +366,21 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
 
                 <div className="text-[12px] text-[#6E7485]">
                   Источник: {SOURCE_LABELS[lead.source] ?? lead.source}
-                  {lead.car_title ? ` · ${lead.car_title}` : ''}
+                  {lead.car_id ? (
+                    <>
+                      {' · '}
+                      <Link
+                        to={`/car/${lead.car_id}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#0D3EA8] hover:underline font-medium"
+                      >
+                        {lead.car_title || `Авто #${lead.car_id}`}
+                      </Link>
+                    </>
+                  ) : lead.car_title ? (
+                    ` · ${lead.car_title}`
+                  ) : null}
                 </div>
 
                 {lead.message && (

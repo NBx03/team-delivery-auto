@@ -184,21 +184,21 @@ export function CarsTab() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-[12px] font-medium text-[#6E7485]">
-                <th className="py-3 px-4">Автомобиль</th>
-                <th className="py-3 px-4">Страна</th>
-                <th className="py-3 px-4">Год</th>
-                <th className="py-3 px-4">Пробег</th>
-                <th className="py-3 px-4">Цена</th>
-                <th className="py-3 px-4">На главной</th>
-                <th className="py-3 px-4 text-right">Действия</th>
+                <th className="py-3 px-3">Автомобиль</th>
+                <th className="py-3 px-3">Страна</th>
+                <th className="py-3 px-3">Год</th>
+                <th className="py-3 px-3">Пробег</th>
+                <th className="py-3 px-3">Цена</th>
+                <th className="py-3 px-3">На главной</th>
+                <th className="py-3 px-3 text-right">Действия</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#E5E7EB] text-[13px]">
               {filteredCars.map((car) => (
                 <tr key={car.id} className="hover:bg-[#FAFAFB]">
-                  <td className="py-3 px-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-16 h-11 rounded-[8px] bg-[#F3F4F6] overflow-hidden shrink-0 border border-[#E5E7EB]">
+                  <td className="py-3 px-3">
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-14 h-10 rounded-[8px] bg-[#F3F4F6] overflow-hidden shrink-0 border border-[#E5E7EB]">
                         {car.images[0] ? (
                           <img
                             src={resolveMediaUrl(car.images[0])}
@@ -207,29 +207,29 @@ export function CarsTab() {
                           />
                         ) : null}
                       </div>
-                      <div>
-                        <div className="font-medium text-[#161E2E]">
+                      <div className="min-w-0 max-w-[260px]">
+                        <div className="font-medium text-[#161E2E] truncate">
                           {car.title}
                         </div>
-                        <div className="text-[12px] text-[#6E7485]">
+                        <div className="text-[12px] text-[#6E7485] truncate">
                           {car.trim || `${car.brand} ${car.model}`}
                         </div>
                       </div>
                     </div>
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap text-[#6E7485]">
+                  <td className="py-3 px-3 whitespace-nowrap text-[#6E7485]">
                     {COUNTRY_LABELS[car.country] ?? car.country}
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap text-[#161E2E]">
+                  <td className="py-3 px-3 whitespace-nowrap text-[#161E2E]">
                     {car.year}
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap text-[#6E7485]">
+                  <td className="py-3 px-3 whitespace-nowrap text-[#6E7485]">
                     {car.mileage.toLocaleString('ru-RU')} км
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap font-medium text-[#161E2E]">
+                  <td className="py-3 px-3 whitespace-nowrap font-medium text-[#161E2E]">
                     {car.price.toLocaleString('ru-RU')} ₽
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap">
+                  <td className="py-3 px-3 whitespace-nowrap">
                     <button
                       type="button"
                       disabled={busyId === car.id}
@@ -243,7 +243,7 @@ export function CarsTab() {
                       {car.is_popular ? 'Популярное' : 'Скрыто'}
                     </button>
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap text-right">
+                  <td className="py-3 px-3 whitespace-nowrap text-right">
                     {confirmDeleteId === car.id ? (
                       <div className="inline-flex items-center gap-1.5">
                         <button
