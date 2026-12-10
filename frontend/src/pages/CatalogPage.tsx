@@ -295,9 +295,11 @@ export function CatalogPage() {
     return localSortedCars.slice(startIndex, endIndex)
   }, [isFallback, apiCars, localSortedCars, safePage, extraPages])
 
+  const loadedPage = Math.min(totalPages, safePage + extraPages)
+
   const hasMore = isFallback
-    ? (safePage + extraPages) * PAGE_SIZE < localSortedCars.length
-    : currentPage + extraPages < totalPages
+    ? loadedPage * PAGE_SIZE < localSortedCars.length
+    : loadedPage < totalPages && visibleCars.length < totalCount
 
   const handleApplyFilters = () => {
     setApplied(draft)
@@ -322,16 +324,16 @@ export function CatalogPage() {
     setCurrentPage(page)
     setExtraPages(0)
     gridRef.current?.scrollIntoView({
-      behavior: 'instant' as ScrollBehavior,
+      behavior: 'smooth',
       block: 'start',
     })
   }
 
   const handleNextPage = () => {
     setExtraPages(0)
-    setCurrentPage((prev) => Math.min(totalPages, prev + 1))
+    setCurrentPage(Math.min(totalPages, loadedPage + 1))
     gridRef.current?.scrollIntoView({
-      behavior: 'instant' as ScrollBehavior,
+      behavior: 'smooth',
       block: 'start',
     })
   }
@@ -459,10 +461,10 @@ export function CatalogPage() {
               </div>
             )}
 
-            {(hasMore || totalPages > 1) && (
+            {(hasMore || totalPages > 1 || visibleCars.length > 0) && (
               <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                 <div>
-                  {hasMore && (
+                  {hasMore ? (
                     <button
                       type="button"
                       disabled={isLoading}
@@ -471,6 +473,12 @@ export function CatalogPage() {
                     >
                       Показать ещё
                     </button>
+                  ) : (
+                    visibleCars.length > 0 && (
+                      <span className="text-[13px] text-[#6E7485]">
+                        Показано {visibleCars.length} из {totalCount}
+                      </span>
+                    )
                   )}
                 </div>
 
@@ -481,7 +489,9 @@ export function CatalogPage() {
                   >
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map(
                       (page) => {
-                        const active = page === safePage
+                        const active = page === loadedPage
+                        const inLoadedRange =
+                          page >= safePage && page < loadedPage
                         return (
                           <button
                             key={page}
@@ -491,7 +501,9 @@ export function CatalogPage() {
                             className={`w-9 h-9 rounded-[8px] text-[13px] font-medium transition-all duration-200 cursor-pointer ${
                               active
                                 ? 'bg-[#0D3EA8] text-white'
-                                : 'text-[#6E7485] hover:bg-[#F4F0F4] hover:text-[#161E2E]'
+                                : inLoadedRange
+                                  ? 'bg-[#0D3EA8]/12 text-[#0D3EA8] hover:bg-[#0D3EA8]/20'
+                                  : 'text-[#6E7485] hover:bg-[#F4F0F4] hover:text-[#161E2E]'
                             }`}
                           >
                             {page}
@@ -500,15 +512,14 @@ export function CatalogPage() {
                       },
                     )}
 
-                    {safePage < totalPages && (
-                      <button
-                        type="button"
-                        onClick={handleNextPage}
-                        className="h-9 px-3 rounded-[8px] text-[13px] font-medium text-[#6E7485] hover:bg-[#F4F0F4] hover:text-[#161E2E] transition-colors cursor-pointer ml-1"
-                      >
-                        Следующая
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={handleNextPage}
+                      disabled={loadedPage >= totalPages || isLoading}
+                      className="h-9 px-3 rounded-[8px] text-[13px] font-medium text-[#6E7485] hover:bg-[#F4F0F4] hover:text-[#161E2E] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer ml-1"
+                    >
+                      Следующая
+                    </button>
                   </nav>
                 )}
               </div>
