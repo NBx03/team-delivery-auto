@@ -61,7 +61,7 @@ export function PopularCarsSection({
   }
 
   return (
-    <section id={catalog.anchorId} className="py-8 md:py-10 bg-white">
+    <section id={catalog.anchorId} className="scroll-mt-20 py-8 md:py-10 bg-white">
       <div className="container-page">
         <div className="flex items-center gap-3 flex-wrap">
           <h2 className="font-display-italic text-[26px] md:text-[32px] leading-tight uppercase">

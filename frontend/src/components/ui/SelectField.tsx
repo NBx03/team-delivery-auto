@@ -14,6 +14,7 @@ interface SelectFieldProps {
   options: SelectOption[]
   className?: string
   buttonClassName?: string
+  textClassName?: string
   showResetOption?: boolean
 }
 
@@ -25,6 +26,7 @@ export function SelectField({
   options,
   className = '',
   buttonClassName = 'h-[46px] px-3.5 rounded-[12px] bg-white border border-[#E7E4EA]',
+  textClassName = 'text-[13px] md:text-[14px]',
   showResetOption = true,
 }: SelectFieldProps) {
   const [open, setOpen] = useState(false)
@@ -69,7 +71,7 @@ export function SelectField({
             />
           )}
           <span
-            className={`text-[13px] md:text-[14px] leading-none truncate ${
+            className={`${textClassName} leading-none truncate ${
               selectedOption ? 'text-[#161E2E] font-medium' : 'text-[#6E7485]'
             }`}
           >

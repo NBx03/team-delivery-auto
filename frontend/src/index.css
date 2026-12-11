@@ -4,7 +4,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
@@ -12,7 +12,7 @@
     font-family: var(--font-sans);
     color: var(--color-ink);
     background-color: var(--color-bg-page);
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
   }
 }

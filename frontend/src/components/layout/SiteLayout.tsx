@@ -79,17 +79,7 @@ export function SiteLayout() {
     <div className="min-h-screen flex flex-col bg-white text-[#161E2E]">
       <ScrollManager />
 
-      {!isHome && (
-        <div
-          className="sticky top-0 z-30 pb-2"
-          style={{
-            background:
-              'linear-gradient(125deg, #071E4F 0%, #092051 45%, #16336F 100%)',
-          }}
-        >
-          <Header />
-        </div>
-      )}
+      <Header transparentOnTop={isHome} />
 
       <div className="flex-1">
         <Outlet context={{ openModal, openLegal: setLegalDoc }} />

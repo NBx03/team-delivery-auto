@@ -6,7 +6,9 @@ import {
   CatalogFilterBar,
   EMPTY_DRAFT_FILTERS,
   type CatalogDraftFilters,
+  type FilterChipId,
 } from '../components/catalog/CatalogFilterBar'
+import { clearFilterChip } from '../components/catalog/filterHelpers'
 import { useSiteLayout } from '../components/layout/SiteLayout'
 import { CarCard } from '../components/ui/CarCard'
 import { SelectField } from '../components/ui/SelectField'
@@ -227,20 +229,6 @@ export function CatalogPage() {
     return list.map((c) => ({ value: c, label: c }))
   }, [isFallback, apiFilters, optionSourceCars])
 
-  const yearOptions = useMemo(() => {
-    if (!isFallback && apiFilters?.year_min && apiFilters?.year_max) {
-      const years: number[] = []
-      for (let y = apiFilters.year_max; y >= apiFilters.year_min; y -= 1) {
-        years.push(y)
-      }
-      return years.map((y) => ({ value: String(y), label: String(y) }))
-    }
-    const unique = Array.from(new Set(CARS.map((c) => c.year))).sort(
-      (a, b) => b - a,
-    )
-    return unique.map((y) => ({ value: String(y), label: String(y) }))
-  }, [isFallback, apiFilters])
-
   const volumeOptions = useMemo(() => {
     const source = countryPool && !isFallback ? countryPool : CARS
     const unique = Array.from(
@@ -320,6 +308,23 @@ export function CatalogPage() {
     }
   }
 
+  const handleRemoveChip = (chipId: FilterChipId) => {
+    if (chipId === 'bodyType') {
+      setActiveType(undefined)
+    } else {
+      setDraft((prev) => clearFilterChip(prev, chipId))
+      setApplied((prev) => clearFilterChip(prev, chipId))
+    }
+    setCurrentPage(1)
+    setExtraPages(0)
+  }
+
+  const handleSortChange = (nextSort: SortOptionKey) => {
+    setSortBy(nextSort)
+    setCurrentPage(1)
+    setExtraPages(0)
+  }
+
   const handlePageChange = (page: number) => {
     setCurrentPage(page)
     setExtraPages(0)
@@ -383,16 +388,20 @@ export function CatalogPage() {
 
         <CatalogFilterBar
           draft={draft}
+          applied={applied}
+          activeType={activeType}
+          sortBy={sortBy}
+          onSortChange={handleSortChange}
           onChange={setDraft}
           onApply={handleApplyFilters}
           onReset={handleResetFilters}
+          onRemoveChip={handleRemoveChip}
           brandOptions={brandOptions}
           modelOptions={modelOptions}
           fuelOptions={fuelOptions}
           driveOptions={driveOptions}
           transmissionOptions={transmissionOptions}
           colorOptions={colorOptions}
-          yearOptions={yearOptions}
           volumeOptions={volumeOptions}
         />
 
@@ -418,19 +427,15 @@ export function CatalogPage() {
             </button>
           </div>
         ) : (
-          <div ref={gridRef} className="mt-7">
-            <div className="flex items-center justify-between gap-4">
+          <div ref={gridRef} className="mt-5 lg:mt-7">
+            <div className="hidden lg:flex items-center justify-between gap-4">
               <SelectField
                 placeholder="Сортировка"
                 value={sortBy}
-                onChange={(v) => {
-                  setSortBy(v as SortOptionKey)
-                  setCurrentPage(1)
-                  setExtraPages(0)
-                }}
+                onChange={(v) => handleSortChange(v as SortOptionKey)}
                 options={SORT_OPTIONS}
                 showResetOption={false}
-                className="w-full sm:w-[205px]"
+                className="w-[205px]"
                 buttonClassName="h-[38px] px-4 rounded-[10px] bg-[#F4F0F4] border border-transparent hover:bg-[#EAE5EC]"
               />
             </div>

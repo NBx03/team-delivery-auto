@@ -7,7 +7,6 @@ import { CAR_TYPES, DELIVERY_REGIONS, HERO_CONTENT } from '../../data/sections'
 import { prefersReducedMotion } from '../../hooks/useReveal'
 import { useSiteLayout } from '../layout/SiteLayout'
 import { SelectField } from '../ui/SelectField'
-import { Header } from './Header'
 
 function parseCountUpTarget(raw: string): {
   target: number
@@ -108,7 +107,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative text-white pb-20 md:pb-28"
+      className="relative text-white -mt-[62px] md:-mt-[74px] pt-[62px] md:pt-[74px] pb-20 md:pb-28"
       style={{
         background:
           'linear-gradient(125deg, #071E4F 0%, #092051 45%, #16336F 100%)',
@@ -134,8 +133,6 @@ export function HeroSection() {
           }}
         />
       </div>
-
-      <Header />
 
       <div className="container-page relative z-10 pt-8 sm:pt-12 md:pt-16 pb-6 sm:pb-8">
         <div className="max-w-[780px]">

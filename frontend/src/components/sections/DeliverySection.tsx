@@ -42,7 +42,7 @@ export function DeliverySection({ onConsult }: DeliverySectionProps) {
   return (
     <section
       id="delivery"
-      className="relative bg-[#F2EFF2] py-12 sm:py-16 md:py-20 overflow-hidden"
+      className="scroll-mt-20 relative bg-[#F2EFF2] py-12 sm:py-16 md:py-20 overflow-hidden"
     >
       {/* Russia map backdrop */}
       <img

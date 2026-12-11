@@ -129,7 +129,7 @@ export function ReviewsSection() {
   const reduced = prefersReducedMotion()
 
   return (
-    <section id="reviews" className="py-12 md:py-16 bg-[#F2EFF2]">
+    <section id="reviews" className="scroll-mt-20 py-12 md:py-16 bg-[#F2EFF2]">
       <div className="container-page">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
           <h2 className="font-display-italic text-[26px] sm:text-[32px] lg:text-[36px] leading-tight uppercase text-[#161E2E]">

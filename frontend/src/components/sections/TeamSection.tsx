@@ -57,7 +57,7 @@ export function TeamSection() {
   }
 
   return (
-    <section id="about" className="py-12 md:py-16 bg-white">
+    <section id="about" className="scroll-mt-20 py-12 md:py-16 bg-white">
       <div className="container-page">
         <div className="flex items-center justify-between gap-4">
           <h2 className="font-display-italic text-[24px] sm:text-[30px] lg:text-[34px] leading-tight uppercase text-[#161E2E]">

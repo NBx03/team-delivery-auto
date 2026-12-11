@@ -68,7 +68,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
   return (
     <section
       id="contacts"
-      className="relative overflow-hidden text-white pt-14 pb-20 md:pt-16 md:pb-24"
+      className="scroll-mt-20 relative overflow-hidden text-white pt-14 pb-20 md:pt-16 md:pb-24"
       style={{
         background:
           'linear-gradient(125deg, #123888 0%, #112F70 55%, #091A3F 100%)',
