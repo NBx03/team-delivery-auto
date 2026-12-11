@@ -136,7 +136,7 @@ export function HeroSection() {
 
       <div className="container-page relative z-10 pt-8 sm:pt-12 md:pt-16 pb-6 sm:pb-8">
         <div className="max-w-[780px]">
-          <h1 className="font-display-italic text-[26px] sm:text-[36px] md:text-[42px] lg:text-[48px] leading-[1.12] uppercase text-white">
+          <h1 className="font-display-italic text-[23px] min-[390px]:text-[26px] sm:text-[36px] md:text-[42px] lg:text-[48px] leading-[1.12] uppercase text-white break-words">
             {heroTitleLine1}
             {heroTitleLine2 && (
               <>
@@ -185,6 +185,7 @@ export function HeroSection() {
                 label: r.label,
               }))}
               className="w-full sm:flex-1 sm:min-w-[180px]"
+              buttonClassName="min-h-[48px] px-3.5 rounded-[12px] bg-white border border-[#E7E4EA]"
             />
 
             <SelectField
@@ -197,11 +198,12 @@ export function HeroSection() {
                 label: c.label,
               }))}
               className="w-full sm:flex-1 sm:min-w-[180px]"
+              buttonClassName="min-h-[48px] px-3.5 rounded-[12px] bg-white border border-[#E7E4EA]"
             />
 
             <button
               type="submit"
-              className="h-[46px] px-6 sm:px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="min-h-[48px] px-6 sm:px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {HERO_CONTENT.ctaLabel}
             </button>
@@ -213,14 +215,14 @@ export function HeroSection() {
                 key={stat.label}
                 className={`text-center ${
                   idx === 0
-                    ? 'pr-2 sm:pr-8 md:pr-10'
-                    : 'px-2 sm:px-8 md:px-10 border-l border-white/15'
+                    ? 'pr-1.5 min-[390px]:pr-2 sm:pr-8 md:pr-10'
+                    : 'px-1.5 min-[390px]:px-2 sm:px-8 md:px-10 border-l border-white/15'
                 }`}
               >
-                <div className="font-display-italic text-[22px] sm:text-[30px] md:text-[36px] leading-tight text-white whitespace-nowrap tabular-nums">
+                <div className="font-display-italic text-[20px] min-[390px]:text-[22px] sm:text-[30px] md:text-[36px] leading-tight text-white whitespace-nowrap tabular-nums">
                   <CountUpValue value={stat.value} />
                 </div>
-                <div className="text-[11px] sm:text-[13px] text-white/65 mt-1">
+                <div className="text-[11px] sm:text-[13px] leading-snug text-white/65 mt-1">
                   {stat.label}
                 </div>
               </div>

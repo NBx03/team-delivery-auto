@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { SocialButtons } from './SocialButtons'
 
 interface PhotoSliderModalProps {
@@ -24,6 +24,7 @@ export function PhotoSliderModal({
 }: PhotoSliderModalProps) {
   const total = images.length
   const safeIndex = total > 0 ? ((activeIndex % total) + total) % total : 0
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     if (!isOpen) return
@@ -65,7 +66,7 @@ export function PhotoSliderModal({
           type="button"
           onClick={onClose}
           aria-label="Закрыть просмотрщик"
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
+          className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -95,11 +96,31 @@ export function PhotoSliderModal({
         )}
 
         <div className="w-full max-w-[820px] flex flex-col modal-content-in">
-          <div className="relative rounded-[14px] sm:rounded-[20px] overflow-hidden aspect-[16/10] bg-black/50">
+          <div
+            onTouchStart={(e) => {
+              const touch = e.touches[0]
+              touchStartRef.current = touch
+                ? { x: touch.clientX, y: touch.clientY }
+                : null
+            }}
+            onTouchEnd={(e) => {
+              if (!touchStartRef.current || total <= 1) return
+              const touch = e.changedTouches[0]
+              if (!touch) return
+              const dx = touch.clientX - touchStartRef.current.x
+              const dy = touch.clientY - touchStartRef.current.y
+              touchStartRef.current = null
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                if (dx < 0) handleNext()
+                else handlePrev()
+              }
+            }}
+            className="relative rounded-[14px] sm:rounded-[20px] overflow-hidden aspect-[16/10] bg-black/50 touch-pan-y"
+          >
             <img
               src={images[safeIndex]}
               alt={`${title} — фото ${safeIndex + 1} из ${total}`}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover select-none"
             />
             <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-[8px] bg-[#161E2E]/65 text-white text-[12px] font-medium leading-none">
               {safeIndex + 1} / {total}
@@ -111,7 +132,7 @@ export function PhotoSliderModal({
                   type="button"
                   onClick={handlePrev}
                   aria-label="Предыдущее фото"
-                  className="sm:hidden w-9 h-9 rounded-full bg-black/45 text-white flex items-center justify-center absolute left-2.5 top-1/2 -translate-y-1/2 cursor-pointer"
+                  className="sm:hidden w-11 h-11 rounded-full bg-black/45 text-white flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 cursor-pointer"
                 >
                   ‹
                 </button>
@@ -119,7 +140,7 @@ export function PhotoSliderModal({
                   type="button"
                   onClick={handleNext}
                   aria-label="Следующее фото"
-                  className="sm:hidden w-9 h-9 rounded-full bg-black/45 text-white flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer"
+                  className="sm:hidden w-11 h-11 rounded-full bg-black/45 text-white flex items-center justify-center absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
                 >
                   ›
                 </button>
@@ -146,11 +167,11 @@ export function PhotoSliderModal({
               <button
                 type="button"
                 onClick={onRequest}
-                className="flex-1 sm:flex-none h-[40px] px-4 sm:px-5 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                className="flex-1 sm:flex-none h-[44px] sm:h-[40px] px-4 sm:px-5 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
               >
                 Оставить заявку
               </button>
-              <SocialButtons variant="solid" showVk={false} size="sm" />
+              <SocialButtons variant="solid" showVk={false} size="md" />
             </div>
           </div>
         </div>

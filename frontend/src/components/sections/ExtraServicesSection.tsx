@@ -107,10 +107,10 @@ export function ExtraServicesSection({ onConsult }: ExtraServicesSectionProps) {
                   <ServiceIcon type={service.icon} />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[12px] text-[#6E7485] truncate">
+                  <div className="text-[12px] text-[#6E7485] leading-snug break-words">
                     {service.title}
                   </div>
-                  <div className="text-[15px] font-semibold text-[#161E2E] mt-0.5 truncate">
+                  <div className="text-[15px] font-semibold text-[#161E2E] mt-0.5">
                     {service.price}
                   </div>
                 </div>
@@ -122,7 +122,7 @@ export function ExtraServicesSection({ onConsult }: ExtraServicesSectionProps) {
             <button
               type="button"
               onClick={() => onConsult('Дополнительные услуги')}
-              className="h-[46px] px-8 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+              className="w-full sm:w-auto h-[46px] px-8 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
             >
               Получить консультацию
             </button>

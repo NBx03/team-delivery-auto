@@ -165,12 +165,12 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex items-center gap-2.5">
           <button
             type="button"
             onClick={() => void loadLeads()}
             disabled={isLoading}
-            className="h-[38px] px-4 rounded-[10px] border border-[#D1D5DB] bg-white hover:bg-[#F7F8FA] text-[13px] font-medium text-[#161E2E] transition-colors cursor-pointer disabled:opacity-50"
+            className="flex-1 sm:flex-none h-[42px] sm:h-[38px] px-4 rounded-[10px] border border-[#D1D5DB] bg-white hover:bg-[#F7F8FA] text-[13px] font-medium text-[#161E2E] transition-colors cursor-pointer disabled:opacity-50"
           >
             Обновить
           </button>
@@ -178,14 +178,14 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
             type="button"
             onClick={() => void handleExport()}
             disabled={isExporting || leads.length === 0}
-            className="h-[38px] px-4 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] disabled:opacity-50 text-white text-[13px] font-medium transition-colors cursor-pointer"
+            className="flex-1 sm:flex-none h-[42px] sm:h-[38px] px-4 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] disabled:opacity-50 text-white text-[13px] font-medium transition-colors cursor-pointer"
           >
             {isExporting ? 'Выгрузка...' : 'Выгрузить CSV'}
           </button>
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
         {STATUS_FILTER_TABS.map((tab) => {
           const active = statusFilter === tab.value
           return (
@@ -193,7 +193,7 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
               key={tab.value}
               type="button"
               onClick={() => setStatusFilter(tab.value)}
-              className={`h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer ${
+              className={`shrink-0 h-[40px] sm:h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 active
                   ? 'bg-[#0D3EA8] text-white'
                   : 'bg-white border border-[#E5E7EB] text-[#6E7485] hover:text-[#161E2E] hover:bg-[#F7F8FA]'
@@ -226,7 +226,7 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
         <>
           {/* Desktop / tablet table */}
           <div className="hidden md:block bg-white border border-[#E5E7EB] rounded-[14px] overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[820px] text-left border-collapse">
               <thead>
                 <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-[12px] font-medium text-[#6E7485]">
                   <th className="py-3 px-4">Дата</th>
@@ -384,12 +384,12 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
                 </div>
 
                 {lead.message && (
-                  <p className="text-[#161E2E] bg-[#F7F8FA] rounded-[8px] p-2.5">
+                  <p className="text-[#161E2E] bg-[#F7F8FA] rounded-[8px] p-2.5 break-words">
                     {lead.message}
                   </p>
                 )}
 
-                <div className="pt-2 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+                <div className="pt-2.5 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
                   <select
                     aria-label={`Статус заявки ${lead.id}`}
                     value={lead.status}
@@ -400,7 +400,7 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
                         e.target.value as LeadStatus,
                       )
                     }
-                    className={`h-[32px] px-2.5 rounded-[8px] border text-[12px] font-medium outline-none ${statusSelectStyle(lead.status)}`}
+                    className={`h-[38px] px-2.5 rounded-[8px] border text-[13px] font-medium outline-none ${statusSelectStyle(lead.status)}`}
                   >
                     {STATUS_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -415,14 +415,14 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
                         type="button"
                         disabled={updatingId === lead.id}
                         onClick={() => void handleDelete(lead.id)}
-                        className="h-[30px] px-2.5 rounded-[6px] bg-red-600 text-white text-[12px] font-medium"
+                        className="h-[36px] px-3 rounded-[6px] bg-red-600 text-white text-[12px] font-medium cursor-pointer"
                       >
                         Удалить
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmDeleteId(null)}
-                        className="h-[30px] px-2.5 rounded-[6px] border border-[#D1D5DB] text-[#6E7485] text-[12px]"
+                        className="h-[36px] px-3 rounded-[6px] border border-[#D1D5DB] text-[#6E7485] text-[12px] cursor-pointer"
                       >
                         Отмена
                       </button>
@@ -431,7 +431,7 @@ export function LeadsTab({ onCountChange }: LeadsTabProps) {
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(lead.id)}
-                      className="text-[12px] font-medium text-[#6E7485] hover:text-red-600"
+                      className="min-h-[38px] px-2 text-[13px] font-medium text-[#6E7485] hover:text-red-600 cursor-pointer"
                     >
                       Удалить
                     </button>

@@ -113,7 +113,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
 
           <div className="mt-8 space-y-5">
             {phonesContacts.map((item) => (
-              <a key={item.label} href={item.href} className="block group">
+              <a key={item.label} href={item.href} className="block py-0.5 group">
                 <div className="text-[20px] font-medium text-white group-hover:text-white/80 transition-colors">
                   {item.phone}
                 </div>
@@ -123,8 +123,8 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
               </a>
             ))}
 
-            <a href={`mailto:${email}`} className="block group">
-              <div className="text-[20px] font-medium text-white group-hover:text-white/80 transition-colors">
+            <a href={`mailto:${email}`} className="block py-0.5 group">
+              <div className="text-[20px] font-medium text-white group-hover:text-white/80 transition-colors break-words">
                 {email}
               </div>
               <div className="text-[12px] text-white/55 mt-0.5">
@@ -204,7 +204,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                       onChange={(e) => setName(e.target.value)}
                       onBlur={() => setNameTouched(true)}
                       placeholder="Введите имя"
-                      className="w-full h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-[14px] outline-none"
+                      className="w-full h-[46px] sm:h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-base sm:text-[14px] outline-none"
                     />
                     {nameTouched && !nameValid && (
                       <span className="block text-[11px] text-[#FFD0D0] mt-1">
@@ -225,7 +225,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                       onChange={(e) => setPhone(e.target.value)}
                       onBlur={() => setPhoneTouched(true)}
                       placeholder="+7"
-                      className="w-full h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-[14px] outline-none"
+                      className="w-full h-[46px] sm:h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-base sm:text-[14px] outline-none"
                     />
                     {phoneTouched && !phoneValid && (
                       <span className="block text-[11px] text-[#FFD0D0] mt-1">
@@ -244,7 +244,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                     value={question}
                     onChange={(e) => setQuestion(e.target.value)}
                     placeholder="Введите текст сообщения"
-                    className="w-full rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] p-3.5 text-[14px] outline-none resize-none"
+                    className="w-full rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] p-3.5 text-base sm:text-[14px] outline-none resize-none"
                   />
                 </label>
 
@@ -258,7 +258,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                 )}
 
                 <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <label className="flex items-center gap-2.5 min-h-[44px] cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={agreed}
@@ -285,7 +285,7 @@ export function ContactsSection({ onOpenLegal }: ContactsSectionProps) {
                   <button
                     type="submit"
                     disabled={!canSubmit}
-                    className={`w-full sm:w-auto h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
+                    className={`w-full sm:w-auto h-[46px] sm:h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
                       canSubmit
                         ? 'bg-[#0D3EA8] hover:bg-[#0B3490] text-white cursor-pointer'
                         : 'bg-[#8B8C8F] text-white/70 cursor-not-allowed'

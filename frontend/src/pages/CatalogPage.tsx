@@ -503,7 +503,7 @@ export function CatalogPage() {
                             type="button"
                             onClick={() => handlePageChange(page)}
                             aria-current={active ? 'page' : undefined}
-                            className={`w-9 h-9 rounded-[8px] text-[13px] font-medium transition-all duration-200 cursor-pointer ${
+                            className={`w-11 h-11 sm:w-9 sm:h-9 rounded-[8px] text-[13px] font-medium transition-all duration-200 cursor-pointer ${
                               active
                                 ? 'bg-[#0D3EA8] text-white'
                                 : inLoadedRange
@@ -521,7 +521,7 @@ export function CatalogPage() {
                       type="button"
                       onClick={handleNextPage}
                       disabled={loadedPage >= totalPages || isLoading}
-                      className="h-9 px-3 rounded-[8px] text-[13px] font-medium text-[#6E7485] hover:bg-[#F4F0F4] hover:text-[#161E2E] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer ml-1"
+                      className="h-11 sm:h-9 px-3 rounded-[8px] text-[13px] font-medium text-[#6E7485] hover:bg-[#F4F0F4] hover:text-[#161E2E] disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer ml-1"
                     >
                       Следующая
                     </button>

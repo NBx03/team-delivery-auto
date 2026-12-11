@@ -13,7 +13,7 @@ interface FooterProps {
 export function Footer({ onOpenLegal }: FooterProps) {
   const { phonesHeader, legalName } = useSiteContent()
   return (
-    <footer className="relative z-20 -mt-7 rounded-t-[28px] bg-white pt-10 pb-8 text-[#161E2E]">
+    <footer className="relative z-20 -mt-7 rounded-t-[28px] bg-white pt-10 pb-20 sm:pb-8 text-[#161E2E]">
       <div className="container-page">
         <div className="grid grid-cols-2 sm:grid-cols-12 gap-x-6 gap-y-8 items-start">
           <div className="col-span-2 lg:col-span-2">
@@ -30,12 +30,12 @@ export function Footer({ onOpenLegal }: FooterProps) {
             <div className="text-[13px] font-medium text-[#161E2E]">
               Каталог
             </div>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2.5 space-y-1 sm:space-y-2">
               {FOOTER_CONTENT.catalogLinks.map((link) => (
                 <li key={link.label}>
                   <AppLink
                     to={link.href}
-                    className="text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
+                    className="inline-flex items-center min-h-[36px] sm:min-h-0 text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
                   >
                     {link.label}
                   </AppLink>
@@ -48,12 +48,12 @@ export function Footer({ onOpenLegal }: FooterProps) {
             <div className="text-[13px] font-medium text-[#161E2E]">
               Навигация
             </div>
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-2.5 space-y-1 sm:space-y-2">
               {FOOTER_CONTENT.navLinks.map((link) => (
                 <li key={link.label}>
                   <AppLink
                     to={link.href}
-                    className="text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
+                    className="inline-flex items-center min-h-[36px] sm:min-h-0 text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
                   >
                     {link.label}
                   </AppLink>
@@ -79,7 +79,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
         </div>
 
         <div className="mt-8 pt-6 border-t border-[#E7E4EA] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-[#8C92A2]">
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span>{legalName}</span>
             <a
               href="#requisites"
@@ -87,7 +87,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
                 e.preventDefault()
                 onOpenLegal('requisites')
               }}
-              className="hover:text-[#161E2E] transition-colors"
+              className="inline-flex items-center min-h-[36px] sm:min-h-0 hover:text-[#161E2E] transition-colors"
             >
               {FOOTER_CONTENT.requisites}
             </a>
@@ -97,7 +97,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
                 e.preventDefault()
                 onOpenLegal('privacy')
               }}
-              className="hover:text-[#161E2E] transition-colors"
+              className="inline-flex items-center min-h-[36px] sm:min-h-0 hover:text-[#161E2E] transition-colors"
             >
               {FOOTER_CONTENT.privacy}
             </a>

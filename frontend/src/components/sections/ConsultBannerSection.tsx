@@ -37,7 +37,7 @@ export function ConsultBannerSection({ onConsult }: ConsultBannerSectionProps) {
           />
 
           <div className="relative z-10 max-w-[600px]">
-            <h2 className="font-display-italic text-[24px] sm:text-[32px] md:text-[36px] leading-[1.15] uppercase">
+            <h2 className="font-display-italic text-[22px] min-[390px]:text-[24px] sm:text-[32px] md:text-[36px] leading-[1.15] uppercase break-words">
               {consultTitleLine1}
               {consultTitleLine2 && (
                 <>
@@ -55,7 +55,7 @@ export function ConsultBannerSection({ onConsult }: ConsultBannerSectionProps) {
               <button
                 type="button"
                 onClick={onConsult}
-                className="h-[46px] px-7 rounded-[12px] bg-white text-[#161E2E] hover:bg-white/90 text-[14px] font-medium transition-colors cursor-pointer"
+                className="w-full sm:w-auto h-[46px] px-7 rounded-[12px] bg-white text-[#161E2E] hover:bg-white/90 text-[14px] font-medium transition-colors cursor-pointer"
               >
                 {CONSULT_BANNER_CONTENT.ctaLabel}
               </button>

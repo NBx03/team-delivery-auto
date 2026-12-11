@@ -16,24 +16,45 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
 
   const [isDragging, setIsDragging] = useState(false)
   const [canScrollRight, setCanScrollRight] = useState(false)
+  const [activeIndex, setActiveIndex] = useState(0)
 
-  const updateScrollHints = useCallback(() => {
+  const updateScrollState = useCallback(() => {
     const el = trackRef.current
     if (!el) return
     setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 2)
+
+    const children = el.children
+    if (children.length === 0) return
+
+    let closestIdx = 0
+    let minDiff = Number.POSITIVE_INFINITY
+    const currentLeft = el.scrollLeft
+
+    for (let i = 0; i < children.length; i += 1) {
+      const child = children[i] as HTMLElement
+      const diff = Math.abs(child.offsetLeft - currentLeft)
+      if (diff < minDiff) {
+        minDiff = diff
+        closestIdx = i
+      }
+    }
+    setActiveIndex(closestIdx)
   }, [])
 
   useEffect(() => {
-    updateScrollHints()
-    window.addEventListener('resize', updateScrollHints)
-    return () => window.removeEventListener('resize', updateScrollHints)
-  }, [updateScrollHints])
+    updateScrollState()
+    window.addEventListener('resize', updateScrollState)
+    return () => window.removeEventListener('resize', updateScrollState)
+  }, [updateScrollState])
 
+  // Intercept vertical wheel for horizontal scrolling ONLY on desktop (>= 1024px) with fine pointer
   useEffect(() => {
     const el = trackRef.current
     if (!el) return
 
     const onWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 1024) return
+      if (window.matchMedia('(pointer: coarse)').matches) return
       if (el.scrollWidth <= el.clientWidth + 1) return
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
 
@@ -73,7 +94,14 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
   }, [])
 
   const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!trackRef.current || e.button !== 0) return
+    if (
+      !trackRef.current ||
+      e.button !== 0 ||
+      window.innerWidth < 1024 ||
+      window.matchMedia('(pointer: coarse)').matches
+    ) {
+      return
+    }
     dragState.current = {
       isDown: true,
       startX: e.pageX,
@@ -83,11 +111,19 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
     setIsDragging(true)
   }
 
+  const scrollToStage = (idx: number) => {
+    const el = trackRef.current
+    if (!el) return
+    const target = el.children[idx] as HTMLElement | undefined
+    if (!target) return
+    el.scrollTo({ left: target.offsetLeft, behavior: 'smooth' })
+  }
+
   return (
     <section className="py-12 md:py-16 bg-white">
       <div className="container-page">
         <div className="text-center">
-          <h2 className="font-display-italic text-[26px] sm:text-[32px] lg:text-[38px] leading-tight uppercase text-[#161E2E]">
+          <h2 className="font-display-italic text-[24px] sm:text-[32px] lg:text-[38px] leading-tight uppercase text-[#161E2E]">
             ЭТАПЫ РАБОТЫ
           </h2>
           <p className="mt-1.5 text-[14px] text-[#6E7485]">
@@ -98,7 +134,7 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
         <div className="relative mt-7 sm:mt-8">
           <div
             ref={trackRef}
-            onScroll={updateScrollHints}
+            onScroll={updateScrollState}
             onMouseDown={handleMouseDown}
             onClickCapture={(e) => {
               if (dragState.current.moved) {
@@ -106,20 +142,16 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
                 dragState.current.moved = false
               }
             }}
-            style={{
-              scrollSnapType: isDragging ? 'none' : 'x proximity',
-            }}
-            className={`flex flex-col sm:flex-row gap-4 sm:gap-5 sm:overflow-x-auto no-scrollbar sm:pr-8 ${
+            className={`flex flex-row gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar pr-4 sm:pr-8 ${
               isDragging
-                ? 'sm:cursor-grabbing select-none'
-                : 'sm:cursor-grab'
+                ? 'lg:cursor-grabbing select-none snap-none'
+                : 'snap-x snap-mandatory lg:snap-proximity lg:cursor-grab'
             }`}
           >
             {WORK_STAGES.map((stage) => (
               <article
                 key={stage.number}
-                style={{ scrollSnapAlign: 'start' }}
-                className="relative rounded-[22px] bg-[#F4F0F4] p-5 sm:p-7 min-h-[210px] sm:min-h-[248px] lg:min-h-[268px] overflow-hidden flex flex-col justify-between w-full sm:w-[calc((100%-20px)/2.08)] lg:w-[calc((100%-40px)/3.12)] shrink-0"
+                className="relative rounded-[22px] bg-[#F4F0F4] p-5 sm:p-7 min-h-[224px] sm:min-h-[248px] lg:min-h-[268px] overflow-hidden flex flex-col justify-between w-[85vw] max-w-[340px] sm:max-w-none sm:w-[calc((100%-20px)/2.12)] lg:w-[calc((100%-40px)/3.12)] shrink-0 snap-start"
               >
                 <div className="relative z-10">
                   <h3 className="text-[20px] font-medium text-[#161E2E]">
@@ -133,7 +165,7 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
                     <button
                       type="button"
                       onClick={() => onRequest(`Этап 1: ${stage.title}`)}
-                      className="mt-6 h-[42px] px-6 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+                      className="mt-6 min-h-[44px] px-6 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
                     >
                       Оставить заявку
                     </button>
@@ -142,7 +174,7 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
 
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none select-none font-display-italic text-[110px] sm:text-[132px] lg:text-[152px] leading-none text-[#EAE5EC] absolute right-4 -bottom-5 sm:-bottom-7"
+                  className="pointer-events-none select-none font-display-italic text-[104px] sm:text-[132px] lg:text-[152px] leading-none text-[#EAE5EC] absolute right-4 -bottom-4 sm:-bottom-7"
                 >
                   {stage.number}
                 </span>
@@ -156,6 +188,32 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
               canScrollRight ? 'opacity-100' : 'opacity-0'
             }`}
           />
+        </div>
+
+        {/* Mobile & Tablet pagination dots (< 1024px) */}
+        <div
+          className="lg:hidden mt-4 flex items-center justify-center gap-1"
+          aria-label="Индикатор этапов работы"
+        >
+          {WORK_STAGES.map((stage, idx) => {
+            const active = idx === activeIndex
+            return (
+              <button
+                key={stage.number}
+                type="button"
+                onClick={() => scrollToStage(idx)}
+                aria-label={`Этап ${idx + 1}: ${stage.title}`}
+                aria-current={active ? 'step' : undefined}
+                className="h-9 min-w-[28px] px-1 flex items-center justify-center cursor-pointer"
+              >
+                <span
+                  className={`block h-2 rounded-full transition-all duration-200 ${
+                    active ? 'w-6 bg-[#0D3EA8]' : 'w-2 bg-[#D3D0D8]'
+                  }`}
+                />
+              </button>
+            )
+          })}
         </div>
       </div>
     </section>

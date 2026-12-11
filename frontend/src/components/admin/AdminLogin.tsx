@@ -41,7 +41,7 @@ export function AdminLogin({ onSuccess, initialError = null }: AdminLoginProps) 
 
   return (
     <div className="min-h-screen bg-[#F7F8FA] flex flex-col items-center justify-center p-4 text-[#161E2E]">
-      <div className="w-full max-w-[400px] bg-white border border-[#E5E7EB] rounded-[16px] p-7 shadow-xs">
+      <div className="w-full max-w-[400px] bg-white border border-[#E5E7EB] rounded-[16px] p-5 sm:p-7 shadow-xs">
         <div className="text-[12px] font-medium uppercase tracking-wider text-[#6E7485]">
           AVTREN
         </div>
@@ -64,7 +64,7 @@ export function AdminLogin({ onSuccess, initialError = null }: AdminLoginProps) 
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="admin"
-              className="w-full h-[42px] px-3.5 rounded-[10px] border border-[#D1D5DB] bg-white text-[14px] text-[#161E2E] placeholder:text-[#9CA3AF] focus:border-[#0D3EA8] outline-none transition-colors"
+              className="w-full h-[46px] sm:h-[42px] px-3.5 rounded-[10px] border border-[#D1D5DB] bg-white text-base sm:text-[14px] text-[#161E2E] placeholder:text-[#9CA3AF] focus:border-[#0D3EA8] outline-none transition-colors"
             />
           </label>
 
@@ -79,7 +79,7 @@ export function AdminLogin({ onSuccess, initialError = null }: AdminLoginProps) 
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full h-[42px] px-3.5 rounded-[10px] border border-[#D1D5DB] bg-white text-[14px] text-[#161E2E] placeholder:text-[#9CA3AF] focus:border-[#0D3EA8] outline-none transition-colors"
+              className="w-full h-[46px] sm:h-[42px] px-3.5 rounded-[10px] border border-[#D1D5DB] bg-white text-base sm:text-[14px] text-[#161E2E] placeholder:text-[#9CA3AF] focus:border-[#0D3EA8] outline-none transition-colors"
             />
           </label>
 
@@ -95,7 +95,7 @@ export function AdminLogin({ onSuccess, initialError = null }: AdminLoginProps) 
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full h-[42px] rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] disabled:opacity-60 text-white text-[14px] font-medium transition-colors cursor-pointer"
+            className="w-full h-[46px] sm:h-[42px] rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] disabled:opacity-60 text-white text-[14px] font-medium transition-colors cursor-pointer"
           >
             {isLoading ? 'Вход...' : 'Войти'}
           </button>

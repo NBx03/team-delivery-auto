@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ApiError, fetchCarById, fetchCars } from '../api'
 import { useSiteLayout } from '../components/layout/SiteLayout'
@@ -21,6 +21,8 @@ export function CarDetailPage() {
   const [sliderOpen, setSliderOpen] = useState(false)
   const [extraOpen, setExtraOpen] = useState(true)
   const [similarPage, setSimilarPage] = useState(0)
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null)
+  const swipedRef = useRef(false)
 
   useEffect(() => {
     setActiveIndex(0)
@@ -209,9 +211,38 @@ export function CarDetailPage() {
 
         <div className="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Gallery */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <div
-              onClick={() => totalPhotos > 0 && setSliderOpen(true)}
+              onClick={() => {
+                if (swipedRef.current) {
+                  swipedRef.current = false
+                  return
+                }
+                if (totalPhotos > 0) setSliderOpen(true)
+              }}
+              onTouchStart={(e) => {
+                swipedRef.current = false
+                const touch = e.touches[0]
+                touchStartRef.current = touch
+                  ? { x: touch.clientX, y: touch.clientY }
+                  : null
+              }}
+              onTouchEnd={(e) => {
+                if (!touchStartRef.current || totalPhotos <= 1) return
+                const touch = e.changedTouches[0]
+                if (!touch) return
+                const dx = touch.clientX - touchStartRef.current.x
+                const dy = touch.clientY - touchStartRef.current.y
+                touchStartRef.current = null
+                if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+                  swipedRef.current = true
+                  if (dx < 0) {
+                    setActiveIndex((safeIndex + 1) % totalPhotos)
+                  } else {
+                    setActiveIndex((safeIndex - 1 + totalPhotos) % totalPhotos)
+                  }
+                }
+              }}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -221,13 +252,13 @@ export function CarDetailPage() {
                 }
               }}
               aria-label={`Открыть фото ${car.title} в полноэкранном режиме`}
-              className="relative rounded-[20px] overflow-hidden aspect-[16/10] bg-[#F4F0F4] cursor-zoom-in group"
+              className="relative rounded-[20px] overflow-hidden aspect-[16/10] bg-[#F4F0F4] cursor-zoom-in group touch-pan-y"
             >
               {totalPhotos > 0 && (
                 <img
                   src={car.gallery[safeIndex]}
                   alt={`${car.title} — фото ${safeIndex + 1}`}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover select-none"
                 />
               )}
 
@@ -240,7 +271,7 @@ export function CarDetailPage() {
                       setActiveIndex((safeIndex - 1 + totalPhotos) % totalPhotos)
                     }}
                     aria-label="Предыдущее фото"
-                    className="w-9 h-9 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center absolute left-2.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
                   >
                     <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                       <path
@@ -259,7 +290,7 @@ export function CarDetailPage() {
                       setActiveIndex((safeIndex + 1) % totalPhotos)
                     }}
                     aria-label="Следующее фото"
-                    className="w-9 h-9 rounded-full bg-black/25 hover:bg-black/45 text-white flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
                   >
                     <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                       <path
@@ -276,14 +307,14 @@ export function CarDetailPage() {
             </div>
 
             {totalPhotos > 0 && (
-              <div className="mt-3 grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+              <div className="mt-3 flex items-center gap-2.5 overflow-x-auto no-scrollbar snap-x snap-proximity pb-1 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0">
                 {car.gallery.map((photo, idx) => (
                   <button
                     key={`${car.id}-thumb-${idx}`}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
                     aria-label={`Выбрать фото ${idx + 1}`}
-                    className={`rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-all duration-200 cursor-pointer ${
+                    className={`w-[84px] shrink-0 snap-start sm:w-auto rounded-[12px] overflow-hidden aspect-[16/10] border-2 transition-all duration-200 cursor-pointer ${
                       idx === safeIndex
                         ? 'border-[#0D3EA8] opacity-100'
                         : 'border-transparent opacity-75 hover:opacity-100'
@@ -301,12 +332,12 @@ export function CarDetailPage() {
           </div>
 
           {/* Right: Title, Price & Specs */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 min-w-0">
             <div>
-              <h1 className="font-display-italic text-[24px] sm:text-[28px] lg:text-[34px] leading-tight uppercase text-[#161E2E]">
+              <h1 className="font-display-italic text-[22px] min-[390px]:text-[24px] sm:text-[28px] lg:text-[34px] leading-tight uppercase text-[#161E2E] break-words">
                 {car.title}, {car.year} Г.
               </h1>
-              <p className="mt-1 text-[13px] text-[#8C92A2] uppercase tracking-wide">
+              <p className="mt-1 text-[13px] text-[#8C92A2] uppercase tracking-wide break-words">
                 {car.trim}
               </p>
 
@@ -330,11 +361,11 @@ export function CarDetailPage() {
                 Срок доставки — {car.deliveryDays}
               </div>
 
-              <div className="mt-5 flex items-center gap-2 sm:gap-2.5">
+              <div className="mt-5 flex items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleRequestMain}
-                  className="flex-1 min-w-0 h-[44px] sm:h-[46px] px-4 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] sm:text-[14px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                  className="flex-1 min-w-0 min-h-[48px] px-5 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] sm:text-[15px] font-semibold transition-colors cursor-pointer whitespace-nowrap"
                 >
                   Оставить заявку
                 </button>
@@ -347,14 +378,14 @@ export function CarDetailPage() {
                 Характеристики автомобиля
               </h2>
 
-              <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px]">
+              <dl className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px] sm:text-[14px]">
                 {mainSpecs.map((spec) => (
                   <div
                     key={spec.label}
-                    className="flex items-center justify-between gap-3"
+                    className="flex items-baseline justify-between gap-4 border-b border-[#E7E4EA]/70 pb-2 md:border-b-0 md:pb-0"
                   >
-                    <dt className="text-[#8C92A2]">{spec.label}:</dt>
-                    <dd className="text-[#161E2E] font-medium text-right">
+                    <dt className="text-[#8C92A2] shrink-0">{spec.label}:</dt>
+                    <dd className="text-[#161E2E] font-medium text-right min-w-0 break-words">
                       {spec.value}
                     </dd>
                   </div>
@@ -366,13 +397,13 @@ export function CarDetailPage() {
                   type="button"
                   onClick={() => setExtraOpen((prev) => !prev)}
                   aria-expanded={extraOpen}
-                  className="w-full flex items-center justify-between text-[15px] font-medium text-[#161E2E] cursor-pointer"
+                  className="w-full min-h-[44px] flex items-center justify-between text-[15px] font-medium text-[#161E2E] cursor-pointer"
                 >
                   <span>Дополнительные характеристики:</span>
                   <svg
                     viewBox="0 0 16 16"
                     fill="none"
-                    className={`w-4 h-4 text-[#6E7485] transition-transform ${
+                    className={`w-4 h-4 text-[#6E7485] shrink-0 transition-transform ${
                       extraOpen ? 'rotate-180' : ''
                     }`}
                   >
@@ -387,14 +418,16 @@ export function CarDetailPage() {
                 </button>
 
                 {extraOpen && (
-                  <dl className="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px]">
+                  <dl className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2.5 text-[13px] sm:text-[14px]">
                     {extraSpecs.map((spec) => (
                       <div
                         key={spec.label}
-                        className="flex items-center justify-between gap-3"
+                        className="flex items-baseline justify-between gap-4 border-b border-[#E7E4EA]/70 pb-2 md:border-b-0 md:pb-0"
                       >
-                        <dt className="text-[#8C92A2]">{spec.label}:</dt>
-                        <dd className="text-[#161E2E] font-medium text-right">
+                        <dt className="text-[#8C92A2] shrink-0">
+                          {spec.label}:
+                        </dt>
+                        <dd className="text-[#161E2E] font-medium text-right min-w-0 break-words">
                           {spec.value}
                         </dd>
                       </div>

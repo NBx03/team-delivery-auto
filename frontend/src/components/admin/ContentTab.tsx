@@ -158,14 +158,14 @@ export function ContentTab() {
                       rows={2}
                       value={currentVal}
                       onChange={(e) => handleChange(item.key, e.target.value)}
-                      className="w-full p-3 rounded-[9px] border border-[#D1D5DB] bg-white text-[13px] text-[#161E2E] focus:border-[#0D3EA8] outline-none resize-y"
+                      className="w-full p-3 rounded-[9px] border border-[#D1D5DB] bg-white text-base sm:text-[13px] text-[#161E2E] focus:border-[#0D3EA8] outline-none resize-y"
                     />
                   ) : (
                     <input
                       type="text"
                       value={currentVal}
                       onChange={(e) => handleChange(item.key, e.target.value)}
-                      className="w-full h-[40px] px-3 rounded-[9px] border border-[#D1D5DB] bg-white text-[13px] text-[#161E2E] focus:border-[#0D3EA8] outline-none"
+                      className="w-full h-[44px] sm:h-[40px] px-3 rounded-[9px] border border-[#D1D5DB] bg-white text-base sm:text-[13px] text-[#161E2E] focus:border-[#0D3EA8] outline-none"
                     />
                   )}
                 </label>
@@ -175,19 +175,19 @@ export function ContentTab() {
         </section>
       ))}
 
-      <div className="flex items-center justify-end gap-3">
+      <div className="flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-end gap-3">
         <button
           type="button"
           onClick={() => void loadContent()}
           disabled={isSaving}
-          className="h-[40px] px-5 rounded-[10px] border border-[#D1D5DB] bg-white hover:bg-[#F7F8FA] text-[13px] font-medium text-[#161E2E] cursor-pointer"
+          className="h-[44px] sm:h-[40px] px-5 rounded-[10px] border border-[#D1D5DB] bg-white hover:bg-[#F7F8FA] text-[13px] font-medium text-[#161E2E] cursor-pointer"
         >
           Сбросить изменения
         </button>
         <button
           type="submit"
           disabled={isSaving}
-          className="h-[40px] px-6 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] disabled:opacity-60 text-white text-[13px] font-medium cursor-pointer"
+          className="h-[44px] sm:h-[40px] px-6 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] disabled:opacity-60 text-white text-[13px] font-medium cursor-pointer"
         >
           {isSaving ? 'Сохранение...' : 'Сохранить'}
         </button>

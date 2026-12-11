@@ -35,7 +35,7 @@ const DRIVE_OPTIONS = ['4WD', 'Передний', 'Задний']
 const STEERING_OPTIONS = ['Правый руль', 'Левый руль']
 
 const INPUT_CLASS =
-  'w-full h-[40px] px-3 rounded-[9px] border border-[#D1D5DB] bg-white text-[13px] text-[#161E2E] focus:border-[#0D3EA8] outline-none transition-colors'
+  'w-full h-[44px] sm:h-[40px] px-3 rounded-[9px] border border-[#D1D5DB] bg-white text-base sm:text-[13px] text-[#161E2E] focus:border-[#0D3EA8] outline-none transition-colors'
 const LABEL_CLASS = 'block text-[12px] font-medium text-[#4B5563] mb-1'
 
 export function CarFormModal({ car, onClose, onSaved }: CarFormModalProps) {
@@ -182,24 +182,24 @@ export function CarFormModal({ car, onClose, onSaved }: CarFormModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="w-full max-w-[780px] max-h-[92vh] overflow-y-auto bg-white border border-[#E5E7EB] rounded-[16px] p-6 shadow-xl"
+        className="w-full max-w-[780px] max-h-[90dvh] overflow-y-auto overscroll-contain bg-white border border-[#E5E7EB] rounded-[16px] p-4 sm:p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB]">
-          <h2 className="text-[18px] font-semibold text-[#161E2E]">
+        <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E5E7EB]">
+          <h2 className="text-[17px] sm:text-[18px] font-semibold text-[#161E2E] truncate">
             {isEditing ? `Редактировать: ${car.title}` : 'Добавить автомобиль'}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Закрыть"
-            className="w-8 h-8 rounded-[8px] text-[#6E7485] hover:bg-[#F3F4F6] hover:text-[#161E2E] flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-[8px] text-[#6E7485] hover:bg-[#F3F4F6] hover:text-[#161E2E] flex items-center justify-center shrink-0 cursor-pointer"
           >
             ✕
           </button>

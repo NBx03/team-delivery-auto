@@ -118,14 +118,14 @@ export function RequestModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4 modal-backdrop-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-4 modal-backdrop-in"
       onClick={handleResetAndClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="request-modal-title"
     >
       <div
-        className="relative w-full max-w-[540px] max-h-[92vh] overflow-y-auto rounded-[20px] sm:rounded-[24px] bg-[#46464B] text-white p-5 sm:p-7 md:p-8 shadow-2xl modal-content-in"
+        className="relative w-full max-w-[540px] max-h-[90dvh] overflow-y-auto overscroll-contain rounded-[20px] sm:rounded-[24px] bg-[#46464B] text-white p-5 sm:p-7 md:p-8 shadow-2xl modal-content-in"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -133,7 +133,7 @@ export function RequestModal({
           onClick={handleResetAndClose}
           disabled={isSubmitting}
           aria-label="Закрыть окно"
-          className="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
+          className="absolute top-3 right-3 w-11 h-11 rounded-full flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors cursor-pointer disabled:opacity-50"
         >
           ✕
         </button>
@@ -203,7 +203,7 @@ export function RequestModal({
                   onChange={(e) => setName(e.target.value)}
                   onBlur={() => setNameTouched(true)}
                   placeholder="Введите имя"
-                  className="w-full h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-[14px] outline-none"
+                  className="w-full h-[46px] sm:h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-base outline-none"
                 />
                 {nameTouched && !nameValid && (
                   <span className="block text-[11px] text-[#FFD0D0] mt-1">
@@ -223,7 +223,7 @@ export function RequestModal({
                   onChange={(e) => setPhone(e.target.value)}
                   onBlur={() => setPhoneTouched(true)}
                   placeholder="+7"
-                  className="w-full h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-[14px] outline-none"
+                  className="w-full h-[46px] sm:h-[44px] rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] px-3.5 text-base outline-none"
                 />
                 {phoneTouched && !phoneValid && (
                   <span className="block text-[11px] text-[#FFD0D0] mt-1">
@@ -242,7 +242,7 @@ export function RequestModal({
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="Введите текст сообщения"
-                className="w-full rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] p-3.5 text-[14px] outline-none resize-none"
+                className="w-full rounded-[10px] bg-white text-[#161E2E] placeholder:text-[#8C92A2] p-3.5 text-base outline-none resize-none"
               />
             </label>
 
@@ -256,7 +256,7 @@ export function RequestModal({
             )}
 
             <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <label className="flex items-start gap-2.5 cursor-pointer select-none">
+              <label className="flex items-center gap-2.5 min-h-[44px] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={agreed}
@@ -283,7 +283,7 @@ export function RequestModal({
               <button
                 type="submit"
                 disabled={!canSubmit}
-                className={`w-full sm:w-auto h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
+                className={`w-full sm:w-auto h-[46px] sm:h-[44px] px-6 rounded-[10px] text-[14px] font-medium transition-colors shrink-0 ${
                   canSubmit
                     ? 'bg-[#0D3EA8] hover:bg-[#0B3490] text-white cursor-pointer'
                     : 'bg-[#8B8C8F] text-white/70 cursor-not-allowed'

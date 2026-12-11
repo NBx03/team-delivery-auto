@@ -63,21 +63,21 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-4 modal-backdrop-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-xs p-3 sm:p-4 modal-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="info-modal-title"
     >
       <div
-        className="relative w-full max-w-[620px] rounded-[20px] sm:rounded-[24px] bg-white text-[#161E2E] p-5 sm:p-7 md:p-8 shadow-2xl max-h-[88vh] overflow-y-auto modal-content-in"
+        className="relative w-full max-w-[620px] rounded-[20px] sm:rounded-[24px] bg-white text-[#161E2E] p-5 sm:p-7 md:p-8 shadow-2xl max-h-[90dvh] overflow-y-auto overscroll-contain modal-content-in"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Закрыть окно"
-          className="absolute top-5 right-5 w-8 h-8 rounded-full flex items-center justify-center text-[#6E7485] hover:text-[#161E2E] hover:bg-[#F4F0F4] transition-colors cursor-pointer"
+          className="absolute top-3 right-3 w-11 h-11 rounded-full flex items-center justify-center text-[#6E7485] hover:text-[#161E2E] hover:bg-[#F4F0F4] transition-colors cursor-pointer"
         >
           ✕
         </button>
@@ -91,14 +91,14 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
 
         {isRequisites ? (
           <div className="mt-5">
-            <dl className="divide-y divide-[#E7E4EA] rounded-[16px] bg-[#F4F0F4] px-5 py-2">
+            <dl className="divide-y divide-[#E7E4EA] rounded-[16px] bg-[#F4F0F4] px-4 sm:px-5 py-2">
               {REQUISITES_ROWS.map((row) => (
                 <div
                   key={row.label}
                   className="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 text-[13px]"
                 >
                   <dt className="text-[#6E7485] shrink-0">{row.label}</dt>
-                  <dd className="text-[#161E2E] font-medium sm:text-right break-all">
+                  <dd className="text-[#161E2E] font-medium sm:text-right break-words">
                     {row.value}
                   </dd>
                 </div>
@@ -109,7 +109,7 @@ export function InfoModal({ docType, onClose }: InfoModalProps) {
               <button
                 type="button"
                 onClick={handleCopyRequisites}
-                className="h-[42px] px-6 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+                className="w-full sm:w-auto h-[44px] px-6 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
               >
                 {copied ? 'Реквизиты скопированы' : 'Скопировать реквизиты'}
               </button>

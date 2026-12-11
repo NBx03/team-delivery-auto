@@ -88,36 +88,38 @@ export default function AdminPage() {
   return (
     <div className="min-h-screen bg-[#F7F8FA] text-[#161E2E]">
       <header className="bg-white border-b border-[#E5E7EB]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="text-[15px] font-semibold tracking-tight text-[#161E2E]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 h-[58px] sm:h-[60px] flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+            <span className="text-[15px] font-semibold tracking-tight text-[#161E2E] shrink-0">
               AVTREN
             </span>
-            <span className="text-[#D1D5DB]">/</span>
-            <span className="text-[14px] text-[#6E7485]">Админ-панель</span>
+            <span className="text-[#D1D5DB] shrink-0">/</span>
+            <span className="text-[13px] sm:text-[14px] text-[#6E7485] truncate">
+              Админ-панель
+            </span>
           </div>
 
-          <div className="flex items-center gap-4 text-[13px]">
+          <div className="flex items-center gap-2.5 sm:gap-4 text-[13px] shrink-0">
             <span className="hidden sm:inline text-[#6E7485]">
               {user.username}
             </span>
             <Link
               to="/"
-              className="text-[#0D3EA8] hover:underline font-medium"
+              className="text-[#0D3EA8] hover:underline font-medium inline-flex items-center min-h-[38px] whitespace-nowrap"
             >
               На сайт
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="h-[34px] px-3.5 rounded-[8px] border border-[#D1D5DB] bg-white hover:bg-[#F7F8FA] text-[#161E2E] font-medium transition-colors cursor-pointer"
+              className="h-[38px] sm:h-[34px] px-3 sm:px-3.5 rounded-[8px] border border-[#D1D5DB] bg-white hover:bg-[#F7F8FA] text-[#161E2E] font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
               Выйти
             </button>
           </div>
         </div>
 
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar">
           {tabs.map((tab) => {
             const active = activeTab === tab.id
             return (
@@ -125,7 +127,7 @@ export default function AdminPage() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-3 text-[13px] font-medium border-b-2 transition-colors whitespace-nowrap flex items-center gap-2 cursor-pointer ${
+                className={`min-h-[44px] px-3.5 sm:px-4 py-2.5 text-[13px] font-medium border-b-2 transition-colors whitespace-nowrap shrink-0 flex items-center gap-2 cursor-pointer ${
                   active
                     ? 'border-[#0D3EA8] text-[#0D3EA8]'
                     : 'border-transparent text-[#6E7485] hover:text-[#161E2E]'

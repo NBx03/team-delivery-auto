@@ -26,7 +26,7 @@ export function ScrollToTopButton() {
       onClick={handleClick}
       aria-label="Наверх"
       title="Наверх"
-      className={`fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 w-11 h-11 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white border border-white/15 shadow-lg flex items-center justify-center transition-all duration-200 cursor-pointer ${
+      className={`fixed bottom-4 right-4 sm:bottom-7 sm:right-7 z-30 w-11 h-11 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white border border-white/15 shadow-lg flex items-center justify-center transition-all duration-200 cursor-pointer ${
         visible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-3 pointer-events-none'

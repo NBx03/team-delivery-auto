@@ -123,8 +123,8 @@ export function CarsTab() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {COUNTRY_TABS.map((tab) => {
             const active = countryFilter === tab.value
             return (
@@ -132,7 +132,7 @@ export function CarsTab() {
                 key={tab.value}
                 type="button"
                 onClick={() => setCountryFilter(tab.value)}
-                className={`h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer ${
+                className={`shrink-0 h-[40px] sm:h-[34px] px-3.5 rounded-[8px] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-[#0D3EA8] text-white'
                     : 'bg-white border border-[#E5E7EB] text-[#6E7485] hover:text-[#161E2E]'
@@ -144,18 +144,18 @@ export function CarsTab() {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2.5">
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Поиск по названию..."
-            className="h-[38px] px-3.5 rounded-[10px] border border-[#D1D5DB] bg-white text-[13px] text-[#161E2E] placeholder:text-[#9CA3AF] focus:border-[#0D3EA8] outline-none w-full sm:w-[220px]"
+            className="h-[44px] sm:h-[38px] px-3.5 rounded-[10px] border border-[#D1D5DB] bg-white text-base sm:text-[13px] text-[#161E2E] placeholder:text-[#9CA3AF] focus:border-[#0D3EA8] outline-none w-full sm:w-[220px]"
           />
           <button
             type="button"
             onClick={() => setModalCar(null)}
-            className="h-[38px] px-4 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+            className="h-[44px] sm:h-[38px] px-4 rounded-[10px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap w-full sm:w-auto"
           >
             + Добавить авто
           </button>
@@ -180,112 +180,205 @@ export function CarsTab() {
           Автомобили не найдены.
         </div>
       ) : (
-        <div className="bg-white border border-[#E5E7EB] rounded-[14px] overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-[12px] font-medium text-[#6E7485]">
-                <th className="py-3 px-3">Автомобиль</th>
-                <th className="py-3 px-3">Страна</th>
-                <th className="py-3 px-3">Год</th>
-                <th className="py-3 px-3">Пробег</th>
-                <th className="py-3 px-3">Цена</th>
-                <th className="py-3 px-3">На главной</th>
-                <th className="py-3 px-3 text-right">Действия</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E5E7EB] text-[13px]">
-              {filteredCars.map((car) => (
-                <tr key={car.id} className="hover:bg-[#FAFAFB]">
-                  <td className="py-3 px-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-14 h-10 rounded-[8px] bg-[#F3F4F6] overflow-hidden shrink-0 border border-[#E5E7EB]">
-                        {car.images[0] ? (
-                          <img
-                            src={resolveMediaUrl(car.images[0])}
-                            alt={car.title}
-                            className="w-full h-full object-cover"
-                          />
-                        ) : null}
-                      </div>
-                      <div className="min-w-0 max-w-[260px]">
-                        <div className="font-medium text-[#161E2E] truncate">
-                          {car.title}
+        <>
+          {/* Desktop / tablet table */}
+          <div className="hidden md:block bg-white border border-[#E5E7EB] rounded-[14px] overflow-x-auto">
+            <table className="w-full min-w-[780px] text-left border-collapse">
+              <thead>
+                <tr className="border-b border-[#E5E7EB] bg-[#F9FAFB] text-[12px] font-medium text-[#6E7485]">
+                  <th className="py-3 px-3">Автомобиль</th>
+                  <th className="py-3 px-3">Страна</th>
+                  <th className="py-3 px-3">Год</th>
+                  <th className="py-3 px-3">Пробег</th>
+                  <th className="py-3 px-3">Цена</th>
+                  <th className="py-3 px-3">На главной</th>
+                  <th className="py-3 px-3 text-right">Действия</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5E7EB] text-[13px]">
+                {filteredCars.map((car) => (
+                  <tr key={car.id} className="hover:bg-[#FAFAFB]">
+                    <td className="py-3 px-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-14 h-10 rounded-[8px] bg-[#F3F4F6] overflow-hidden shrink-0 border border-[#E5E7EB]">
+                          {car.images[0] ? (
+                            <img
+                              src={resolveMediaUrl(car.images[0])}
+                              alt={car.title}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : null}
                         </div>
-                        <div className="text-[12px] text-[#6E7485] truncate">
-                          {car.trim || `${car.brand} ${car.model}`}
+                        <div className="min-w-0 max-w-[260px]">
+                          <div className="font-medium text-[#161E2E] truncate">
+                            {car.title}
+                          </div>
+                          <div className="text-[12px] text-[#6E7485] truncate">
+                            {car.trim || `${car.brand} ${car.model}`}
+                          </div>
                         </div>
                       </div>
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-[#6E7485]">
+                      {COUNTRY_LABELS[car.country] ?? car.country}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-[#161E2E]">
+                      {car.year}
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-[#6E7485]">
+                      {car.mileage.toLocaleString('ru-RU')} км
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap font-medium text-[#161E2E]">
+                      {car.price.toLocaleString('ru-RU')} ₽
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap">
+                      <button
+                        type="button"
+                        disabled={busyId === car.id}
+                        onClick={() => void handleTogglePopular(car)}
+                        className={`h-[28px] px-2.5 rounded-[7px] border text-[12px] font-medium transition-colors cursor-pointer ${
+                          car.is_popular
+                            ? 'border-blue-200 bg-blue-50 text-[#0D3EA8]'
+                            : 'border-[#E5E7EB] bg-white text-[#6E7485]'
+                        }`}
+                      >
+                        {car.is_popular ? 'Популярное' : 'Скрыто'}
+                      </button>
+                    </td>
+                    <td className="py-3 px-3 whitespace-nowrap text-right">
+                      {confirmDeleteId === car.id ? (
+                        <div className="inline-flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            disabled={busyId === car.id}
+                            onClick={() => void handleDelete(car.id)}
+                            className="h-[30px] px-2.5 rounded-[6px] bg-red-600 hover:bg-red-700 text-white text-[12px] font-medium cursor-pointer"
+                          >
+                            Удалить
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="h-[30px] px-2.5 rounded-[6px] border border-[#D1D5DB] text-[#6E7485] text-[12px] cursor-pointer"
+                          >
+                            Отмена
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="inline-flex items-center gap-3">
+                          <button
+                            type="button"
+                            onClick={() => setModalCar(car)}
+                            className="text-[12px] font-medium text-[#0D3EA8] hover:underline cursor-pointer"
+                          >
+                            Редактировать
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(car.id)}
+                            className="text-[12px] font-medium text-[#6E7485] hover:text-red-600 cursor-pointer"
+                          >
+                            Удалить
+                          </button>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Mobile cards (< 768px) */}
+          <div className="md:hidden space-y-3">
+            {filteredCars.map((car) => (
+              <div
+                key={car.id}
+                className="bg-white border border-[#E5E7EB] rounded-[14px] p-4 space-y-3 text-[13px]"
+              >
+                <div className="flex items-start gap-3">
+                  <div className="w-16 h-12 rounded-[8px] bg-[#F3F4F6] overflow-hidden shrink-0 border border-[#E5E7EB]">
+                    {car.images[0] ? (
+                      <img
+                        src={resolveMediaUrl(car.images[0])}
+                        alt={car.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : null}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-semibold text-[#161E2E] break-words">
+                      {car.title}
                     </div>
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-[#6E7485]">
-                    {COUNTRY_LABELS[car.country] ?? car.country}
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-[#161E2E]">
-                    {car.year}
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-[#6E7485]">
-                    {car.mileage.toLocaleString('ru-RU')} км
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap font-medium text-[#161E2E]">
+                    <div className="text-[12px] text-[#6E7485] truncate">
+                      {car.trim || `${car.brand} ${car.model}`}
+                    </div>
+                    <div className="mt-1 text-[12px] text-[#6E7485]">
+                      {COUNTRY_LABELS[car.country] ?? car.country} · {car.year}{' '}
+                      · {car.mileage.toLocaleString('ru-RU')} км
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[15px] font-semibold text-[#161E2E]">
                     {car.price.toLocaleString('ru-RU')} ₽
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap">
+                  </span>
+                  <button
+                    type="button"
+                    disabled={busyId === car.id}
+                    onClick={() => void handleTogglePopular(car)}
+                    className={`h-[34px] px-3 rounded-[8px] border text-[12px] font-medium transition-colors cursor-pointer ${
+                      car.is_popular
+                        ? 'border-blue-200 bg-blue-50 text-[#0D3EA8]'
+                        : 'border-[#E5E7EB] bg-white text-[#6E7485]'
+                    }`}
+                  >
+                    {car.is_popular ? 'Популярное' : 'Скрыто'}
+                  </button>
+                </div>
+
+                <div className="pt-2.5 border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setModalCar(car)}
+                    className="min-h-[38px] px-3 rounded-[8px] border border-[#0D3EA8]/30 text-[#0D3EA8] text-[13px] font-medium cursor-pointer"
+                  >
+                    Редактировать
+                  </button>
+
+                  {confirmDeleteId === car.id ? (
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        disabled={busyId === car.id}
+                        onClick={() => void handleDelete(car.id)}
+                        className="h-[36px] px-3 rounded-[8px] bg-red-600 text-white text-[12px] font-medium cursor-pointer"
+                      >
+                        Удалить
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="h-[36px] px-3 rounded-[8px] border border-[#D1D5DB] text-[#6E7485] text-[12px] cursor-pointer"
+                      >
+                        Отмена
+                      </button>
+                    </div>
+                  ) : (
                     <button
                       type="button"
-                      disabled={busyId === car.id}
-                      onClick={() => void handleTogglePopular(car)}
-                      className={`h-[28px] px-2.5 rounded-[7px] border text-[12px] font-medium transition-colors cursor-pointer ${
-                        car.is_popular
-                          ? 'border-blue-200 bg-blue-50 text-[#0D3EA8]'
-                          : 'border-[#E5E7EB] bg-white text-[#6E7485]'
-                      }`}
+                      onClick={() => setConfirmDeleteId(car.id)}
+                      className="min-h-[38px] px-2 text-[13px] font-medium text-[#6E7485] hover:text-red-600 cursor-pointer"
                     >
-                      {car.is_popular ? 'Популярное' : 'Скрыто'}
+                      Удалить
                     </button>
-                  </td>
-                  <td className="py-3 px-3 whitespace-nowrap text-right">
-                    {confirmDeleteId === car.id ? (
-                      <div className="inline-flex items-center gap-1.5">
-                        <button
-                          type="button"
-                          disabled={busyId === car.id}
-                          onClick={() => void handleDelete(car.id)}
-                          className="h-[30px] px-2.5 rounded-[6px] bg-red-600 hover:bg-red-700 text-white text-[12px] font-medium cursor-pointer"
-                        >
-                          Удалить
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDeleteId(null)}
-                          className="h-[30px] px-2.5 rounded-[6px] border border-[#D1D5DB] text-[#6E7485] text-[12px] cursor-pointer"
-                        >
-                          Отмена
-                        </button>
-                      </div>
-                    ) : (
-                      <div className="inline-flex items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() => setModalCar(car)}
-                          className="text-[12px] font-medium text-[#0D3EA8] hover:underline cursor-pointer"
-                        >
-                          Редактировать
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setConfirmDeleteId(car.id)}
-                          className="text-[12px] font-medium text-[#6E7485] hover:text-red-600 cursor-pointer"
-                        >
-                          Удалить
-                        </button>
-                      </div>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
       {modalCar !== undefined && (
