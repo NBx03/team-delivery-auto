@@ -53,7 +53,7 @@ export function SelectField({
   }, [open])
 
   return (
-    <div ref={rootRef} className={`relative ${className}`}>
+    <div ref={rootRef} className={`relative min-w-0 ${className}`}>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}

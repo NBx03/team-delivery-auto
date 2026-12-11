@@ -8,7 +8,10 @@ import {
   type CatalogDraftFilters,
   type FilterChipId,
 } from '../components/catalog/CatalogFilterBar'
-import { clearFilterChip } from '../components/catalog/filterHelpers'
+import {
+  clearFilterChip,
+  normalizeFilterRanges,
+} from '../components/catalog/filterHelpers'
 import { useSiteLayout } from '../components/layout/SiteLayout'
 import { CarCard } from '../components/ui/CarCard'
 import { SelectField } from '../components/ui/SelectField'
@@ -290,7 +293,9 @@ export function CatalogPage() {
     : loadedPage < totalPages && visibleCars.length < totalCount
 
   const handleApplyFilters = () => {
-    setApplied(draft)
+    const normalized = normalizeFilterRanges(draft)
+    setDraft(normalized)
+    setApplied(normalized)
     setCurrentPage(1)
     setExtraPages(0)
   }

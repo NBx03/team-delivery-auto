@@ -24,15 +24,16 @@ function parseCountUpTarget(raw: string): {
 }
 
 function CountUpValue({ value }: { value: string }) {
-  const parsed = parseCountUpTarget(value)
+  const normalized = value.replace(/\s+\+$/, '+')
+  const parsed = parseCountUpTarget(normalized)
   const [display, setDisplay] = useState<string>(() => {
-    if (!parsed || prefersReducedMotion()) return value
+    if (!parsed || prefersReducedMotion()) return normalized
     return `0${parsed.suffix}`
   })
 
   useEffect(() => {
     if (!parsed || prefersReducedMotion()) {
-      setDisplay(value)
+      setDisplay(normalized)
       return
     }
 
@@ -46,7 +47,7 @@ function CountUpValue({ value }: { value: string }) {
       const eased = 1 - Math.pow(1 - progress, 3)
 
       if (progress >= 1) {
-        setDisplay(value)
+        setDisplay(normalized)
         return
       }
 
@@ -60,7 +61,7 @@ function CountUpValue({ value }: { value: string }) {
 
     rafId = window.requestAnimationFrame(tick)
     return () => window.cancelAnimationFrame(rafId)
-  }, [value])
+  }, [normalized])
 
   return <>{display}</>
 }

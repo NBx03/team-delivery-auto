@@ -55,13 +55,13 @@ export function PhotoSliderModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-[#1B1D22]/92 backdrop-blur-xs flex flex-col justify-between p-3 sm:p-5 md:p-7 modal-backdrop-in"
+      className="fixed inset-0 z-50 h-[100dvh] bg-[#1B1D22]/92 backdrop-blur-xs flex flex-col justify-between p-3 sm:p-5 md:p-7 modal-backdrop-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label={`Просмотр фото: ${title}`}
     >
-      <div className="flex justify-end">
+      <div className="shrink-0 flex justify-end">
         <button
           type="button"
           onClick={onClose}
@@ -197,7 +197,7 @@ export function PhotoSliderModal({
       </div>
 
       <div
-        className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-1"
+        className="shrink-0 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-1"
         onClick={(e) => e.stopPropagation()}
       >
         {images.map((src, idx) => {

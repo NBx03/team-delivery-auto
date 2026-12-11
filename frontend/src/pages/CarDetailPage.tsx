@@ -213,13 +213,6 @@ export function CarDetailPage() {
           {/* Left: Gallery */}
           <div className="lg:col-span-6 min-w-0">
             <div
-              onClick={() => {
-                if (swipedRef.current) {
-                  swipedRef.current = false
-                  return
-                }
-                if (totalPhotos > 0) setSliderOpen(true)
-              }}
               onTouchStart={(e) => {
                 swipedRef.current = false
                 const touch = e.touches[0]
@@ -243,35 +236,38 @@ export function CarDetailPage() {
                   }
                 }
               }}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if ((e.key === 'Enter' || e.key === ' ') && totalPhotos > 0) {
-                  e.preventDefault()
-                  setSliderOpen(true)
-                }
-              }}
-              aria-label={`Открыть фото ${car.title} в полноэкранном режиме`}
-              className="relative rounded-[20px] overflow-hidden aspect-[16/10] bg-[#F4F0F4] cursor-zoom-in group touch-pan-y"
+              className="relative rounded-[20px] overflow-hidden aspect-[16/10] bg-[#F4F0F4] group touch-pan-y"
             >
-              {totalPhotos > 0 && (
-                <img
-                  src={car.gallery[safeIndex]}
-                  alt={`${car.title} — фото ${safeIndex + 1}`}
-                  className="w-full h-full object-cover select-none"
-                />
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  if (swipedRef.current) {
+                    swipedRef.current = false
+                    return
+                  }
+                  if (totalPhotos > 0) setSliderOpen(true)
+                }}
+                aria-label={`Открыть фото ${car.title} в полноэкранном режиме`}
+                className="block w-full h-full cursor-zoom-in outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0D3EA8]"
+              >
+                {totalPhotos > 0 && (
+                  <img
+                    src={car.gallery[safeIndex]}
+                    alt={`${car.title} — фото ${safeIndex + 1}`}
+                    className="w-full h-full object-cover select-none"
+                  />
+                )}
+              </button>
 
               {totalPhotos > 1 && (
                 <>
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation()
+                    onClick={() =>
                       setActiveIndex((safeIndex - 1 + totalPhotos) % totalPhotos)
-                    }}
+                    }
                     aria-label="Предыдущее фото"
-                    className="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center absolute left-2.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center absolute left-2.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer z-10"
                   >
                     <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                       <path
@@ -285,12 +281,9 @@ export function CarDetailPage() {
                   </button>
                   <button
                     type="button"
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      setActiveIndex((safeIndex + 1) % totalPhotos)
-                    }}
+                    onClick={() => setActiveIndex((safeIndex + 1) % totalPhotos)}
                     aria-label="Следующее фото"
-                    className="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer"
+                    className="w-11 h-11 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center absolute right-2.5 top-1/2 -translate-y-1/2 transition-colors cursor-pointer z-10"
                   >
                     <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
                       <path
@@ -335,7 +328,7 @@ export function CarDetailPage() {
           <div className="lg:col-span-6 min-w-0">
             <div>
               <h1 className="font-display-italic text-[22px] min-[390px]:text-[24px] sm:text-[28px] lg:text-[34px] leading-tight uppercase text-[#161E2E] break-words">
-                {car.title}, {car.year} Г.
+                {car.title}, {car.year} <span className="normal-case">г.</span>
               </h1>
               <p className="mt-1 text-[13px] text-[#8C92A2] uppercase tracking-wide break-words">
                 {car.trim}

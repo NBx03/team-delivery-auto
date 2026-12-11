@@ -204,7 +204,7 @@ export function StagesSection({ onRequest }: StagesSectionProps) {
                 onClick={() => scrollToStage(idx)}
                 aria-label={`Этап ${idx + 1}: ${stage.title}`}
                 aria-current={active ? 'step' : undefined}
-                className="h-9 min-w-[28px] px-1 flex items-center justify-center cursor-pointer"
+                className="h-11 min-w-[40px] px-1.5 flex items-center justify-center cursor-pointer"
               >
                 <span
                   className={`block h-2 rounded-full transition-all duration-200 ${

@@ -8,6 +8,7 @@ import { SelectField, type SelectOption } from '../ui/SelectField'
 import { CatalogFilterChips } from './CatalogFilterChips'
 import {
   buildActiveFilterChips,
+  hasInvalidNumericRange,
   updateDraftFilterField,
   type CatalogDraftFilters,
   type FilterChipId,
@@ -90,15 +91,24 @@ export function CatalogFilterBar({
     onApply()
   }
 
+  const invalidPriceRange = hasInvalidNumericRange(
+    draft.minPrice,
+    draft.maxPrice,
+  )
+  const invalidMileageRange = hasInvalidNumericRange(
+    draft.minMileage,
+    draft.maxMileage,
+  )
+
   return (
     <>
       {/* Mobile & Tablet (< 1024px): DNS-style compact bar + chips */}
       <div className="mt-5 lg:hidden">
-        <div className="flex items-center justify-between gap-2.5">
+        <div className="flex items-center justify-between gap-2 min-w-0">
           <button
             type="button"
             onClick={handleOpenMobileModal}
-            className="h-[42px] px-4 rounded-[12px] bg-[#F4F0F4] hover:bg-[#EAE5EC] border border-[#E7E4EA] text-[#161E2E] text-[14px] font-medium inline-flex items-center gap-2 shrink-0 transition-colors cursor-pointer"
+            className="min-h-[44px] px-3.5 sm:px-4 rounded-[12px] bg-[#F4F0F4] hover:bg-[#EAE5EC] border border-[#E7E4EA] text-[#161E2E] text-[14px] font-medium inline-flex items-center gap-2 shrink-0 transition-colors cursor-pointer"
           >
             <svg
               viewBox="0 0 20 20"
@@ -127,8 +137,8 @@ export function CatalogFilterBar({
             onChange={(v) => onSortChange(v as SortOptionKey)}
             options={SORT_OPTIONS}
             showResetOption={false}
-            className="flex-1 max-w-[225px]"
-            buttonClassName="h-[42px] px-3.5 rounded-[12px] bg-[#F4F0F4] border border-[#E7E4EA] hover:bg-[#EAE5EC]"
+            className="flex-1 min-w-0 max-w-[225px]"
+            buttonClassName="min-h-[44px] px-3 sm:px-3.5 rounded-[12px] bg-[#F4F0F4] border border-[#E7E4EA] hover:bg-[#EAE5EC]"
           />
         </div>
 
@@ -284,24 +294,35 @@ export function CatalogFilterBar({
             />
           </div>
 
-          <div className="mt-4 flex items-center justify-end gap-5">
-            <button
-              type="button"
-              onClick={onReset}
-              className="text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <span>Сбросить все</span>
-              <span aria-hidden="true" className="text-[15px] leading-none">
-                ×
-              </span>
-            </button>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <div className="text-[12px] text-amber-700">
+              {(invalidPriceRange || invalidMileageRange) && (
+                <span>
+                  Значение «от» больше «до» — границы будут автоматически
+                  упорядочены при применении
+                </span>
+              )}
+            </div>
 
-            <button
-              type="submit"
-              className="h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
-            >
-              Применить фильтры
-            </button>
+            <div className="flex items-center justify-end gap-5 shrink-0">
+              <button
+                type="button"
+                onClick={onReset}
+                className="text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <span>Сбросить все</span>
+                <span aria-hidden="true" className="text-[15px] leading-none">
+                  ×
+                </span>
+              </button>
+
+              <button
+                type="submit"
+                className="h-[42px] px-7 rounded-[12px] bg-[#0D3EA8] hover:bg-[#0B3490] text-white text-[14px] font-medium transition-colors cursor-pointer"
+              >
+                Применить фильтры
+              </button>
+            </div>
           </div>
         </form>
 
@@ -309,6 +330,7 @@ export function CatalogFilterBar({
           chips={activeChips}
           onRemove={onRemoveChip}
           onReset={onReset}
+          showReset={false}
           className="mt-4"
         />
       </div>

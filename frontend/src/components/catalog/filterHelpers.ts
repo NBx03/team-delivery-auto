@@ -182,5 +182,64 @@ export function updateDraftFilterField<K extends keyof CatalogDraftFilters>(
   if (key === 'brand') {
     return { ...draft, brand: value, model: '' }
   }
+  if (key === 'minVolume' && value !== '' && draft.maxVolume !== '') {
+    if (Number(value) > Number(draft.maxVolume)) {
+      return { ...draft, minVolume: value, maxVolume: value }
+    }
+  }
+  if (key === 'maxVolume' && value !== '' && draft.minVolume !== '') {
+    if (Number(value) < Number(draft.minVolume)) {
+      return { ...draft, minVolume: value, maxVolume: value }
+    }
+  }
   return { ...draft, [key]: value }
+}
+
+export function hasInvalidNumericRange(minRaw: string, maxRaw: string): boolean {
+  if (!minRaw.trim() || !maxRaw.trim()) return false
+  const minVal = Number(minRaw)
+  const maxVal = Number(maxRaw)
+  return Number.isFinite(minVal) && Number.isFinite(maxVal) && minVal > maxVal
+}
+
+function normalizeRangePair(
+  minRaw: string,
+  maxRaw: string,
+): [string, string] {
+  if (!minRaw.trim() || !maxRaw.trim()) return [minRaw, maxRaw]
+  const minVal = Number(minRaw)
+  const maxVal = Number(maxRaw)
+  if (!Number.isFinite(minVal) || !Number.isFinite(maxVal)) {
+    return [minRaw, maxRaw]
+  }
+  return minVal > maxVal ? [maxRaw, minRaw] : [minRaw, maxRaw]
+}
+
+export function normalizeFilterRanges(
+  filters: CatalogDraftFilters,
+): CatalogDraftFilters {
+  const [minPrice, maxPrice] = normalizeRangePair(
+    filters.minPrice,
+    filters.maxPrice,
+  )
+  const [minMileage, maxMileage] = normalizeRangePair(
+    filters.minMileage,
+    filters.maxMileage,
+  )
+  const [minYear, maxYear] = normalizeRangePair(filters.minYear, filters.maxYear)
+  const [minVolume, maxVolume] = normalizeRangePair(
+    filters.minVolume,
+    filters.maxVolume,
+  )
+  return {
+    ...filters,
+    minPrice,
+    maxPrice,
+    minMileage,
+    maxMileage,
+    minYear,
+    maxYear,
+    minVolume,
+    maxVolume,
+  }
 }

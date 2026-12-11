@@ -75,24 +75,30 @@ export function PopularCarsSection({
           />
         </div>
 
-        <div className="mt-4 flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-proximity scroll-smooth pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0">
-          {PRICE_CHIPS.map((chip) => {
-            const active = selectedMaxPrice === chip.maxPrice
-            return (
-              <button
-                key={chip.maxPrice}
-                type="button"
-                onClick={() => handleSelectPrice(chip.maxPrice)}
-                className={`min-h-[44px] sm:min-h-0 sm:h-[36px] px-3.5 rounded-[10px] sm:rounded-[8px] text-[13px] font-medium transition-all duration-200 cursor-pointer shrink-0 snap-start whitespace-nowrap ${
-                  active
-                    ? 'bg-[#0D3EA8] text-white'
-                    : 'bg-[#F4F0F4] text-[#161E2E] hover:bg-[#E7E2E8]'
-                }`}
-              >
-                {chip.label}
-              </button>
-            )
-          })}
+        <div className="relative mt-4">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar snap-x snap-proximity scroll-smooth pb-1 pr-6 lg:pr-0 lg:flex-wrap lg:overflow-visible lg:pb-0">
+            {PRICE_CHIPS.map((chip) => {
+              const active = selectedMaxPrice === chip.maxPrice
+              return (
+                <button
+                  key={chip.maxPrice}
+                  type="button"
+                  onClick={() => handleSelectPrice(chip.maxPrice)}
+                  className={`min-h-[44px] sm:min-h-0 sm:h-[36px] px-3.5 rounded-[10px] sm:rounded-[8px] text-[13px] font-medium transition-all duration-200 cursor-pointer shrink-0 snap-start whitespace-nowrap ${
+                    active
+                      ? 'bg-[#0D3EA8] text-white'
+                      : 'bg-[#F4F0F4] text-[#161E2E] hover:bg-[#E7E2E8]'
+                  }`}
+                >
+                  {chip.label}
+                </button>
+              )
+            })}
+          </div>
+          <div
+            aria-hidden="true"
+            className="lg:hidden pointer-events-none absolute right-0 top-0 bottom-1 w-8 bg-gradient-to-l from-white to-transparent"
+          />
         </div>
 
         {visibleCars.length === 0 ? (

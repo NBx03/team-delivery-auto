@@ -5,6 +5,7 @@ import { SelectField, type SelectOption } from '../ui/SelectField'
 import { formatYearRangeLabel, YearWheelPicker } from '../ui/YearWheelPicker'
 import {
   EMPTY_DRAFT_FILTERS,
+  hasInvalidNumericRange,
   updateDraftFilterField,
   type CatalogDraftFilters,
 } from './filterHelpers'
@@ -69,6 +70,14 @@ export function MobileFilterModal({
   if (!isOpen) return null
 
   const yearLabel = formatYearRangeLabel(draft.minYear, draft.maxYear)
+  const invalidPriceRange = hasInvalidNumericRange(
+    draft.minPrice,
+    draft.maxPrice,
+  )
+  const invalidMileageRange = hasInvalidNumericRange(
+    draft.minMileage,
+    draft.maxMileage,
+  )
 
   const modalContent = (
     <div
@@ -85,7 +94,7 @@ export function MobileFilterModal({
           <button
             type="button"
             onClick={() => onChange(EMPTY_DRAFT_FILTERS)}
-            className="px-2.5 py-1.5 text-[14px] font-medium text-[#0D3EA8] hover:text-[#0B3490] transition-colors cursor-pointer"
+            className="min-h-[44px] px-3 inline-flex items-center text-[14px] font-medium text-[#0D3EA8] hover:text-[#0B3490] transition-colors cursor-pointer"
           >
             Сбросить
           </button>
@@ -94,7 +103,7 @@ export function MobileFilterModal({
             type="button"
             onClick={onClose}
             aria-label="Закрыть фильтры"
-            className="w-9 h-9 rounded-[10px] bg-[#F4F0F4] hover:bg-[#EAE5EC] text-[#161E2E] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-11 h-11 rounded-[10px] bg-[#F4F0F4] hover:bg-[#EAE5EC] text-[#161E2E] flex items-center justify-center transition-colors cursor-pointer"
           >
             ✕
           </button>
@@ -150,6 +159,11 @@ export function MobileFilterModal({
             heightClassName="h-[48px]"
             textClassName="text-base"
           />
+          {invalidPriceRange && (
+            <p className="text-[12px] text-amber-700">
+              Цена «от» больше «до» — границы выровняются при применении
+            </p>
+          )}
         </div>
 
         {/* Expandable Year Wheel Picker */}
@@ -226,6 +240,11 @@ export function MobileFilterModal({
             heightClassName="h-[48px]"
             textClassName="text-base"
           />
+          {invalidMileageRange && (
+            <p className="text-[12px] text-amber-700">
+              Пробег «от» больше «до» — границы выровняются при применении
+            </p>
+          )}
         </div>
 
         <div className="space-y-1.5">

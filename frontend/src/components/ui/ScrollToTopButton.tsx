@@ -1,16 +1,63 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { prefersReducedMotion } from '../../hooks/useReveal'
+
+function isInputFocused(): boolean {
+  const el = document.activeElement
+  if (!el) return false
+  const tag = el.tagName
+  return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT'
+}
 
 export function ScrollToTopButton() {
   const [visible, setVisible] = useState(false)
+  const lastScrollY = useRef(0)
 
   useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > 600)
+    const updateVisibility = () => {
+      const y = window.scrollY
+      const isMobile = window.innerWidth < 768
+      const scrollingUp = y < lastScrollY.current - 6
+      const scrollingDown = y > lastScrollY.current + 6
+      lastScrollY.current = y
+
+      if (y <= 600 || isInputFocused()) {
+        setVisible(false)
+        return
+      }
+
+      if (!isMobile) {
+        setVisible(true)
+        return
+      }
+
+      // On mobile (< 768px), appear when scrolling up so the button never blocks cards or inputs while scrolling down
+      if (scrollingUp) {
+        setVisible(true)
+      } else if (scrollingDown) {
+        setVisible(false)
+      }
     }
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+
+    const onFocusChange = () => {
+      if (isInputFocused()) {
+        setVisible(false)
+      } else {
+        updateVisibility()
+      }
+    }
+
+    lastScrollY.current = window.scrollY
+    updateVisibility()
+    window.addEventListener('scroll', updateVisibility, { passive: true })
+    window.addEventListener('resize', updateVisibility)
+    document.addEventListener('focusin', onFocusChange)
+    document.addEventListener('focusout', onFocusChange)
+    return () => {
+      window.removeEventListener('scroll', updateVisibility)
+      window.removeEventListener('resize', updateVisibility)
+      document.removeEventListener('focusin', onFocusChange)
+      document.removeEventListener('focusout', onFocusChange)
+    }
   }, [])
 
   const handleClick = () => {

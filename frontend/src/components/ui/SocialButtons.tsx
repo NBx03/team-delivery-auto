@@ -15,7 +15,7 @@ export function SocialButtons({
   size = 'md',
 }: SocialButtonsProps) {
   const { socials } = useSiteContent()
-  const boxSize = size === 'sm' ? 'w-9 h-9' : 'w-11 h-11'
+  const boxSize = size === 'sm' ? 'w-10 h-10' : 'w-11 h-11'
   const iconBox = size === 'sm' ? 'w-[26px] h-[26px]' : 'w-7 h-7'
   const wrapperClass =
     variant === 'glass'
@@ -60,9 +60,13 @@ export function SocialButtons({
             target="_blank"
             rel="noreferrer"
             aria-label={item.label}
-            className={`w-[34px] h-[34px] rounded-full ${item.bg} hover:opacity-90 flex items-center justify-center transition-opacity`}
+            className={`w-11 h-11 sm:w-9 sm:h-9 rounded-full ${item.bg} hover:opacity-90 flex items-center justify-center transition-opacity`}
           >
-            <img src={item.icon} alt="" className="w-[18px] h-[18px] object-contain" />
+            <img
+              src={item.icon}
+              alt=""
+              className="w-[20px] h-[20px] sm:w-[18px] sm:h-[18px] object-contain"
+            />
           </a>
         ) : (
           <a

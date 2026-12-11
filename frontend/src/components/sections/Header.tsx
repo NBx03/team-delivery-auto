@@ -99,7 +99,7 @@ export function Header({ transparentOnTop = false }: HeaderProps) {
               type="button"
               onClick={() => setMenuOpen(false)}
               aria-label="Закрыть меню"
-              className="w-9 h-9 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
+              className="w-11 h-11 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center text-white transition-colors cursor-pointer"
             >
               ✕
             </button>
@@ -207,7 +207,7 @@ export function Header({ transparentOnTop = false }: HeaderProps) {
               <a
                 href={primaryPhone.href}
                 aria-label={`Позвонить ${primaryPhone.phone}`}
-                className="md:hidden w-10 h-10 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors shrink-0"
+                className="md:hidden w-11 h-11 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors shrink-0"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -232,7 +232,7 @@ export function Header({ transparentOnTop = false }: HeaderProps) {
               aria-label="Открыть меню"
               aria-expanded={menuOpen}
               aria-controls="mobile-nav-drawer"
-              className="lg:hidden w-10 h-10 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="lg:hidden w-11 h-11 rounded-[10px] bg-white/10 hover:bg-white/20 border border-white/15 text-white flex items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <svg
                 viewBox="0 0 24 24"

@@ -17,12 +17,14 @@ export function CarCard({ car, onRequest, variant = 'home' }: CarCardProps) {
       className="bg-[#F4F0F4] rounded-[20px] p-4 flex flex-col cursor-pointer group transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(22,30,46,0.18)]"
     >
       <div className="relative rounded-[14px] overflow-hidden aspect-[16/10] bg-[#E5E2E7]">
-        <img
-          src={car.image}
-          alt={car.title}
-          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
-          loading="lazy"
-        />
+        {car.image && (
+          <img
+            src={car.image}
+            alt={car.title}
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+            loading="lazy"
+          />
+        )}
 
         {isCatalog && (
           <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-[8px] bg-[#161E2E]/50 backdrop-blur-sm text-white text-[11px] font-medium leading-none">

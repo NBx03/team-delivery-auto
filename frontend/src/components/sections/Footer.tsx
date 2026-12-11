@@ -30,12 +30,12 @@ export function Footer({ onOpenLegal }: FooterProps) {
             <div className="text-[13px] font-medium text-[#161E2E]">
               Каталог
             </div>
-            <ul className="mt-2.5 space-y-1 sm:space-y-2">
+            <ul className="mt-2 sm:mt-3 space-y-0 sm:space-y-2">
               {FOOTER_CONTENT.catalogLinks.map((link) => (
                 <li key={link.label}>
                   <AppLink
                     to={link.href}
-                    className="inline-flex items-center min-h-[36px] sm:min-h-0 text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
+                    className="inline-flex items-center min-h-[44px] sm:min-h-0 text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
                   >
                     {link.label}
                   </AppLink>
@@ -48,12 +48,12 @@ export function Footer({ onOpenLegal }: FooterProps) {
             <div className="text-[13px] font-medium text-[#161E2E]">
               Навигация
             </div>
-            <ul className="mt-2.5 space-y-1 sm:space-y-2">
+            <ul className="mt-2 sm:mt-3 space-y-0 sm:space-y-2">
               {FOOTER_CONTENT.navLinks.map((link) => (
                 <li key={link.label}>
                   <AppLink
                     to={link.href}
-                    className="inline-flex items-center min-h-[36px] sm:min-h-0 text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
+                    className="inline-flex items-center min-h-[44px] sm:min-h-0 text-[13px] text-[#6E7485] hover:text-[#161E2E] transition-colors"
                   >
                     {link.label}
                   </AppLink>
@@ -79,7 +79,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
         </div>
 
         <div className="mt-8 pt-6 border-t border-[#E7E4EA] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-[#8C92A2]">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>{legalName}</span>
             <a
               href="#requisites"
@@ -87,7 +87,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
                 e.preventDefault()
                 onOpenLegal('requisites')
               }}
-              className="inline-flex items-center min-h-[36px] sm:min-h-0 hover:text-[#161E2E] transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-[#161E2E] transition-colors"
             >
               {FOOTER_CONTENT.requisites}
             </a>
@@ -97,7 +97,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
                 e.preventDefault()
                 onOpenLegal('privacy')
               }}
-              className="inline-flex items-center min-h-[36px] sm:min-h-0 hover:text-[#161E2E] transition-colors"
+              className="inline-flex items-center min-h-[44px] sm:min-h-0 hover:text-[#161E2E] transition-colors"
             >
               {FOOTER_CONTENT.privacy}
             </a>
